@@ -1,135 +1,113 @@
 ## Overview 
 
 
-We use `vLLM`, an open-source inference and serving engine, to benchmark the inference performance of Llama 3.1 405B. It is built on a Transformer architecture with Group Query Attention at its core. The model is trained on vast datasets and finetuned with human feedback. Llama 3.1 405B supports a context length of 128k tokens and is multilingual, supporting eight languages. It offers various applications such as synthetic data generation, model distillation, and research. The model also includes safety features like Llama Guard 3 and Prompt Guard to mitigate harmful outputs and prompt injection attacks.
+We use `vLLM` which is an open-source library designed to optimize the inference and serving. Originally developed at UC Berkeley's Sky Computing Lab, it has evolved into a community-driven project. The library is built around the innovative PagedAttention algorithm, which significantly improves memory management by reducing waste in Key-Value (KV) cache memory.
+
+We use OpenAI `gpt-oss-120b` for FOM calculation, an open-weight Mixture-of-Experts (MoE) language model released under the Apache 2.0 license. It has 36 Transformer layers with hidden dimension 2880, and each layer has 128 experts of which 4 are activated per token, giving about 117B total and 5.1B active parameters per token. Attention uses Grouped Query Attention (64 query heads, 8 KV heads) and alternates between full attention and 128-token sliding-window attention across layers. The model supports a context length of 128k tokens. OpenAI releases the weights in MXFP4; this benchmark uses the BF16 conversion [`unsloth/gpt-oss-120b-BF16`](https://huggingface.co/unsloth/gpt-oss-120b-BF16) (~234 GB).
 
 Throughput is a key indicator of a hardware’s processing efficiency. It provides insight into the model’s capacity to handle sequences and batches. We define throughput as the total number of tokens (both input and output) processed by the hardware per second. We first calculate the end-to-end latency, the time elapsed between the input prompt provided to LLM, and the generation of the final output token.
 
 ## Code Access
 
 
-## Install vLLM on Aurora
+## vLLM on Aurora
 
-1. SSH to an Aurora login node:
+gpt-oss requires vLLM >= 0.10. The Aurora `frameworks` module ships an XPU build of vLLM (0.26 in `frameworks/2026.1.0`), so no separate install is needed:
+
 ```bash linenums="1"
-ssh <username>@aurora.alcf.anl.gov
-```
-
-2. Setup new virtual environment and install vLLM
-
-```bash linenums="1" title="Load frameworks module to set up vLLM for Inference"
 module load frameworks
+python -c "import vllm; print(vllm.__version__)"
 ```
 
 ## Access Model Weights
 
-Model weights for commonly used open-weight models are downloaded and available in the following directory on Aurora:
+`run-fom.sh` sets `HF_HOME` (default `/flare/datascience/model-weights/hub`) and downloads the weights there on first run if they are not present. Override `HF_HOME` to use a different location, and `model_name` to use a different checkpoint. The model is not gated, so no Hugging Face token is required.
 ```bash linenums="1"
-/flare/datasets/model-weights
-```
-
-To ensure your workflows utilize the preloaded model weights and datasets, update the following environment variables in your session. Some models hosted on Hugging Face may be gated, requiring additional authentication. 
-
-To access these gated models, you will need a [Hugging Face authentication token](https://huggingface.co/docs/hub/en/security-tokens).
-```bash linenums="1"
-export HF_TOKEN="YOUR_HF_TOKEN"
-export HF_HOME="/flare/datasets/model-weights"
-export HF_DATASETS_CACHE="/flare/datasets/model-weights"
-export HF_MODULES_CACHE="/flare/datasets/model-weights"
-export RAY_TMPDIR="/tmp"
+export HF_HOME="/flare/datascience/model-weights/hub"
+export HF_DATASETS_CACHE="/flare/datascience/model-weights/hub"
 export TMPDIR="/tmp"
 ```
 
 ## Running Experiment to collect FOM
 
-The following example serves `meta-llama/Llama-3.1-405B-Instruct` model using 2 nodes with `TP=8` and `PP=10`. Models exceeding 70 billion parameters generally require more than one Aurora node.
+Submit the `run-fom.sh` script (`qsub run-fom.sh`). It serves `unsloth/gpt-oss-120b-BF16` on a single Aurora node with Tensor Parallel = 8. The BF16 weights (~234 GB) fit on 8 tiles, so no Ray cluster or pipeline parallelism is needed. It has the following steps:
 
-
-Simplly run `run-fom.sh` script. This scripts serves `meta-llama/Llama-3.1-405B-Instruct` model using 10 nodes with Tensor Parallel = 8 and Pipeline Parallel =10. It has following steps:
-
-1. [`setup_ray_cluster.sh`](./setup_ray_cluster.sh) script sets up a Ray cluster across nodes.
-
-    ```bash linenums="1"
-    source setup_ray_cluster.sh
-    main
-    ```
-
-2. Serve model using vLLM.
+1. Serve model using vLLM.
     ```
     export tp_size=8
-    export pp_size=`wc -l < $PBS_NODEFILE`
     export context_length=32768
-    start_vllm_serve $model_name $tp_size $pp_size $context_length 0.9
+    start_vllm_serve $model_name $tp_size $context_length 0.9
     ```
-    Setting `--max-model-len` is important in order to fit this model on 2 nodes. In order to use higher `--max-model-len` values, you will need to use additonal nodes. 
+    Prefix caching is disabled (`--no-enable-prefix-caching`) because the benchmark sends the same prompt repeatedly; with caching on, every iteration after the first would skip the prefill phase.
 
-2. Finally `infr_bench.py` script is used to collect throughput metric in the respective `csv` file. 
+2. Finally `infr-bench.py` is used to collect the throughput and FOM metrics in `results.csv`.
 
     ```bash
     python infr-bench.py --input-length 8192 --output-length 8192 --batch-size 1
     python infr-bench.py --input-length 8192 --output-length 1 --batch-size 1
     python infr-bench.py --input-length 512 --output-length 8192 --batch-size 1
     ```
-    We collect 3 scenarios: 
-    (1) same input, output lenght of `8192` tokens
+    We collect 3 scenarios:
+    (1) same input, output length of `8192` tokens
     (2) Prefill Stage: `8192` input length, `1` output length
     (3) decode stage: `512` input length, `8192` output length
-    `max-model-len` for all scneraios is `32768`
+    `max-model-len` for all scenarios is `32768`. Requests set `ignore_eos` so that exactly the requested number of output tokens is generated.
 
 ## Figure of Merit 
-Since inference includes two phases, prefill (compute-bound) and decode (memory bandwidth-bound), we introduce problem complexities (C) separately for two phases. The detailed modeling and projection report is at: 
+Since inference includes two phases, prefill (compute-bound) and decode (memory bandwidth-bound), we introduce problem complexities (C) separately for two phases. The detailed modeling and projection report is at:
 [LLM_Inference_Performance.pdf](https://github.com/argonne-lcf/alcf4_aibenchmarks/blob/main/LLM/Inference/LLM_Inference_FOM.pdf)
 
+For an MoE model only the activated experts do work for a given token, so the weight term counts the **active** parameters per layer, and attention is counted separately for full-attention and sliding-window layers:
+
 ```math
-C_{prefill} = { b N (6d^2 T_{in} + d T_{in}^2)}
+P_{a} = d (2 d_{attn} + 2 d_{kv}) + d E + 3 A d d_{ff}
 ```
 
 ```math
-C_{decode} = { b N T_{out} * 6d^2}
+C_{prefill} = b \left[ 2 N P_{a} T_{in} + 2 N_{f} d_{attn} T_{in}^2 + 4 N_{s} d_{attn} w T_{in} \right]
 ```
 
-```math 
+```math
+C_{decode} = b \left[ 2 N P_{a} T_{out} + 4 N_{f} d_{attn} \left( T_{in} T_{out} + \tfrac{T_{out}(T_{out}-1)}{2} \right) + 4 N_{s} d_{attn} w T_{out} \right]
+```
+
+```math
 FOM = \frac {C_{prefill} + C_{decode}} {L}
 ```
 
 ```bash
-where 
-      N = Number of layers
-      b = global batch size
-      d = hidden dimension of the model
-      T_{in} = input token length
-      T_{out} = output token length
-      L = End-to-end latency 
+where
+      N         = Number of layers (36)
+      N_f, N_s  = Number of full-attention / sliding-window layers (18 / 18)
+      d         = hidden dimension of the model (2880)
+      d_attn    = query heads x head dim (64 x 64 = 4096)
+      d_kv      = KV heads x head dim (8 x 64 = 512)
+      d_ff      = expert intermediate dimension (2880)
+      E         = number of experts per layer (128)
+      A         = number of activated experts per token (4)
+      w         = sliding window size (128)
+      P_a       = active weight parameters per layer (~126.4M)
+      b         = global batch size
+      T_{in}    = input token length
+      T_{out}   = output token length
+      L         = End-to-end latency
 ```
 
+`infr-bench.py` computes this FOM with $T_{in}$ and $T_{out}$ taken from the token counts vLLM reports, which include the gpt-oss chat template, and writes it to the `FOM` column of `results.csv`. The embedding and LM head are excluded, as in the original formulation.
 
-## Figure of Metrit on Aurora
 
+## Figure of Merit on Aurora
 
-<!-- ### `meta-llama/Llama-3.1-8B-Instruct`
+### `unsloth/gpt-oss-120b-BF16`
 | Number of Nodes | Tiles per Node | Input Length | Output Length | Time to Solution | FOM |
 |---|---|---|---|---|---|
-|1|1|8192|8192|3.123|1.97 × 10^13|
-|1|1|8192|1|1.183|2.98 × 10^13|
-|1|1|512|8192|1.993|1.41 × 10^13|
-|1|8|8192|8192|15.64|3.94 × 10^12|
-|1|8|8192|1|0.568|6.2 × 10^13|
-|1|8|512|8192|6.498|4.32 × 10^12|
+|1|8|8192|8192| TBD | TBD |
+|1|8|8192|1| TBD | TBD |
+|1|8|512|8192| TBD | TBD |
 
-### `meta-llama/Llama-3.3-70B-Instruct`
-| Number of Nodes | Tiles per Node | Input Length | Output Length | Time to Solution | FOM |
-|---|---|---|---|---|---|
-|1|8|8192|8192|10.253|5.58 × 10^13|
-|1|8|8192|1|2.046|1.5 × 10^14|
-|1|8|512|8192|11.574|2.42 × 10^13|
-|2|8|8192|8192|14.642|3.9 × 10^13|
-|2|8|8192|1|2.31|1.33 × 10^14|
-|2|8|512|8192|22.859|1.23 × 10^13|
-|4|8|8192|8192|10.726|5.33 × 10^13|
-|4|8|8192|1|3.103|9.92 × 10^13|
-|4|8|512|8192|6.168|4.55 × 10^13| -->
+### Previous results: `meta-llama/Llama-3.1-405B-Instruct`
+These were collected with the earlier dense-model FOM ($C_{prefill} = bN(6d^2 T_{in} + d T_{in}^2)$, $C_{decode} = bNT_{out} \cdot 6d^2$) on vLLM 0.6.6 with TP=8 and PP=number of nodes, and are not directly comparable to the gpt-oss numbers above.
 
-### `meta-llama/Llama-3.1-405B-Instruct`
 | Number of Nodes | Tiles per Node | Input Length | Output Length | Time to Solution | FOM |
 |---|---|---|---|---|---|
 |2|8|1024|1024|39.319|1.36 × 10^11|
