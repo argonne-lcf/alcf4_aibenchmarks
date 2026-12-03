@@ -1,0 +1,77 @@
+{
+  "source_host_id": 1,
+  "source_host_name": "x1921c2s7b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": 0,
+  "destination_host_id": 1,
+  "destination_host_name": "x1921c2s7b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": 1,
+  "source_device": "x1921c2s7b0n0:xpu:0",
+  "destination_device": "x1921c2s7b0n0:xpu:1",
+  "hosts": [
+    "x1921c2s6b0n0",
+    "x1921c2s7b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.030437909997999668,
+            0.0073008190374821424,
+            0.007283732993528247,
+            0.007347288075834513,
+            0.007278020028024912,
+            0.007271009963005781,
+            0.007254158146679401,
+            0.0072622590232640505,
+            0.007277715019881725,
+            0.007254126016050577
+          ],
+          "best_s": 0.007254126016050577,
+          "best_GBps": 148.01808262280312,
+          "median_s": 0.007277867523953319,
+          "median_GBps": 147.53522518320673,
+          "verified": true
+        }
+      ]
+    },
+    "pageable": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.007249569054692984,
+            0.007200147025287151,
+            0.007214490091428161,
+            0.007203652989119291,
+            0.007227563066408038,
+            0.007249159039929509,
+            0.0072319169994443655,
+            0.007225931156426668,
+            0.0072097801603376865,
+            0.007193021010607481
+          ],
+          "best_s": 0.007193021010607481,
+          "best_GBps": 149.27550224259917,
+          "median_s": 0.007220210623927414,
+          "median_GBps": 148.71336584582087,
+          "verified": true
+        }
+      ]
+    }
+  }
+}

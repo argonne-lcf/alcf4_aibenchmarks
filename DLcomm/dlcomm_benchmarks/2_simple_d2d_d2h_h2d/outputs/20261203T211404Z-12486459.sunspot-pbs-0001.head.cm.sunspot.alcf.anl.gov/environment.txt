@@ -1,0 +1,348 @@
+ *)
+ :;
+ ;;
+ ;;
+ ;;
+ ;;
+ ;;
+ ;;
+}
+}
+}
+}
+}
+}
+}
+ "$CONDA_EXE" "$@";
+ "$CONDA_EXE" $_CE_M $_CE_CONDA "$@";
+A21_SDK_ROOT=/opt/aurora/26.181.0
+ activate | deactivate)
+ADVISOR_2025_DIR=/opt/aurora/26.181.0/oneapi/advisor/latest
+APM=/opt/aurora/26.181.0/oneapi/advisor/latest/perfmodels
+ ask_conda="$(PS1="${PS1:-}" __conda_exe shell.posix "$@")" || \return;
+AURORA_BASE_ENV=2026.1.0
+BASH_ENV=/usr/share/lmod/lmod/init/bash
+BASH_FUNC___conda_activate%%=() {  if [ -n "${CONDA_PS1_BACKUP:+x}" ]; then
+BASH_FUNC___conda_exe%%=() {  ( if [ -n "${_CE_M:+x}" ] && [ -n "${_CE_CONDA:+x}" ]; then
+BASH_FUNC___conda_hashr%%=() {  if [ -n "${ZSH_VERSION:+x}" ]; then
+BASH_FUNC_conda%%=() {  \local cmd="${1-__missing__}";
+BASH_FUNC___conda_reactivate%%=() {  echo "'__conda_reactivate' is deprecated and will be removed in 25.9. Use '__conda_activate reactivate' instead." 1>&2;
+BASH_FUNC_ml%%=() {  eval "$($LMOD_DIR/ml_cmd "$@")"
+BASH_FUNC_module%%=() {  if [ -z "${LMOD_SH_DBG_ON+x}" ]; then
+C3_RSH=ssh -oConnectTimeout=10 -oForwardX11=no
+ case "$cmd" in 
+ case "$-" in 
+CC=icx
+CCL_ATL_TRANSPORT=mpi
+CCL_CONFIGURATION=cpu_gpu_dpcpp
+CCL_CONFIGURATION_PATH=
+CCL_KVS_MODE=mpi
+CCL_PROCESS_LAUNCHER=pmix
+CCL_ROOT=/opt/aurora/26.181.0/oneapi/ccl/latest
+_CE_CONDA=
+_CE_M=
+C_INCLUDE_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/include:/opt/aurora/26.181.0/oneapi/ishmem/latest/include:/opt/aurora/26.181.0/oneapi/umf/latest/include:/opt/aurora/26.181.0/oneapi/ipp/latest/include:/opt/aurora/26.181.0/oneapi/ippcp/latest/include:/opt/aurora/26.181.0/oneapi/dnnl/latest/include:/opt/aurora/26.181.0/oneapi/tbb/latest/include:/opt/aurora/26.181.0/oneapi/mkl/latest/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/include
+CLASSPATH=/opt/aurora/26.181.0/oneapi/dal/latest/lib
+CMAKE_PREFIX_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/intel-oneapi-runtime-2026.1.0-sesoxjw:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-runtime-14.3.0-pzdp6un:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib/cmake:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu:/opt/aurora/26.181.0/support/libraries/khronos/default:/opt/aurora/26.181.0/oneapi/ishmem/latest/lib/cmake/ishmem:/opt/aurora/26.181.0/oneapi/ipp/latest/lib/cmake/ipp:/opt/aurora/26.181.0/oneapi/dpl/latest/lib/cmake/oneDPL:/opt/aurora/26.181.0/oneapi/ccl/latest/lib/cmake/oneCCL:/opt/aurora/26.181.0/oneapi/dal/latest:/opt/aurora/26.181.0/oneapi/dnnl/latest/lib/cmake:/opt/aurora/26.181.0/oneapi/tbb/latest:/opt/aurora/26.181.0/oneapi/mkl/latest/lib/cmake:/opt/aurora/26.181.0/oneapi/compiler/latest:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a
+CMPLR_ROOT=/opt/aurora/26.181.0/oneapi/compiler/latest
+CMPROOT=/opt/aurora/26.181.0/oneapi/compiler/latest
+COLORTERM=1
+ __conda_activate "$@"
+ __conda_activate reactivate
+ __conda_activate reactivate
+CONDA_AUTO_ACTIVATE_BASE=false
+CONDA_DEFAULT_ENV=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0
+ __conda_exe "$@"
+ __conda_exe "$@" || \return;
+_CONDA_EXE=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/bin/conda
+CONDA_EXE=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/bin/conda
+ __conda_hashr
+CONDA_PREFIX=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0
+CONDA_PROMPT_MODIFIER=(/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0) 
+CONDA_PYTHON_EXE=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/bin/python
+CONDA_REMOTE_THREADS=16
+_CONDA_ROOT=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i
+CONDA_SHLVL=1
+CPATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/include:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/include/level_zero:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/include:/opt/aurora/26.181.0/support/libraries/khronos/default/include:/opt/aurora/26.181.0/oneapi/umf/latest/include:/opt/aurora/26.181.0/oneapi/mkl/latest/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/include
+CPLUS_INCLUDE_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/include:/opt/aurora/26.181.0/oneapi/ishmem/latest/include:/opt/aurora/26.181.0/oneapi/umf/latest/include:/opt/aurora/26.181.0/oneapi/ipp/latest/include:/opt/aurora/26.181.0/oneapi/ippcp/latest/include:/opt/aurora/26.181.0/oneapi/dpl/latest/include:/opt/aurora/26.181.0/oneapi/ccl/latest/include:/opt/aurora/26.181.0/oneapi/dal/latest/include/dal:/opt/aurora/26.181.0/oneapi/dal/latest/include:/opt/aurora/26.181.0/oneapi/dnnl/latest/include:/opt/aurora/26.181.0/oneapi/tbb/latest/include:/opt/aurora/26.181.0/oneapi/mkl/latest/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/include
+CPU=x86_64
+CSHEDIT=emacs
+CXX=icpx
+DAALROOT=/opt/aurora/26.181.0/oneapi/dal/latest
+DAL_MAJOR_BINARY=3
+DAL_MINOR_BINARY=0
+DALROOT=/opt/aurora/26.181.0/oneapi/dal/latest
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/36160/bus
+DLCOMM_INSTALL=/home/morozov/ALCF4-Benchmarks/DLComm/install-dir
+DL_COMM_LOG_DIR=.
+dnnl_ROOT=/opt/aurora/26.181.0/oneapi/dnnl
+DNNL_ROOT=/opt/aurora/26.181.0/oneapi/dnnl/latest
+DNNLROOT=/opt/aurora/26.181.0/oneapi/dnnl/latest
+DPL_ROOT=/opt/aurora/26.181.0/oneapi/dpl/latest
+DPLROOT=/opt/aurora/26.181.0/oneapi/dpl/latest
+ echo "Shell debugging restarted" 1>&2;
+ echo "Shell debugging temporarily silenced: export LMOD_SH_DBG_ON=1 for Lmod's output" 1>&2;
+ else
+ else
+ else
+EnableChipsetUniqueUUID=1
+ENV_NAME=frameworks/2026.1.0
+ esac
+ esac;
+ eval "$($LMOD_CMD shell "$@")" && eval "$(${LMOD_SETTARG_CMD:-:} -s sh)";
+ \eval "$ask_conda";
+F77=ifx
+FC=ifx
+ fi
+ fi )
+ fi;
+ fi;
+ fi;
+ fi;
+ fi;
+FI_CXI_DEFAULT_CQ_SIZE=131072
+FI_CXI_DEFAULT_TX_SIZE=1024
+FI_CXI_OFLOW_BUF_COUNT=3
+FI_CXI_OFLOW_BUF_SIZE=12582912
+FI_CXI_RDZV_EAGER_SIZE=2048
+FI_CXI_RDZV_THRESHOLD=16384
+FI_CXI_REQ_BUF_MAX_CACHED=0
+FI_CXI_REQ_BUF_MIN_POSTED=6
+FI_CXI_REQ_BUF_SIZE=12582912
+FI_CXI_RX_MATCH_MODE=hardware
+FI_MR_CACHE_MAX_COUNT=524288
+FI_MR_CACHE_MAX_SIZE=-1
+FI_PROVIDER=cxi,tcp;ofi_rxm
+FPATH=/usr/share/lmod/lmod/init/ksh_funcs
+G_BROKEN_FILENAMES=1
+GCC_RUNTIME_ROOT=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-runtime-14.3.0-pzdp6un
+GDB_DEBUG_FILE_DIRECTORY=/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/debuginfo
+GDB_INFO=/opt/aurora/26.181.0/oneapi/debugger/latest/share/info
+GDBROOT=/opt/aurora/26.181.0/oneapi/debugger/latest
+G_FILENAME_ENCODING=@locale,UTF-8,ISO-8859-15,CP1252
+GPG_TTY=not a tty
+ \hash -r;
+HDF5_ROOT=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5
+HISTSIZE=1000
+HOME=/home/kaushikvelusamy
+HOSTNAME=x1921c2s6b0n0
+HOSTTYPE=x86_64
+HOST=x1921c2s6b0n0
+http_proxy=http://proxy.alcf.anl.gov:3128
+HTTP_PROXY=http://proxy.alcf.anl.gov:3128
+https_proxy=http://proxy.alcf.anl.gov:3128
+HTTPS_PROXY=http://proxy.alcf.anl.gov:3128
+HWLOC_THISSYSTEM=1
+HWLOC_XMLFILE=/run/hwloc/topology.xml
+IDPROOT=/opt/aurora/26.181.0/oneapi/intel-conda-miniforge
+ if [ -n "${__lmod_sh_dbg:-}" ]; then
+ if [ -n "${__lmod_sh_dbg:-}" ]; then
+ if [ -n "${POSH_VERSION:+x}" ]; then
+INCLUDE=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/include:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/include/level_zero:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/include:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/include
+INFOPATH=/opt/aurora/26.181.0/oneapi/debugger/latest/share/info
+ install | update | upgrade | remove | uninstall)
+INTEL_ONEAPI_RUNTIME_ROOT=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/intel-oneapi-runtime-2026.1.0-sesoxjw
+INTEL_PYTHONHOME=/opt/aurora/26.181.0/oneapi/debugger/latest/opt/debugger
+INTEL_PYTHON_SHADOW_PREFIX=/opt/aurora/26.181.0
+IPPCP_TARGET_ARCH=intel64
+IPPCRYPTOROOT=/opt/aurora/26.181.0/oneapi/ippcp/latest
+IPPROOT=/opt/aurora/26.181.0/oneapi/ipp/latest
+IPP_TARGET_ARCH=intel64
+ISHMEM_ROOT=/opt/aurora/26.181.0/oneapi/ishmem/latest
+LANG=en_US.UTF-8
+LANGUAGE=en_US.UTF-8
+LD_LIBRARY_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/lib64:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/lib:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/lib:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/intel-oneapi-runtime-2026.1.0-sesoxjw/lib:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-runtime-14.3.0-pzdp6un/lib:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib64/intel-opencl:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib64:/opt/cray/pals/lib:/opt/cray/libfabric/2.3.1/lib64:/opt/cray/libfabric/2.3.1/lib:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/lib:/opt/aurora/26.181.0/support/libraries/khronos/default/lib64:/opt/aurora/26.181.0/oneapi/ishmem/latest/lib:/opt/aurora/26.181.0/oneapi/tcm/latest/lib:/opt/aurora/26.181.0/oneapi/umf/latest/lib:/opt/aurora/26.181.0/oneapi/ipp/latest/lib:/opt/aurora/26.181.0/oneapi/ippcp/latest/lib:/opt/aurora/26.181.0/oneapi/debugger/latest/opt/debugger/lib:/opt/aurora/26.181.0/oneapi/ccl/latest/lib:/opt/aurora/26.181.0/oneapi/dal/latest/lib:/opt/aurora/26.181.0/oneapi/dnnl/latest/lib:/opt/aurora/26.181.0/oneapi/tbb/latest/lib/intel64/gcc4.8:/opt/aurora/26.181.0/oneapi/mkl/latest/lib:/opt/aurora/26.181.0/oneapi/compiler/latest/opt/compiler/lib:/opt/aurora/26.181.0/oneapi/compiler/latest/lib:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/lib64:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/lib
+LD_PRELOAD=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/libcrypto.so.3:/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/libssl.so.3
+LESS_ADVANCED_PREPROCESSOR=no
+LESSCLOSE=lessclose.sh %s %s
+LESSKEY=/etc/lesskey.bin
+LESS=-M -I -R
+LESSOPEN=lessopen.sh %s
+LIBGL_DEBUG=quiet
+LIBOMPTARGET_PLUGIN=LEVEL0
+LIBRARY_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/lib64:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/lib:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/lib:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/intel-oneapi-runtime-2026.1.0-sesoxjw/lib:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-runtime-14.3.0-pzdp6un/lib:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib64/intel-opencl:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib64:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/lib:/opt/aurora/26.181.0/support/libraries/khronos/default/lib64:/opt/aurora/26.181.0/oneapi/ishmem/latest/lib:/opt/aurora/26.181.0/oneapi/tcm/latest/lib:/opt/aurora/26.181.0/oneapi/umf/latest/lib:/opt/aurora/26.181.0/oneapi/ipp/latest/lib:/opt/aurora/26.181.0/oneapi/ippcp/latest/lib:/opt/aurora/26.181.0/oneapi/ccl/latest/lib:/opt/aurora/26.181.0/oneapi/dal/latest/lib:/opt/aurora/26.181.0/oneapi/dnnl/latest/lib:/opt/aurora/26.181.0/oneapi/tbb/latest/lib/intel64/gcc4.8:/opt/aurora/26.181.0/oneapi/mkl/latest/lib:/opt/aurora/26.181.0/oneapi/compiler/latest/lib:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/lib64:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/lib
+_LMFILES_=/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/Core/gcc/14.3.0.lua:/opt/aurora/26.181.0/modulefiles/oneapi/release/2026.1.0:/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/intel-oneapi-compilers/2026.1.0/mpich/prd/5.0.0.aurora_test.87e2045.lua:/opt/cray/modulefiles/libfabric/2.3.1:/opt/cray/pals/lmod/modulefiles/core/cray-pals/1.9.2.lua:/opt/cray/pals/lmod/modulefiles/core/cray-libpals/1.9.2.lua:/opt/aurora/26.181.0/modulefiles/intel_gpu_umd_aicoe/2026.06.19.lua:/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/Core/gcc-runtime/14.3.0-pzdp6un.lua:/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/Core/intel-oneapi-runtime/2026.1.0-sesoxjw.lua:/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/mpich/5.0.0.aurora_test.87e2045-frxgreu/intel-oneapi-compilers/2026.1.0/hdf5/1.14.6.lua:/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/mpich/5.0.0.aurora_test.87e2045-frxgreu/intel-oneapi-compilers/2026.1.0/pti-gpu/0.17.0.lua:/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/Core/miniforge3/25.11.0-1.lua:/opt/aurora/26.181.0/modulefiles/frameworks/2026.1.0.lua
+LMOD_CMD=/usr/share/lmod/lmod/libexec/lmod
+LMOD_DIR=/usr/share/lmod/lmod/libexec
+LMOD_FAMILY_COMPILER=gcc
+LMOD_FAMILY_COMPILER_VERSION=14.3.0
+LMOD_FAMILY_FRAMEWORKS=frameworks
+LMOD_FAMILY_FRAMEWORKS_VERSION=2026.1.0
+LMOD_FAMILY_INTEL_GPU_UMD_AICOE=intel_gpu_umd_aicoe
+LMOD_FAMILY_INTEL_GPU_UMD_AICOE_VERSION=2026.06.19
+LMOD_FAMILY_MPI=mpich
+LMOD_FAMILY_MPI_VERSION=prd/5.0.0.aurora_test.87e2045
+LMOD_FAMILY_ONEAPI=oneapi
+LMOD_FAMILY_ONEAPI_VERSION=release/2026.1.0
+LMOD_MPI_NAME=mpich
+LMOD_MPI_VERSION=5.0.0.aurora_test.87e2045-frxgreu
+ __lmod_my_status=$?;
+LMOD_PKG=/usr/share/lmod/lmod
+__LMOD_REF_COUNT_C_INCLUDE_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/include:1;/opt/aurora/26.181.0/oneapi/ishmem/latest/include:1;/opt/aurora/26.181.0/oneapi/umf/latest/include:1;/opt/aurora/26.181.0/oneapi/ipp/latest/include:1;/opt/aurora/26.181.0/oneapi/ippcp/latest/include:1;/opt/aurora/26.181.0/oneapi/dnnl/latest/include:1;/opt/aurora/26.181.0/oneapi/tbb/latest/include:1;/opt/aurora/26.181.0/oneapi/mkl/latest/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/include:1
+__LMOD_REF_COUNT_CLASSPATH=/opt/aurora/26.181.0/oneapi/dal/latest/lib:1
+__LMOD_REF_COUNT_CMAKE_PREFIX_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/intel-oneapi-runtime-2026.1.0-sesoxjw:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-runtime-14.3.0-pzdp6un:1;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19:1;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib/cmake:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu:1;/opt/aurora/26.181.0/support/libraries/khronos/default:1;/opt/aurora/26.181.0/oneapi/ishmem/latest/lib/cmake/ishmem:1;/opt/aurora/26.181.0/oneapi/ipp/latest/lib/cmake/ipp:1;/opt/aurora/26.181.0/oneapi/dpl/latest/lib/cmake/oneDPL:1;/opt/aurora/26.181.0/oneapi/ccl/latest/lib/cmake/oneCCL:1;/opt/aurora/26.181.0/oneapi/dal/latest:1;/opt/aurora/26.181.0/oneapi/dnnl/latest/lib/cmake:1;/opt/aurora/26.181.0/oneapi/tbb/latest:1;/opt/aurora/26.181.0/oneapi/mkl/latest/lib/cmake:1;/opt/aurora/26.181.0/oneapi/compiler/latest:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a:1
+__LMOD_REF_COUNT_CPATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/include:1;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/include/level_zero:1;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/include:1;/opt/aurora/26.181.0/support/libraries/khronos/default/include:1;/opt/aurora/26.181.0/oneapi/umf/latest/include:1;/opt/aurora/26.181.0/oneapi/mkl/latest/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/include:1
+__LMOD_REF_COUNT_CPLUS_INCLUDE_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/include:1;/opt/aurora/26.181.0/oneapi/ishmem/latest/include:1;/opt/aurora/26.181.0/oneapi/umf/latest/include:1;/opt/aurora/26.181.0/oneapi/ipp/latest/include:1;/opt/aurora/26.181.0/oneapi/ippcp/latest/include:1;/opt/aurora/26.181.0/oneapi/dpl/latest/include:1;/opt/aurora/26.181.0/oneapi/ccl/latest/include:1;/opt/aurora/26.181.0/oneapi/dal/latest/include/dal:1;/opt/aurora/26.181.0/oneapi/dal/latest/include:1;/opt/aurora/26.181.0/oneapi/dnnl/latest/include:1;/opt/aurora/26.181.0/oneapi/tbb/latest/include:1;/opt/aurora/26.181.0/oneapi/mkl/latest/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/include:1
+__LMOD_REF_COUNT_GDB_DEBUG_FILE_DIRECTORY=/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/debuginfo:1
+__LMOD_REF_COUNT_INCLUDE=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/include:1;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/include/level_zero:1;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/include:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/include:1
+__LMOD_REF_COUNT_INFOPATH=/opt/aurora/26.181.0/oneapi/debugger/latest/share/info:1
+__LMOD_REF_COUNT_LD_LIBRARY_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/lib64:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/lib:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/lib:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/intel-oneapi-runtime-2026.1.0-sesoxjw/lib:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-runtime-14.3.0-pzdp6un/lib:1;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib64/intel-opencl:1;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib64:1;/opt/cray/pals/lib:1;/opt/cray/libfabric/2.3.1/lib64:2;/opt/cray/libfabric/2.3.1/lib:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/lib:1;/opt/aurora/26.181.0/support/libraries/khronos/default/lib64:1;/opt/aurora/26.181.0/oneapi/ishmem/latest/lib:1;/opt/aurora/26.181.0/oneapi/tcm/latest/lib:1;/opt/aurora/26.181.0/oneapi/umf/latest/lib:1;/opt/aurora/26.181.0/oneapi/ipp/latest/lib:1;/opt/aurora/26.181.0/oneapi/ippcp/latest/lib:1;/opt/aurora/26.181.0/oneapi/debugger/latest/opt/debugger/lib:1;/opt/aurora/26.181.0/oneapi/ccl/latest/lib:1;/opt/aurora/26.181.0/oneapi/dal/latest/lib:1;/opt/aurora/26.181.0/oneapi/dnnl/latest/lib:1;/opt/aurora/26.181.0/oneapi/tbb/latest/lib/intel64/gcc4.8:1;/opt/aurora/26.181.0/oneapi/mkl/latest/lib:1;/opt/aurora/26.181.0/oneapi/compiler/latest/opt/compiler/lib:1;/opt/aurora/26.181.0/oneapi/compiler/latest/lib:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/lib64:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/lib:1
+__LMOD_REF_COUNT_LIBRARY_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/lib64:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/lib:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/lib:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/intel-oneapi-runtime-2026.1.0-sesoxjw/lib:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-runtime-14.3.0-pzdp6un/lib:1;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib64/intel-opencl:1;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib64:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/lib:1;/opt/aurora/26.181.0/support/libraries/khronos/default/lib64:1;/opt/aurora/26.181.0/oneapi/ishmem/latest/lib:1;/opt/aurora/26.181.0/oneapi/tcm/latest/lib:1;/opt/aurora/26.181.0/oneapi/umf/latest/lib:1;/opt/aurora/26.181.0/oneapi/ipp/latest/lib:1;/opt/aurora/26.181.0/oneapi/ippcp/latest/lib:1;/opt/aurora/26.181.0/oneapi/ccl/latest/lib:1;/opt/aurora/26.181.0/oneapi/dal/latest/lib:1;/opt/aurora/26.181.0/oneapi/dnnl/latest/lib:1;/opt/aurora/26.181.0/oneapi/tbb/latest/lib/intel64/gcc4.8:1;/opt/aurora/26.181.0/oneapi/mkl/latest/lib:1;/opt/aurora/26.181.0/oneapi/compiler/latest/lib:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/lib64:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/lib:1
+__LMOD_REF_COUNT_MANPATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/share/man:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/man:2;/opt/cray/pals/man:2;/opt/cray/libfabric/2.3.1/share/man:1;/opt/aurora/26.181.0/oneapi/debugger/latest/share/man:1;/opt/aurora/26.181.0/oneapi/compiler/latest/share/man:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/share/man:1;/usr/share/lmod/lmod/share/man:1;/usr/local/man:1;/usr/share/man:1;/opt/c3/man:1;/opt/pbs/share/man:1;/opt/clmgr/man:1;/opt/sgi/share/man:1;/opt/clmgr/share/man:1;/opt/clmgr/lib/cm-cli/man:1;:2
+__LMOD_REF_COUNT_MODULEPATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/mpich/5.0.0.aurora_test.87e2045-frxgreu/Core:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/mpich/5.0.0.aurora_test.87e2045-frxgreu/intel-oneapi-compilers/2026.1.0:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/Core:2;/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/intel-oneapi-compilers/2026.1.0:1;/usr/share/lmod/modulefiles/Linux:1;/usr/share/lmod/modulefiles/Core:1;/usr/share/lmod/lmod/modulefiles/Core:1;/opt/cray/pals/lmod/modulefiles/core:1;/opt/cray/modulefiles:1;/opt/aurora/26.181.0/modulefiles:1;/opt/aurora/26.26.0/modulefiles:1
+__LMOD_REF_COUNT_NLSPATH=/opt/aurora/26.181.0/oneapi/compiler/latest/lib/compiler/locale/%l_%t/%N:1
+__LMOD_REF_COUNT_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/bin:2;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/bin:2;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/bin:2;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/bin:1;/opt/cray/pals/bin:1;/opt/cray/libfabric/2.3.1/bin:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/bin:2;/opt/aurora/26.181.0/support/tools/gpu_validation:1;/opt/aurora/26.181.0/support/tools/mpi_wrapper_utils:1;/opt/aurora/26.181.0/oneapi/ishmem/latest/bin:1;/opt/aurora/26.181.0/oneapi/advisor/latest/bin64:1;/opt/aurora/26.181.0/oneapi/vtune/latest/bin64:1;/opt/aurora/26.181.0/oneapi/debugger/latest/opt/debugger/bin:1;/opt/aurora/26.181.0/oneapi/mkl/latest/bin:1;/opt/aurora/26.181.0/oneapi/compiler/latest/bin:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/bin:2;/opt/clmgr/sbin:1;/opt/clmgr/bin:1;/opt/sgi/sbin:1;/opt/sgi/bin:1;/home/kaushikvelusamy/.local/bin:1;/usr/local/bin:1;/usr/bin:1;/bin:1;/opt/c3/bin:1;/usr/lib/mit/bin:1;/usr/lib/mit/sbin:1;/opt/pbs/bin:1
+__LMOD_REF_COUNT_PE_PALS_PKGCONFIG_LIBS=libpals:1
+__LMOD_REF_COUNT_PE_PKGCONFIG_PRODUCTS=PE_PALS:1
+__LMOD_REF_COUNT_PKG_CONFIG_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/lib/pkgconfig:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/lib/pkgconfig:2;/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib64/pkgconfig:1;/opt/cray/pals/lib/pkgconfig:1;/opt/cray/libfabric/2.3.1/lib64/pkgconfig:1;/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/lib/pkgconfig:2;/opt/aurora/26.181.0/oneapi/ishmem/latest/lib/pkgconfig:1;/opt/aurora/26.181.0/oneapi/ippcp/latest/lib/pkgconfig:1;/opt/aurora/26.181.0/oneapi/advisor/latest/include/pkgconfig/lib64:1;/opt/aurora/26.181.0/oneapi/vtune/latest/include/pkgconfig/lib64:1;/opt/aurora/26.181.0/oneapi/dpl/latest/lib/pkgconfig:1;/opt/aurora/26.181.0/oneapi/ccl/latest/lib/pkgconfig:1;/opt/aurora/26.181.0/oneapi/dal/latest/lib/pkgconfig:1;/opt/aurora/26.181.0/oneapi/dnnl/latest/lib/pkgconfig:1;/opt/aurora/26.181.0/oneapi/tbb/latest/lib/pkgconfig:1;/opt/aurora/26.181.0/oneapi/mkl/latest/lib/pkgconfig:1;/opt/aurora/26.181.0/oneapi/compiler/latest/lib/pkgconfig:1
+__LMOD_REF_COUNT_PYTHONPATH=/opt/aurora/26.181.0/oneapi/advisor/latest/pythonapi:1
+LMOD_ROOT=/usr/share/lmod
+LMOD_SETTARG_FULL_SUPPORT=no
+ __lmod_sh_dbg='v'
+ __lmod_sh_dbg='vx'
+ __lmod_sh_dbg='x'
+__LMOD_STACK_FI_CXI_DEFAULT_CQ_SIZE=false
+__LMOD_STACK_FI_CXI_DEFAULT_TX_SIZE=false
+__LMOD_STACK_FI_CXI_OFLOW_BUF_COUNT=false
+__LMOD_STACK_FI_CXI_OFLOW_BUF_SIZE=false
+__LMOD_STACK_FI_CXI_RDZV_EAGER_SIZE=false
+__LMOD_STACK_FI_CXI_RDZV_THRESHOLD=false
+__LMOD_STACK_FI_CXI_REQ_BUF_MAX_CACHED=false
+__LMOD_STACK_FI_CXI_REQ_BUF_MIN_POSTED=false
+__LMOD_STACK_FI_CXI_REQ_BUF_SIZE=false
+__LMOD_STACK_FI_CXI_RX_MATCH_MODE=false
+__LMOD_STACK_FI_MR_CACHE_MAX_COUNT=false
+__LMOD_STACK_FI_MR_CACHE_MAX_SIZE=false
+__LMOD_STACK_FI_PROVIDER=false
+__LMOD_STACK_HWLOC_THISSYSTEM=false
+__LMOD_STACK_HWLOC_XMLFILE=false
+__LMOD_STACK_LMOD_MPI_NAME=false
+__LMOD_STACK_LMOD_MPI_VERSION=false
+__LMOD_STACK_MPICC=false
+__LMOD_STACK_MPICH_ROOT=false
+__LMOD_STACK_MPICXX=false
+__LMOD_STACK_MPIF77=false
+__LMOD_STACK_MPIF90=false
+__LMOD_STACK_MPI_HOME=false
+__LMOD_STACK_MPIR_CVAR_CH4_OFI_EAGER_THRESHOLD=false
+__LMOD_STACK_MPIR_CVAR_CH4_OFI_MAX_NICS=false
+__LMOD_STACK_MPIR_CVAR_CH4_SHM_POSIX_TOPO_ENABLE=false
+__LMOD_STACK_MPIR_CVAR_ERROR_CHECKING=false
+__LMOD_STACK_MPIR_CVAR_INIT_SKIP_PMI_BARRIER=false
+__LMOD_STACK_MPIR_CVAR_PROGRESS_TIMEOUT=false
+__LMOD_STACK_MPI_ROOT=false
+__LMOD_STACK_PALS_PMI=false
+LMOD_sys=Linux
+LMOD_SYSTEM_DEFAULT_MODULES=oneapi/release/2026.1.0:mpich/prd/5.0.0.aurora_test.87e2045:libfabric/2.3.1:cray-pals/1.9.2:cray-libpals/1.9.2
+LMOD_VERSION=9.0.5
+LOADEDMODULES=gcc/14.3.0:oneapi/release/2026.1.0:mpich/prd/5.0.0.aurora_test.87e2045:libfabric/2.3.1:cray-pals/1.9.2:cray-libpals/1.9.2:intel_gpu_umd_aicoe/2026.06.19:gcc-runtime/14.3.0-pzdp6un:intel-oneapi-runtime/2026.1.0-sesoxjw:hdf5/1.14.6:pti-gpu/0.17.0:miniforge3/25.11.0-1:frameworks/2026.1.0
+ \local ask_conda;
+LOGNAME=kaushikvelusamy
+MACHTYPE=x86_64-suse-linux
+MAIL=/var/spool/mail/kaushikvelusamy
+MANPATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/share/man:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/man:/opt/cray/pals/man:/opt/cray/libfabric/2.3.1/share/man:/opt/aurora/26.181.0/oneapi/debugger/latest/share/man:/opt/aurora/26.181.0/oneapi/compiler/latest/share/man:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/share/man:/usr/share/lmod/lmod/share/man:/usr/local/man:/usr/share/man:/opt/c3/man:/opt/pbs/share/man:/opt/clmgr/man:/opt/sgi/share/man:/opt/clmgr/share/man:/opt/clmgr/lib/cm-cli/man::
+MINICOM=-c on
+MINIFORGE3_ROOT=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i
+MKL_ROOT=/opt/aurora/26.181.0/oneapi/mkl/latest
+MKLROOT=/opt/aurora/26.181.0/oneapi/mkl/latest
+MODULEPATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/mpich/5.0.0.aurora_test.87e2045-frxgreu/Core:/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/mpich/5.0.0.aurora_test.87e2045-frxgreu/intel-oneapi-compilers/2026.1.0:/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/Core:/opt/aurora/26.181.0/spack/unified/1.1.1/install/modulefiles/intel-oneapi-compilers/2026.1.0:/usr/share/lmod/modulefiles/Linux:/usr/share/lmod/modulefiles/Core:/usr/share/lmod/lmod/modulefiles/Core:/opt/cray/pals/lmod/modulefiles/core:/opt/cray/modulefiles:/opt/aurora/26.181.0/modulefiles:/opt/aurora/26.26.0/modulefiles
+MODULEPATH_ROOT=/usr/share/lmod/modulefiles
+MODULESHOME=/usr/share/lmod/lmod
+_ModuleTable001_=X01vZHVsZVRhYmxlXyA9IHsKTVR2ZXJzaW9uID0gMywKY19yZWJ1aWxkVGltZSA9IGZhbHNlLApjX3Nob3J0VGltZSA9IGZhbHNlLApkZXB0aFQgPSB7fSwKZmFtaWx5ID0gewpjb21waWxlciA9ICJnY2MiLApmcmFtZXdvcmtzID0gImZyYW1ld29ya3MiLAppbnRlbF9ncHVfdW1kX2FpY29lID0gImludGVsX2dwdV91bWRfYWljb2UiLAptcGkgPSAibXBpY2giLApvbmVhcGkgPSAib25lYXBpIiwKfSwKbVQgPSB7ClsiY3JheS1saWJwYWxzIl0gPSB7CmZuID0gIi9vcHQvY3JheS9wYWxzL2xtb2QvbW9kdWxlZmlsZXMvY29yZS9jcmF5LWxpYnBhbHMvMS45LjIubHVhIiwKZnVsbE5hbWUgPSAiY3JheS1saWJwYWxzLzEuOS4yIiwKbG9hZE9yZGVyID0gNiwKcHJvcFQgPSB7fSwK
+_ModuleTable002_=c3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJjcmF5LWxpYnBhbHMvMS45LjIiLAp3ViA9ICJeMDAwMDAwMDEuMDAwMDAwMDA5LjAwMDAwMDAwMi4qemZpbmFsIiwKfSwKWyJjcmF5LXBhbHMiXSA9IHsKZm4gPSAiL29wdC9jcmF5L3BhbHMvbG1vZC9tb2R1bGVmaWxlcy9jb3JlL2NyYXktcGFscy8xLjkuMi5sdWEiLApmdWxsTmFtZSA9ICJjcmF5LXBhbHMvMS45LjIiLApsb2FkT3JkZXIgPSA1LApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImNyYXktcGFscy8xLjkuMiIsCndWID0gIl4wMDAwMDAwMS4wMDAwMDAwMDkuMDAwMDAwMDAyLip6ZmluYWwiLAp9LApmcmFtZXdvcmtzID0g
+_ModuleTable003_=ewpkZXBUID0gewpkZXBBID0gewp7CnNuID0gIm9uZWFwaSIsCnZlcnNpb24gPSB7CmtpbmQgPSAiZml4ZWQiLAp2YWx1ZSA9ICJyZWxlYXNlLzIwMjYuMS4wIiwKfSwKfSwKewpzbiA9ICJpbnRlbF9ncHVfdW1kX2FpY29lIiwKdmVyc2lvbiA9IHsKa2luZCA9ICJib29sIiwKdmFsdWUgPSB0cnVlLAp9LAp9LAp7CnNuID0gImhkZjUiLAp2ZXJzaW9uID0gewpraW5kID0gImJvb2wiLAp2YWx1ZSA9IHRydWUsCn0sCn0sCnsKc24gPSAicHRpLWdwdSIsCnZlcnNpb24gPSB7CmtpbmQgPSAiYm9vbCIsCnZhbHVlID0gdHJ1ZSwKfSwKfSwKewpzbiA9ICJtaW5pZm9yZ2UzIiwKdmVyc2lvbiA9IHsKa2luZCA9ICJib29sIiwKdmFsdWUgPSB0cnVlLAp9LAp9LAp9LAp9LApmbiA9ICIv
+_ModuleTable004_=b3B0L2F1cm9yYS8yNi4xODEuMC9tb2R1bGVmaWxlcy9mcmFtZXdvcmtzLzIwMjYuMS4wLmx1YSIsCmZ1bGxOYW1lID0gImZyYW1ld29ya3MvMjAyNi4xLjAiLApsb2FkT3JkZXIgPSAxMywKcHJvcFQgPSB7fSwKc3RhY2tEZXB0aCA9IDAsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJmcmFtZXdvcmtzIiwKd1YgPSAiMDAwMDAyMDI2LjAwMDAwMDAwMS4qemZpbmFsIiwKfSwKZ2NjID0gewphY3Rpb25BID0gewpbW3ByZXBlbmRfcGF0aCgiTU9EVUxFUEFUSCIsIi9vcHQvYXVyb3JhLzI2LjE4MS4wL3NwYWNrL3VuaWZpZWQvMS4xLjEvaW5zdGFsbC9tb2R1bGVmaWxlcy9Db3JlIildXSwKfSwKZm4gPSAiL29wdC9hdXJvcmEvMjYuMTgxLjAvc3BhY2svdW5pZmllZC8x
+_ModuleTable005_=LjEuMS9pbnN0YWxsL21vZHVsZWZpbGVzL0NvcmUvZ2NjLzE0LjMuMC5sdWEiLApmdWxsTmFtZSA9ICJnY2MvMTQuMy4wIiwKbG9hZE9yZGVyID0gMSwKcHJvcFQgPSB7fSwKcmVmX2NvdW50ID0gMSwKc3RhY2tEZXB0aCA9IDEsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJnY2MvMTQuMy4wIiwKd1YgPSAiMDAwMDAwMDE0LjAwMDAwMDAwMy4qemZpbmFsIiwKfSwKWyJnY2MtcnVudGltZSJdID0gewpmbiA9ICIvb3B0L2F1cm9yYS8yNi4xODEuMC9zcGFjay91bmlmaWVkLzEuMS4xL2luc3RhbGwvbW9kdWxlZmlsZXMvQ29yZS9nY2MtcnVudGltZS8xNC4zLjAtcHpkcDZ1bi5sdWEiLApmdWxsTmFtZSA9ICJnY2MtcnVudGltZS8xNC4zLjAtcHpkcDZ1biIsCmxvYWRP
+_ModuleTable006_=cmRlciA9IDgsCm1vZHVsZUtpbmRUID0gewpraW5kID0gImhpZGRlbiIsCn0sCnByb3BUID0ge30sCnJlZl9jb3VudCA9IDEsCnN0YWNrRGVwdGggPSAzLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiZ2NjLXJ1bnRpbWUvMTQuMy4wLXB6ZHA2dW4iLAp3ViA9ICIwMDAwMDAwMTQuMDAwMDAwMDAzLip6ZHAuMDAwMDAwMDA2Lip1bi4qemZpbmFsIiwKfSwKaGRmNSA9IHsKZGVwVCA9IHsKZGVwQSA9IHsKewpzbiA9ICJpbnRlbC1vbmVhcGktcnVudGltZSIsCnZlcnNpb24gPSB7CmtpbmQgPSAiZml4ZWQiLAp2YWx1ZSA9ICIyMDI2LjEuMC1zZXNveGp3IiwKfSwKfSwKewpzbiA9ICJtcGljaCIsCnZlcnNpb24gPSB7CmtpbmQgPSAiZml4ZWQiLAp2YWx1ZSA9ICJwcmQv
+_ModuleTable007_=NS4wLjAuYXVyb3JhX3Rlc3QuODdlMjA0NSIsCn0sCn0sCn0sCn0sCmZuID0gIi9vcHQvYXVyb3JhLzI2LjE4MS4wL3NwYWNrL3VuaWZpZWQvMS4xLjEvaW5zdGFsbC9tb2R1bGVmaWxlcy9tcGljaC81LjAuMC5hdXJvcmFfdGVzdC44N2UyMDQ1LWZyeGdyZXUvaW50ZWwtb25lYXBpLWNvbXBpbGVycy8yMDI2LjEuMC9oZGY1LzEuMTQuNi5sdWEiLApmdWxsTmFtZSA9ICJoZGY1LzEuMTQuNiIsCmxvYWRPcmRlciA9IDEwLApwcm9wVCA9IHt9LApyZWZfY291bnQgPSAxLApzdGFja0RlcHRoID0gMSwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImhkZjUiLAp3ViA9ICJeMDAwMDAwMDEuMDAwMDAwMDE0LjAwMDAwMDAwNi4qemZpbmFsIiwKfSwKWyJpbnRlbC1vbmVhcGkt
+_ModuleTable008_=cnVudGltZSJdID0gewpkZXBUID0gewpkZXBBID0gewp7CnNuID0gImdjYy1ydW50aW1lIiwKdmVyc2lvbiA9IHsKa2luZCA9ICJmaXhlZCIsCnZhbHVlID0gIjE0LjMuMC1wemRwNnVuIiwKfSwKfSwKfSwKfSwKZm4gPSAiL29wdC9hdXJvcmEvMjYuMTgxLjAvc3BhY2svdW5pZmllZC8xLjEuMS9pbnN0YWxsL21vZHVsZWZpbGVzL0NvcmUvaW50ZWwtb25lYXBpLXJ1bnRpbWUvMjAyNi4xLjAtc2Vzb3hqdy5sdWEiLApmdWxsTmFtZSA9ICJpbnRlbC1vbmVhcGktcnVudGltZS8yMDI2LjEuMC1zZXNveGp3IiwKbG9hZE9yZGVyID0gOSwKbW9kdWxlS2luZFQgPSB7CmtpbmQgPSAiaGlkZGVuIiwKfSwKcHJvcFQgPSB7fSwKcmVmX2NvdW50ID0gMiwKc3RhY2tEZXB0aCA9IDIsCnN0
+_ModuleTable009_=YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJpbnRlbC1vbmVhcGktcnVudGltZS8yMDI2LjEuMC1zZXNveGp3IiwKd1YgPSAiMDAwMDAyMDI2LjAwMDAwMDAwMS4qc2Vzb3hqdy4qemZpbmFsIiwKfSwKaW50ZWxfZ3B1X3VtZF9haWNvZSA9IHsKZm4gPSAiL29wdC9hdXJvcmEvMjYuMTgxLjAvbW9kdWxlZmlsZXMvaW50ZWxfZ3B1X3VtZF9haWNvZS8yMDI2LjA2LjE5Lmx1YSIsCmZ1bGxOYW1lID0gImludGVsX2dwdV91bWRfYWljb2UvMjAyNi4wNi4xOSIsCmxvYWRPcmRlciA9IDcsCnByb3BUID0ge30sCnJlZl9jb3VudCA9IDEsCnN0YWNrRGVwdGggPSAxLApzdGF0dXMgPSAiYWN0aXZlIiwKdXNlck5hbWUgPSAiaW50ZWxfZ3B1X3VtZF9haWNvZSIsCndWID0gIl4wMDAw
+_ModuleTable010_=MjAyNi4wMDAwMDAwMDYuMDAwMDAwMDE5Lip6ZmluYWwiLAp9LApsaWJmYWJyaWMgPSB7CmZuID0gIi9vcHQvY3JheS9tb2R1bGVmaWxlcy9saWJmYWJyaWMvMi4zLjEiLApmdWxsTmFtZSA9ICJsaWJmYWJyaWMvMi4zLjEiLApsb2FkT3JkZXIgPSA0LApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gImxpYmZhYnJpYy8yLjMuMSIsCndWID0gIl4wMDAwMDAwMi4wMDAwMDAwMDMuMDAwMDAwMDAxLip6ZmluYWwiLAp9LAptaW5pZm9yZ2UzID0gewpmbiA9ICIvb3B0L2F1cm9yYS8yNi4xODEuMC9zcGFjay91bmlmaWVkLzEuMS4xL2luc3RhbGwvbW9kdWxlZmlsZXMvQ29yZS9taW5pZm9yZ2UzLzI1LjExLjAtMS5sdWEiLApm
+_ModuleTable011_=dWxsTmFtZSA9ICJtaW5pZm9yZ2UzLzI1LjExLjAtMSIsCmxvYWRPcmRlciA9IDEyLApwcm9wVCA9IHt9LApyZWZfY291bnQgPSAxLApzdGFja0RlcHRoID0gMSwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gIm1pbmlmb3JnZTMiLAp3ViA9ICIwMDAwMDAwMjUuMDAwMDAwMDExLip6ZmluYWwtLjAwMDAwMDAwMS4qemZpbmFsIiwKfSwKbXBpY2ggPSB7CmFjdGlvbkEgPSB7CgpbW3ByZXBlbmRfcGF0aCgiTU9EVUxFUEFUSCIsIi9vcHQvYXVyb3JhLzI2LjE4MS4wL3NwYWNrL3VuaWZpZWQvMS4xLjEvaW5zdGFsbC9tb2R1bGVmaWxlcy9tcGljaC81LjAuMC5hdXJvcmFfdGVzdC44N2UyMDQ1LWZyeGdyZXUvaW50ZWwtb25lYXBpLWNvbXBpbGVycy8yMDI2LjEuMCIpXV0s
+_ModuleTable012_=IFtbcHJlcGVuZF9wYXRoKCJNT0RVTEVQQVRIIiwiL29wdC9hdXJvcmEvMjYuMTgxLjAvc3BhY2svdW5pZmllZC8xLjEuMS9pbnN0YWxsL21vZHVsZWZpbGVzL21waWNoLzUuMC4wLmF1cm9yYV90ZXN0Ljg3ZTIwNDUtZnJ4Z3JldS9Db3JlIildXSwKfSwKZm4gPSAiL29wdC9hdXJvcmEvMjYuMTgxLjAvc3BhY2svdW5pZmllZC8xLjEuMS9pbnN0YWxsL21vZHVsZWZpbGVzL2ludGVsLW9uZWFwaS1jb21waWxlcnMvMjAyNi4xLjAvbXBpY2gvcHJkLzUuMC4wLmF1cm9yYV90ZXN0Ljg3ZTIwNDUubHVhIiwKZnVsbE5hbWUgPSAibXBpY2gvcHJkLzUuMC4wLmF1cm9yYV90ZXN0Ljg3ZTIwNDUiLApsb2FkT3JkZXIgPSAzLApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVz
+_ModuleTable013_=ID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gIm1waWNoL3ByZC81LjAuMC5hdXJvcmFfdGVzdC44N2UyMDQ1IiwKd1YgPSAiXnByZC9eMDAwMDAwMDUuKmF1cm9yYS4qXy4qdGVzdC4wMDAwMDAwODcuKmUuMDAwMDAyMDQ1Lip6ZmluYWwiLAp9LApvbmVhcGkgPSB7CmFjdGlvbkEgPSB7CgpbW3ByZXBlbmRfcGF0aCgiTU9EVUxFUEFUSCIsIi9vcHQvYXVyb3JhLzI2LjE4MS4wL3NwYWNrL3VuaWZpZWQvMS4xLjEvaW5zdGFsbC9tb2R1bGVmaWxlcy9Db3JlIildXSwgW1twcmVwZW5kX3BhdGgoIk1PRFVMRVBBVEgiLCIvb3B0L2F1cm9yYS8yNi4xODEuMC9zcGFjay91bmlmaWVkLzEuMS4xL2luc3RhbGwvbW9kdWxlZmlsZXMvaW50ZWwtb25lYXBpLWNvbXBpbGVycy8yMDI2LjEuMCIp
+_ModuleTable014_=XV0sCn0sCmRlcFQgPSB7CmRlcEEgPSB7CnsKc24gPSAiZ2NjIiwKdmVyc2lvbiA9IHsKa2luZCA9ICJmaXhlZCIsCnZhbHVlID0gIjE0LjMuMCIsCn0sCn0sCn0sCn0sCmZuID0gIi9vcHQvYXVyb3JhLzI2LjE4MS4wL21vZHVsZWZpbGVzL29uZWFwaS9yZWxlYXNlLzIwMjYuMS4wIiwKZnVsbE5hbWUgPSAib25lYXBpL3JlbGVhc2UvMjAyNi4xLjAiLApsb2FkT3JkZXIgPSAyLApwcm9wVCA9IHt9LApzdGFja0RlcHRoID0gMCwKc3RhdHVzID0gImFjdGl2ZSIsCnVzZXJOYW1lID0gIm9uZWFwaS9yZWxlYXNlLzIwMjYuMS4wIiwKd1YgPSAiXnJlbGVhc2UvXjAwMDAyMDI2LjAwMDAwMDAwMS4qemZpbmFsIiwKfSwKWyJwdGktZ3B1Il0gPSB7CmRlcFQgPSB7CmRlcEEgPSB7CnsK
+_ModuleTable015_=c24gPSAiaW50ZWwtb25lYXBpLXJ1bnRpbWUiLAp2ZXJzaW9uID0gewpraW5kID0gImZpeGVkIiwKdmFsdWUgPSAiMjAyNi4xLjAtc2Vzb3hqdyIsCn0sCn0sCnsKc24gPSAibXBpY2giLAp2ZXJzaW9uID0gewpraW5kID0gImZpeGVkIiwKdmFsdWUgPSAicHJkLzUuMC4wLmF1cm9yYV90ZXN0Ljg3ZTIwNDUiLAp9LAp9LAp9LAp9LApmbiA9ICIvb3B0L2F1cm9yYS8yNi4xODEuMC9zcGFjay91bmlmaWVkLzEuMS4xL2luc3RhbGwvbW9kdWxlZmlsZXMvbXBpY2gvNS4wLjAuYXVyb3JhX3Rlc3QuODdlMjA0NS1mcnhncmV1L2ludGVsLW9uZWFwaS1jb21waWxlcnMvMjAyNi4xLjAvcHRpLWdwdS8wLjE3LjAubHVhIiwKZnVsbE5hbWUgPSAicHRpLWdwdS8wLjE3LjAiLApsb2FkT3Jk
+_ModuleTable016_=ZXIgPSAxMSwKcHJvcFQgPSB7fSwKcmVmX2NvdW50ID0gMSwKc3RhY2tEZXB0aCA9IDEsCnN0YXR1cyA9ICJhY3RpdmUiLAp1c2VyTmFtZSA9ICJwdGktZ3B1IiwKd1YgPSAiXjAwMDAwMDAwLjAwMDAwMDAxNy4qemZpbmFsIiwKfSwKfSwKbXBhdGhBID0gewoKIi9vcHQvYXVyb3JhLzI2LjE4MS4wL3NwYWNrL3VuaWZpZWQvMS4xLjEvaW5zdGFsbC9tb2R1bGVmaWxlcy9tcGljaC81LjAuMC5hdXJvcmFfdGVzdC44N2UyMDQ1LWZyeGdyZXUvQ29yZSIKLCAiL29wdC9hdXJvcmEvMjYuMTgxLjAvc3BhY2svdW5pZmllZC8xLjEuMS9pbnN0YWxsL21vZHVsZWZpbGVzL21waWNoLzUuMC4wLmF1cm9yYV90ZXN0Ljg3ZTIwNDUtZnJ4Z3JldS9pbnRlbC1vbmVhcGktY29tcGlsZXJzLzIw
+_ModuleTable017_=MjYuMS4wIgosICIvb3B0L2F1cm9yYS8yNi4xODEuMC9zcGFjay91bmlmaWVkLzEuMS4xL2luc3RhbGwvbW9kdWxlZmlsZXMvQ29yZSIKLCAiL29wdC9hdXJvcmEvMjYuMTgxLjAvc3BhY2svdW5pZmllZC8xLjEuMS9pbnN0YWxsL21vZHVsZWZpbGVzL2ludGVsLW9uZWFwaS1jb21waWxlcnMvMjAyNi4xLjAiCiwgIi91c3Ivc2hhcmUvbG1vZC9tb2R1bGVmaWxlcy9MaW51eCIsICIvdXNyL3NoYXJlL2xtb2QvbW9kdWxlZmlsZXMvQ29yZSIKLCAiL3Vzci9zaGFyZS9sbW9kL2xtb2QvbW9kdWxlZmlsZXMvQ29yZSIKLCAiL29wdC9jcmF5L3BhbHMvbG1vZC9tb2R1bGVmaWxlcy9jb3JlIiwgIi9vcHQvY3JheS9tb2R1bGVmaWxlcyIKLCAiL29wdC9hdXJvcmEvMjYuMTgxLjAvbW9k
+_ModuleTable018_=dWxlZmlsZXMiLCAiL29wdC9hdXJvcmEvMjYuMjYuMC9tb2R1bGVmaWxlcyIsCn0sCnN5c3RlbUJhc2VNUEFUSCA9ICIvdXNyL3NoYXJlL2xtb2QvbW9kdWxlZmlsZXMvTGludXg6L3Vzci9zaGFyZS9sbW9kL21vZHVsZWZpbGVzL0NvcmU6L3Vzci9zaGFyZS9sbW9kL2xtb2QvbW9kdWxlZmlsZXMvQ29yZTovb3B0L2NyYXkvcGFscy9sbW9kL21vZHVsZWZpbGVzL2NvcmU6L29wdC9jcmF5L21vZHVsZWZpbGVzOi9vcHQvYXVyb3JhLzI2LjE4MS4wL21vZHVsZWZpbGVzOi9vcHQvYXVyb3JhLzI2LjI2LjAvbW9kdWxlZmlsZXMiLAp9Cg==
+_ModuleTable_Sz_=18
+MORE=-sl
+MPICC=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/bin/mpicc
+MPICH_ROOT=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu
+MPICXX=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/bin/mpicxx
+MPIF77=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/bin/mpif77
+MPIF90=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/bin/mpif90
+MPI_HOME=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu
+MPIR_CVAR_CH4_OFI_EAGER_THRESHOLD=1000000
+MPIR_CVAR_CH4_OFI_MAX_NICS=1
+MPIR_CVAR_CH4_SHM_POSIX_TOPO_ENABLE=1
+MPIR_CVAR_ERROR_CHECKING=1
+MPIR_CVAR_INIT_SKIP_PMI_BARRIER=0
+MPIR_CVAR_PROGRESS_TIMEOUT=600
+MPI_ROOT=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu
+NEO_CACHE_PERSISTENT=0
+NEOReadDebugKeys=1
+NLSPATH=/opt/aurora/26.181.0/oneapi/compiler/latest/lib/compiler/locale/%l_%t/%N
+OCL_ICD_FILENAMES=libigdrcl.so:libintelocl.so
+OMP_NUM_THREADS=1
+OMP_TARGET_OFFLOAD=MANDATORY
+ONEAPI_DEVICE_SELECTOR=level_zero:gpu
+ONEAPI_ROOT=/opt/aurora/26.181.0/oneapi
+OSCAR_HOME=/opt/oscar
+OSTYPE=linux
+PAGER=less
+PALS_PMI=pmix
+PALS_TRANSFER=0
+PATH=/home/morozov/ALCF4-Benchmarks/DLComm/install-dir/bin:/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/bin:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/condabin:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/bin:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym/bin:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/bin:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/bin:/opt/cray/pals/bin:/opt/cray/libfabric/2.3.1/bin:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/bin:/opt/aurora/26.181.0/support/tools/gpu_validation:/opt/aurora/26.181.0/support/tools/mpi_wrapper_utils:/opt/aurora/26.181.0/oneapi/ishmem/latest/bin:/opt/aurora/26.181.0/oneapi/advisor/latest/bin64:/opt/aurora/26.181.0/oneapi/vtune/latest/bin64:/opt/aurora/26.181.0/oneapi/debugger/latest/opt/debugger/bin:/opt/aurora/26.181.0/oneapi/mkl/latest/bin:/opt/aurora/26.181.0/oneapi/compiler/latest/bin:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/gcc-14.3.0-siitp7a/bin:/opt/clmgr/sbin:/opt/clmgr/bin:/opt/sgi/sbin:/opt/sgi/bin:/home/kaushikvelusamy/.local/bin:/usr/local/bin:/usr/bin:/bin:/opt/c3/bin:/usr/lib/mit/bin:/usr/lib/mit/sbin:/opt/pbs/bin
+PBS_JOBID=12486459.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov
+PBS_NODEFILE=/var/spool/pbs/aux/12486459.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov
+PELOCAL_PRGENV=true
+PE_PALS_PKGCONFIG_LIBS=libpals
+PE_PKGCONFIG_PRODUCTS=PE_PALS
+PKG_CONFIG_PATH=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/miniforge3-25.11.0-1-khkcc6i/lib/pkgconfig:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/hdf5-1.14.6-h7d6au5/lib/pkgconfig:/opt/aurora/26.181.0/intel-gpu-umd/2026.06.19/lib64/pkgconfig:/opt/cray/pals/lib/pkgconfig:/opt/cray/libfabric/2.3.1/lib64/pkgconfig:/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/mpich-5.0.0.aurora_test.87e2045-frxgreu/lib/pkgconfig:/opt/aurora/26.181.0/oneapi/ishmem/latest/lib/pkgconfig:/opt/aurora/26.181.0/oneapi/ippcp/latest/lib/pkgconfig:/opt/aurora/26.181.0/oneapi/advisor/latest/include/pkgconfig/lib64:/opt/aurora/26.181.0/oneapi/vtune/latest/include/pkgconfig/lib64:/opt/aurora/26.181.0/oneapi/dpl/latest/lib/pkgconfig:/opt/aurora/26.181.0/oneapi/ccl/latest/lib/pkgconfig:/opt/aurora/26.181.0/oneapi/dal/latest/lib/pkgconfig:/opt/aurora/26.181.0/oneapi/dnnl/latest/lib/pkgconfig:/opt/aurora/26.181.0/oneapi/tbb/latest/lib/pkgconfig:/opt/aurora/26.181.0/oneapi/mkl/latest/lib/pkgconfig:/opt/aurora/26.181.0/oneapi/compiler/latest/lib/pkgconfig
+PROFILEREAD=true
+ PS1="$CONDA_PS1_BACKUP";
+PTI_GPU_ROOT=/opt/aurora/26.181.0/spack/unified/1.1.1/install/linux-x86_64/pti-gpu-0.17.0-jjvueym
+PWD=/home/kaushikvelusamy
+PYTHONPATH=/home/morozov/ALCF4-Benchmarks/DLComm/install-dir:/opt/aurora/26.181.0/oneapi/advisor/latest/pythonapi
+PYTHONUSERBASE=/home/kaushikvelusamy/.local/sunspot/frameworks/2026.1.0
+ \rehash;
+ return $__lmod_my_status
+ set +$__lmod_sh_dbg;
+ set -$__lmod_sh_dbg;
+SHELL=/bin/bash
+SHLVL=2
+SSH_CLIENT=10.126.128.17 54030 22
+SSH_CONNECTION=10.126.128.17 54030 10.126.192.15 22
+SSH_SENDS_LOCALE=yes
+TBB_ROOT=/opt/aurora/26.181.0/oneapi/tbb/latest
+TBBROOT=/opt/aurora/26.181.0/oneapi/tbb/latest
+TCM_ROOT=/opt/aurora/26.181.0/oneapi/tcm/latest
+TCMROOT=/opt/aurora/26.181.0/oneapi/tcm/latest
+TMOUT=1800
+TORCH_CPP_LOG_LEVEL=ERROR
+UMF_ROOT=/opt/aurora/26.181.0/oneapi/umf/latest
+UMFROOT=/opt/aurora/26.181.0/oneapi/umf/latest
+ \unset CONDA_PS1_BACKUP;
+ unset __lmod_sh_dbg;
+USE_PCM_DB=2
+USER=kaushikvelusamy
+_=/usr/bin/env
+ *v*)
+VTUNE_PROFILER_2025_DIR=/opt/aurora/26.181.0/oneapi/vtune/latest
+VTUNE_PROFILER_DIR=/opt/aurora/26.181.0/oneapi/vtune/latest
+ *v*x*)
+WINDOWMANAGER=xterm
+ *x*)
+XDG_CONFIG_DIRS=/etc/xdg
+XDG_DATA_DIRS=/usr/share
+XDG_RUNTIME_DIR=/run/user/36160
+XDG_SESSION_CLASS=user
+XDG_SESSION_ID=6042
+XDG_SESSION_TYPE=tty
+XKEYSYMDB=/usr/X11R6/lib/X11/XKeysymDB
+XNLSPATH=/usr/X11R6/lib/X11/nls
+ZE_ENABLE_API_TRACING=1
+ZE_ENABLE_PCI_ID_DEVICE_ORDER=1
+ZE_FLAT_DEVICE_HIERARCHY=FLAT
