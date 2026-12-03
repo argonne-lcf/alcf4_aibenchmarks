@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-03T17:45:15.671713+00:00",
+  "provenance": {
+    "git": null,
+    "config_sha256": "6d142ed1e9a823c29158b75e3aca2c992cfd45b6775f64297066f2990b18560c",
+    "hostname": "x1921c2s7b0n0",
+    "platform": "Linux-6.4.0-150700.53.90-default-x86_64-with-glibc2.38",
+    "libraries": {
+      "python": "3.12.12",
+      "torch": "2.13.0a0+gitcf30153",
+      "torch_backend_cuda": false,
+      "torch_backend_xpu": true,
+      "mpi4py": "4.1.2"
+    },
+    "launch_env": {
+      "PALS_LOCAL_SIZE": "6",
+      "PBS_JOBID": "12486434.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov",
+      "PBS_NODEFILE": "/var/spool/pbs/aux/12486434.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov",
+      "CCL_PROCESS_LAUNCHER": "pmix",
+      "FI_PROVIDER": "cxi,tcp;ofi_rxm"
+    }
+  },
+  "run": {
+    "mpi_size": 6,
+    "comm_mode": null,
+    "collective": null,
+    "framework": "pytorch"
+  },
+  "correctness": {
+    "enabled": true,
+    "total_checks": 60,
+    "total_failures": 0,
+    "total_skipped": 0,
+    "passed": true
+  },
+  "measurements": [
+    {
+      "label": "(Flatview)",
+      "collective": "allreduce",
+      "comm_mode": "flatview",
+      "group_size": 6,
+      "buffer_bytes": 1048576,
+      "logging_rank": 0,
+      "times_s": [
+        0.0004656771197915077,
+        0.0003480389714241028,
+        0.0002737098839133978,
+        0.00026432890444993973,
+        0.0002534170635044575
+      ],
+      "time_stats_s": {
+        "count": 4,
+        "first": 0.0004656771197915077,
+        "min": 0.0002534170635044575,
+        "max": 0.0003480389714241028,
+        "mean": 0.00028487370582297444,
+        "median": 0.00026901939418166876,
+        "stddev": 4.2918880489835676e-05,
+        "p99": 0.0003480389714241028,
+        "dropped_first": true
+      },
+      "busbw_factor": 1.6666666666666667,
+      "algbw_median_bytes_per_s": 3897771025.7272263,
+      "busbw_median_bytes_per_s": 6496285042.878711
+    },
+    {
+      "label": "(Flatview)",
+      "collective": "allreduce",
+      "comm_mode": "flatview",
+      "group_size": 6,
+      "buffer_bytes": 1073741824,
+      "logging_rank": 0,
+      "times_s": [
+        0.026629420928657055,
+        0.026747437892481685,
+        0.02675211103633046,
+        0.026705258060246706,
+        0.02673750906251371
+      ],
+      "time_stats_s": {
+        "count": 4,
+        "first": 0.026629420928657055,
+        "min": 0.026705258060246706,
+        "max": 0.02675211103633046,
+        "mean": 0.02673557901289314,
+        "median": 0.026742473477497697,
+        "stddev": 2.1111024647111915e-05,
+        "p99": 0.02675211103633046,
+        "dropped_first": true
+      },
+      "busbw_factor": 1.6666666666666667,
+      "algbw_median_bytes_per_s": 40151178420.48134,
+      "busbw_median_bytes_per_s": 66918630700.80223
+    }
+  ]
+}

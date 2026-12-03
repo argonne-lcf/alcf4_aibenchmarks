@@ -1,0 +1,49 @@
+/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/library.py:505: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::topk(Tensor self, SymInt k, int dim=-1, bool largest=True, bool sorted=True) -> (Tensor values, Tensor indices)
+    registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: XPU
+  previous kernel: registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterCPU_1.cpp:9289
+       new kernel: registered at /opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/__init__.py:3095 (Triggered internally at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/library.py:505: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::topk(Tensor self, SymInt k, int dim=-1, bool largest=True, bool sorted=True) -> (Tensor values, Tensor indices)
+    registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: XPU
+  previous kernel: registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterCPU_1.cpp:9289
+       new kernel: registered at /opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/__init__.py:3095 (Triggered internally at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+x1921c2s7b0n0:xpu:0 -> x1921c2s7b0n0:xpu:0 | 1 GiB
+CPU affinity: source [4], destination [4]
+RUN CONFIG: {"source_host_id": 1, "source_host_name": "x1921c2s7b0n0", "source_cpu_id": 4, "source_cpu_affinity": [4], "source_gpu_id": 0, "destination_host_id": 1, "destination_host_name": "x1921c2s7b0n0", "destination_cpu_id": 4, "destination_cpu_affinity": [4], "destination_gpu_id": 0, "source_device": "x1921c2s7b0n0:xpu:0", "destination_device": "x1921c2s7b0n0:xpu:0", "direction": "unidirectional", "host_memory": "both", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "physical link unknown", "overlap_verified": false}
+
+=== Host memory: pinned ===
+Iteration   Copy (ms)   Bandwidth (GB/s)
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | timed iteration=1 | 24.799 ms | 43.30 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | timed iteration=2 | 2.075 ms | 517.53 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | timed iteration=3 | 2.055 ms | 522.46 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | timed iteration=4 | 2.058 ms | 521.80 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | timed iteration=5 | 2.059 ms | 521.46 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | timed iteration=6 | 2.050 ms | 523.88 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | timed iteration=7 | 2.053 ms | 523.07 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | timed iteration=8 | 2.054 ms | 522.65 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | timed iteration=9 | 2.056 ms | 522.12 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | timed iteration=10 | 2.061 ms | 520.94 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=XPU-pinned | median | 2.057 ms | 521.96 GB/s
+Median: 2.057 ms | 521.96 GB/s | verified
+
+=== Host memory: pageable ===
+Iteration   Copy (ms)   Bandwidth (GB/s)
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | timed iteration=1 | 2.180 ms | 492.44 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | timed iteration=2 | 2.055 ms | 522.44 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | timed iteration=3 | 2.056 ms | 522.20 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | timed iteration=4 | 2.060 ms | 521.35 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | timed iteration=5 | 2.060 ms | 521.17 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | timed iteration=6 | 2.057 ms | 521.97 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | timed iteration=7 | 2.052 ms | 523.38 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | timed iteration=8 | 2.058 ms | 521.83 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | timed iteration=9 | 2.051 ms | 523.54 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | timed iteration=10 | 2.056 ms | 522.34 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:0 | host=ordinary/pageable | median | 2.057 ms | 522.08 GB/s
+Median: 2.057 ms | 522.08 GB/s | verified

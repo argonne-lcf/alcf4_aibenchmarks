@@ -1,0 +1,90 @@
+#!/bin/bash
+
+module load frameworks
+module list
+
+cd $PBS_O_WORKDIR
+
+echo Jobid: $PBS_JOBID
+echo Running on host `hostname`
+echo Running on nodes `cat $PBS_NODEFILE`
+
+NNODES=`wc -l < $PBS_NODEFILE`
+NRANKS=6         # Number of MPI ranks per node
+NDEVICES=6       # Number of devices and the list for the input file
+LIST_DEVICES="[0,1,2,3,4,5]"
+NTOTRANKS=$(( NNODES * NRANKS ))
+
+cat << EOF > allreduce.yaml
+framework: pytorch
+ccl_backend: xccl
+extended_logging: off
+barrier: on
+device_type: gpu
+memory_source: gpu
+order_of_run: [allreduce-1MiB, allreduce-1GiB]
+allreduce-1MiB:
+  comm_group: flatview
+  num_compute_nodes: $NNODES
+  num_devices_per_node: $NDEVICES
+  device_ids_per_node: $LIST_DEVICES
+  verify_correctness: on
+  collective:
+    collective_name: allreduce
+    collective_op: sum
+    scale_up_algorithm: default
+    scale_out_algorithm: default
+    iterations: 5
+    warmup_iterations: 2
+    add_mxm_compute: off
+    payload:
+      dtype: float32
+      count:
+      buffer_size: 1MB
+allreduce-1GiB:
+  comm_group: flatview
+  num_compute_nodes: $NNODES
+  num_devices_per_node: $NDEVICES
+  device_ids_per_node: $LIST_DEVICES
+  verify_correctness: on
+  collective:
+    collective_name: allreduce
+    collective_op: sum
+    scale_up_algorithm: default
+    scale_out_algorithm: default
+    iterations: 5
+    warmup_iterations: 2
+    add_mxm_compute: off
+    payload:
+      dtype: float32
+      count:
+      buffer_size: 1GB
+EOF
+
+
+# Select the project-local DLcomm installation without modifying the shared runtime.
+export DLCOMM_INSTALL=/home/morozov/ALCF4-Benchmarks/DLComm/install-dir
+
+# A bug for frameworks module, python intefers with host /usr/lib versions
+export LD_PRELOAD=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/libcrypto.so.3:/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/libssl.so.3
+
+# Make the project installation take precedence when importing Python packages.
+export PYTHONPATH="$DLCOMM_INSTALL${PYTHONPATH:+:$PYTHONPATH}"
+
+# Make the project-local command-line tools available.
+export PATH="$DLCOMM_INSTALL/bin:$PATH"
+
+# Expose XPU tiles as flat devices and limit CPU threading.
+export ZE_FLAT_DEVICE_HIERARCHY=FLAT
+export OMP_NUM_THREADS=1
+
+# Configure oneCCL/XCCL bootstrap and transport for the PALS/MPI launcher.
+export CCL_PROCESS_LAUNCHER=pmix 
+export CCL_ATL_TRANSPORT=mpi 
+export CCL_KVS_MODE=mpi
+
+# Send DLcomm result files to this run directory.
+export DL_COMM_LOG_DIR=.
+
+mpiexec -np $NTOTRANKS -ppn $NRANKS python -m dl_comm.dl_comm_main --config-path=$PBS_O_WORKDIR --config-name=allreduce
+
