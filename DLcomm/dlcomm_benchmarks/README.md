@@ -47,42 +47,64 @@ Job Scripts for NCCL and XCCL can be found at https://github.com/argonne-lcf/DLc
 
 ### Local and MPI transfer benchmarks
 
-Both PBS jobs use `transfer.py` from this directory. Host IDs are MPI rank indices, starting at 0, with one rank per node. GPU IDs are the PyTorch XPU indices visible on each node. Use `host` or omit a GPU ID to select host memory at that endpoint.
+Use `2_simple_d2d_d2h_h2d/transfer_expanded.py` for local and MPI transfers. It uses PyTorch copies and mpi4py, with Intel XPU support required for device endpoints. Run the following commands in Bash inside an existing compute allocation, after loading the runtime environment. Two-node examples require two allocated nodes.
+
+Host IDs are MPI world-rank indices, starting at 0, with one rank per node. GPU IDs are the PyTorch XPU indices visible on each node. Use `host` or omit a GPU ID to select host memory at that endpoint. Each transfer uses a fixed 1 GiB int32 payload per direction.
 
 ```bash
+# From DLcomm/dlcomm_benchmarks:
+cd 2_simple_d2d_d2h_h2d
+export ZE_FLAT_DEVICE_HIERARCHY=FLAT
+export OMP_NUM_THREADS=1
+
 # Same-node peer copy, XPU 1 to XPU 2
-python -u transfer.py --source-host-id 0 --source-gpu-id 1 \
-    --destination-host-id 0 --destination-gpu-id 2
+mpiexec -np 1 -ppn 1 --cpu-bind none python -u transfer_expanded.py \
+    --source-host-id 0 --source-gpu-id 1 \
+    --destination-host-id 0 --destination-gpu-id 2 \
+    --host-memory both --direction unidirectional
 
 # Two-node device copy, staged through host memory and MPI
-mpiexec -np 2 -ppn 1 python -u transfer.py --source-host-id 0 --source-gpu-id 1 \
-    --destination-host-id 1 --destination-gpu-id 2
+mpiexec -np 2 -ppn 1 --cpu-bind none python -u transfer_expanded.py \
+    --source-host-id 0 --source-gpu-id 1 \
+    --destination-host-id 1 --destination-gpu-id 2 \
+    --host-memory both --direction bidirectional
 
 # Two-node host-to-host MPI copy
-mpiexec -np 2 -ppn 1 python -u transfer.py --source-host-id 0 --destination-host-id 1
+mpiexec -np 2 -ppn 1 --cpu-bind none python -u transfer_expanded.py \
+    --source-host-id 0 --source-gpu-id host \
+    --destination-host-id 1 --destination-gpu-id host \
+    --host-memory both --direction unidirectional
 ```
 
-For local H2H, set both host IDs to 0 and omit both GPU IDs. Use `--host-memory pinned` or `--host-memory pageable` to choose the host buffer type. The default is pageable for H2H and pinned for transfers involving an XPU. Run from the directory where you want `results.json` to be written. The PBS jobs accept endpoint overrides through `SOURCE_HOST_ID`, `SOURCE_GPU_ID`, `DESTINATION_HOST_ID`, and `DESTINATION_GPU_ID`. Set a GPU variable to `host` to use host memory.
+For local H2H, set both host IDs to 0 and both GPU IDs to `host`. For H2D or D2H, select `host` at one endpoint and an XPU index at the other. Local peer-XPU copies require confirmed peer access.
+
+`--host-memory` accepts `pinned`, `pageable`, or `both` (default). `both` runs separate cases for the two host allocation types. `--direction` accepts `unidirectional` (default) or `bidirectional`. Bidirectional results report aggregate bandwidth for two payloads and per-direction bandwidth over the shared completion interval; hardware overlap is not verified.
+
+Each successful launch writes `results.json` in its working directory, replacing any existing file with that name. Use separate working directories and an absolute path to `transfer_expanded.py` to retain results from multiple launches.
 
 #### Aurora host names and CPU binding
 
-Use `--source-host-name` and `--destination-host-name` in place of numeric host IDs. Names refer to nodes in the MPI allocation. The two CPU flags use Linux logical CPU IDs. Aurora CPUs 4 and 56 are on different sockets. [ALCF Aurora job guide](https://docs.alcf.anl.gov/aurora/running-jobs-aurora/#binding-mpi-ranks-and-threads-to-cores)
+Use `--source-host-name` and `--destination-host-name` instead of numeric host IDs when selecting nodes by name. Names must match the launched nodes' `socket.gethostname()` values (short or qualified); PBS `-hsn` aliases may need normalization. Numeric host IDs avoid this alias mismatch.
+
+The CPU flags use Linux logical CPU IDs. Use `--cpu-bind none` so the script can select CPUs within the allocation's allowed affinity. For example:
 
 ```bash
-# In a two-node PBS allocation, bind the source rank to CPU 4 and the destination rank to CPU 56.
-mapfile -t hosts < <(awk '!seen[$0]++' "$PBS_NODEFILE")
-export OMP_NUM_THREADS=1
-mpiexec -np 2 -ppn 1 --cpu-bind=none python -u transfer.py \
-    --source-host-name "${hosts[0]}" --source-cpu-id 4 --source-gpu-id 0 \
-    --destination-host-name "${hosts[1]}" --destination-cpu-id 56 --destination-gpu-id 6
-
-# On one node, both CPU IDs are in the single transfer rank's affinity mask.
-mpiexec -np 1 -ppn 1 --cpu-bind=none python -u transfer.py \
+# Two-node allocation: bind the source rank to CPU 4 and destination rank to CPU 56.
+mpiexec -np 2 -ppn 1 --cpu-bind none python -u transfer_expanded.py \
     --source-host-id 0 --source-cpu-id 4 --source-gpu-id 0 \
-    --destination-host-id 0 --destination-cpu-id 56 --destination-gpu-id 6
+    --destination-host-id 1 --destination-cpu-id 56 --destination-gpu-id 6 \
+    --host-memory both --direction bidirectional
+
+# One node: both CPU IDs form one shared affinity mask for the transfer rank.
+mpiexec -np 1 -ppn 1 --cpu-bind none python -u transfer_expanded.py \
+    --source-host-id 0 --source-cpu-id 4 --source-gpu-id 0 \
+    --destination-host-id 0 --destination-cpu-id 56 --destination-gpu-id 6 \
+    --host-memory both --direction unidirectional
 ```
 
-Omit the GPU flags to use the same bindings for H2H. For PBS jobs, use `SOURCE_HOST_NAME`, `DESTINATION_HOST_NAME`, `SOURCE_CPU_ID`, and `DESTINATION_CPU_ID`. The script applies affinity before allocating buffers and records the effective masks in `results.json`. Launcher-level affinity can be passed through `CPU_BINDING1` and takes effect before MPI initializes. The `list:4:9:14:19:20:25:56:61:66:71:74:79` example assigns CPUs to 12 ranks per node. Use the two endpoint flags above to select different CPUs with one rank per node. CPU affinity constrains where the transfer runs. MPI controls which NIC carries off-node traffic. [ALCF binding examples](https://docs.alcf.anl.gov/aurora/data-science/frameworks/oneccl/)
+Omit the GPU flags to use the same CPU bindings for H2H. On one node, the CPU flags do not independently place the source and destination buffers on different NUMA nodes. The script applies affinity before allocating buffers and records the effective masks in `results.json`. CPU affinity does not select the network NIC.
+
+For the full two-node matrix, use `./00RunMe` in `2_simple_d2d_d2h_h2d` after reviewing the project, queue, and paths in `00RunMe` and `pbs-script`. The PBS runner invokes `transfer_expanded.py` with `--host-memory both` for both directions and stores each case in a separate output directory. Endpoint and CPU selections are configured in `pbs-script`; it does not read the previously documented endpoint override variables or `CPU_BINDING1`. See the [expanded transfer README](2_simple_d2d_d2h_h2d/README.md) for details.
 
 ### Aurora Largest AllReduce Results
 
