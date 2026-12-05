@@ -1,0 +1,91 @@
+/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/library.py:505: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::topk(Tensor self, SymInt k, int dim=-1, bool largest=True, bool sorted=True) -> (Tensor values, Tensor indices)
+    registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: XPU
+  previous kernel: registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterCPU_1.cpp:9289
+       new kernel: registered at /opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/__init__.py:3095 (Triggered internally at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/library.py:505: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::topk(Tensor self, SymInt k, int dim=-1, bool largest=True, bool sorted=True) -> (Tensor values, Tensor indices)
+    registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: XPU
+  previous kernel: registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterCPU_1.cpp:9289
+       new kernel: registered at /opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/__init__.py:3095 (Triggered internally at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+x1921c0s0b0n0:xpu:0 -> x1921c0s3b0n0:cpu | 1 GiB
+CPU affinity: source [4], destination [4]
+RUN CONFIG: {"accelerator_backend": "xpu", "source_host_id": 0, "source_host_name": "x1921c0s0b0n0", "source_cpu_id": 4, "source_cpu_affinity": [4], "source_gpu_id": 0, "destination_host_id": 1, "destination_host_name": "x1921c0s3b0n0", "destination_cpu_id": 4, "destination_cpu_affinity": [4], "destination_gpu_id": null, "source_device": "x1921c0s0b0n0:xpu:0", "destination_device": "x1921c0s3b0n0:cpu", "direction": "unidirectional", "host_memory": "both", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "network with host staging", "overlap_verified": false}
+
+=== Host memory: pinned ===
+Iteration   Phase   d2h_s   h2h_s   destination_pipeline_s (ms)
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=XPU-pinned | warmup iteration=0 | 19.812 ms | 54.20 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | warmup iteration=0 | 191.099 ms | 5.62 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=XPU-pinned | warmup iteration=0 | 210.915 ms | 5.09 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=XPU-pinned | warmup iteration=1 | 19.620 ms | 54.73 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | warmup iteration=1 | 183.020 ms | 5.87 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=XPU-pinned | warmup iteration=1 | 202.642 ms | 5.30 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=XPU-pinned | timed iteration=2 | 19.534 ms | 54.97 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | timed iteration=2 | 182.514 ms | 5.88 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=XPU-pinned | timed iteration=2 | 202.050 ms | 5.31 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=XPU-pinned | timed iteration=3 | 19.492 ms | 55.09 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | timed iteration=3 | 182.392 ms | 5.89 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=XPU-pinned | timed iteration=3 | 201.886 ms | 5.32 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=XPU-pinned | timed iteration=4 | 19.465 ms | 55.16 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | timed iteration=4 | 181.845 ms | 5.90 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=XPU-pinned | timed iteration=4 | 201.315 ms | 5.33 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=XPU-pinned | timed iteration=5 | 19.481 ms | 55.12 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | timed iteration=5 | 181.799 ms | 5.91 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=XPU-pinned | timed iteration=5 | 201.281 ms | 5.33 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=XPU-pinned | timed iteration=6 | 19.514 ms | 55.03 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | timed iteration=6 | 187.319 ms | 5.73 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=XPU-pinned | timed iteration=6 | 206.832 ms | 5.19 GB/s
+Full destination buffer verified
+
+MEDIANS: five measured iterations; two warmups excluded
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=XPU-pinned | median | 19.492 ms | 55.09 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | median | 182.392 ms | 5.89 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=XPU-pinned | median | 201.886 ms | 5.32 GB/s
+
+=== Host memory: pageable ===
+Iteration   Phase   d2h_s   h2h_s   destination_pipeline_s (ms)
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | warmup iteration=0 | 31.474 ms | 34.11 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | warmup iteration=0 | 307.314 ms | 3.49 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=ordinary/pageable | warmup iteration=0 | 338.811 ms | 3.17 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | warmup iteration=1 | 20.484 ms | 52.42 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | warmup iteration=1 | 44.258 ms | 24.26 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=ordinary/pageable | warmup iteration=1 | 64.746 ms | 16.58 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | timed iteration=2 | 19.923 ms | 53.90 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=2 | 44.251 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=ordinary/pageable | timed iteration=2 | 64.172 ms | 16.73 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | timed iteration=3 | 19.911 ms | 53.93 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=3 | 44.248 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=ordinary/pageable | timed iteration=3 | 64.166 ms | 16.73 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | timed iteration=4 | 19.949 ms | 53.82 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=4 | 44.248 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=ordinary/pageable | timed iteration=4 | 64.197 ms | 16.73 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | timed iteration=5 | 19.852 ms | 54.09 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=5 | 44.255 ms | 24.26 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=ordinary/pageable | timed iteration=5 | 64.107 ms | 16.75 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | timed iteration=6 | 19.842 ms | 54.11 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=6 | 44.264 ms | 24.26 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=ordinary/pageable | timed iteration=6 | 64.107 ms | 16.75 GB/s
+Full destination buffer verified
+
+MEDIANS: five measured iterations; two warmups excluded
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | median | 19.911 ms | 53.93 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | median | 44.251 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination host memory | host=ordinary/pageable | median | 64.166 ms | 16.73 GB/s

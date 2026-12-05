@@ -1,0 +1,21 @@
+usage: transfer_expanded.py [-h] [--device {auto,cuda,xpu}]
+                            (--source-host-id SOURCE_HOST_ID | --source-host-name SOURCE_HOST_NAME)
+                            [--source-cpu-id SOURCE_CPU_ID]
+                            [--source-gpu-id ID]
+                            (--destination-host-id DESTINATION_HOST_ID | --destination-host-name DESTINATION_HOST_NAME)
+                            [--destination-cpu-id DESTINATION_CPU_ID]
+                            [--destination-gpu-id ID]
+                            [--host-memory {pinned,pageable,both}]
+                            [--direction {unidirectional,bidirectional}]
+transfer_expanded.py: error: Backend selection failed on ranks: [('xpu', 'Requested xpu backend is unavailable'), ('xpu', 'Requested xpu backend is unavailable')]
+usage: transfer_expanded.py [-h] [--device {auto,cuda,xpu}]
+                            (--source-host-id SOURCE_HOST_ID | --source-host-name SOURCE_HOST_NAME)
+                            [--source-cpu-id SOURCE_CPU_ID]
+                            [--source-gpu-id ID]
+                            (--destination-host-id DESTINATION_HOST_ID | --destination-host-name DESTINATION_HOST_NAME)
+                            [--destination-cpu-id DESTINATION_CPU_ID]
+                            [--destination-gpu-id ID]
+                            [--host-memory {pinned,pageable,both}]
+                            [--direction {unidirectional,bidirectional}]
+transfer_expanded.py: error: Backend selection failed on ranks: [('xpu', 'Requested xpu backend is unavailable'), ('xpu', 'Requested xpu backend is unavailable')]
+x4819c4s2b1n0.hsn4819.north.tara.alcf.anl.gov: rank 0 exited with code 2

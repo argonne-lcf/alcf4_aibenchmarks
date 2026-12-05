@@ -1,0 +1,78 @@
+{
+  "accelerator_backend": "cuda",
+  "source_host_id": 0,
+  "source_host_name": "x4819c4s2b1n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": 0,
+  "destination_host_id": 0,
+  "destination_host_name": "x4819c4s2b1n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": 0,
+  "source_device": "x4819c4s2b1n0:cuda:0",
+  "destination_device": "x4819c4s2b1n0:cuda:0",
+  "hosts": [
+    "x4819c4s2b1n0",
+    "x4819c4s3b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.000686184037476778,
+            0.0006165551021695137,
+            0.0006086509674787521,
+            0.0006069871596992016,
+            0.00060605863109231,
+            0.0006071147508919239,
+            0.0006071790121495724,
+            0.000607755035161972,
+            0.0006098337471485138,
+            0.0006063790060579777
+          ],
+          "best_s": 0.00060605863109231,
+          "best_GBps": 1771.6797829688137,
+          "median_s": 0.0006074670236557722,
+          "median_GBps": 1767.5722009371943,
+          "verified": true
+        }
+      ]
+    },
+    "pageable": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.0006261859089136124,
+            0.0006059948354959488,
+            0.0006047780625522137,
+            0.000604746863245964,
+            0.0006042346358299255,
+            0.000603850930929184,
+            0.0006041708402335644,
+            0.0006052912212908268,
+            0.0006039789877831936,
+            0.0006052912212908268
+          ],
+          "best_s": 0.000603850930929184,
+          "best_GBps": 1778.1571063370968,
+          "median_s": 0.0006047624628990889,
+          "median_GBps": 1775.4769680193683,
+          "verified": true
+        }
+      ]
+    }
+  }
+}

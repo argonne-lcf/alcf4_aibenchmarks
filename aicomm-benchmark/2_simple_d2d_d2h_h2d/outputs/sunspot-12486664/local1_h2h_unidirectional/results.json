@@ -1,0 +1,78 @@
+{
+  "accelerator_backend": "xpu",
+  "source_host_id": 1,
+  "source_host_name": "x1921c0s3b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": null,
+  "destination_host_id": 1,
+  "destination_host_name": "x1921c0s3b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": null,
+  "source_device": "x1921c0s3b0n0:cpu",
+  "destination_device": "x1921c0s3b0n0:cpu",
+  "hosts": [
+    "x1921c0s0b0n0",
+    "x1921c0s3b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "measurements": [
+        {
+          "direction": "h2h",
+          "bytes": 1073741824,
+          "times_s": [
+            0.19730145600624382,
+            0.19616945018060505,
+            0.19611305696889758,
+            0.19613085291348398,
+            0.19611232494935393,
+            0.19609497487545013,
+            0.19608125113882124,
+            0.1960645450744778,
+            0.1961006389465183,
+            0.19605289702303708
+          ],
+          "best_s": 0.19605289702303708,
+          "best_GBps": 5.4767965192262915,
+          "median_s": 0.19610648194793612,
+          "median_GBps": 5.475300017288901,
+          "verified": true
+        }
+      ]
+    },
+    "pageable": {
+      "measurements": [
+        {
+          "direction": "h2h",
+          "bytes": 1073741824,
+          "times_s": [
+            0.37787181697785854,
+            0.19563445914536715,
+            0.19561369810253382,
+            0.19558475795201957,
+            0.19553555082529783,
+            0.19553700392134488,
+            0.19548824289813638,
+            0.1961416050326079,
+            0.19552685180678964,
+            0.19549657311290503
+          ],
+          "best_s": 0.19548824289813638,
+          "best_GBps": 5.492615863141691,
+          "median_s": 0.19556088093668222,
+          "median_GBps": 5.490575716662122,
+          "verified": true
+        }
+      ]
+    }
+  }
+}

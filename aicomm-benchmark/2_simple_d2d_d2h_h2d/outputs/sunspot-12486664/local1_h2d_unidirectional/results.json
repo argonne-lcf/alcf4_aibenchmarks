@@ -1,0 +1,78 @@
+{
+  "accelerator_backend": "xpu",
+  "source_host_id": 1,
+  "source_host_name": "x1921c0s3b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": null,
+  "destination_host_id": 1,
+  "destination_host_name": "x1921c0s3b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": 0,
+  "source_device": "x1921c0s3b0n0:cpu",
+  "destination_device": "x1921c0s3b0n0:xpu:0",
+  "hosts": [
+    "x1921c0s0b0n0",
+    "x1921c0s3b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "measurements": [
+        {
+          "direction": "h2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.02039150195196271,
+            0.01989090209826827,
+            0.019738268107175827,
+            0.019767608027905226,
+            0.019749566912651062,
+            0.01974805910140276,
+            0.019762197975069284,
+            0.01973198400810361,
+            0.019761164905503392,
+            0.019765130942687392
+          ],
+          "best_s": 0.01973198400810361,
+          "best_GBps": 54.41631330934748,
+          "median_s": 0.01976168144028634,
+          "median_GBps": 54.33453763762533,
+          "verified": true
+        }
+      ]
+    },
+    "pageable": {
+      "measurements": [
+        {
+          "direction": "h2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.022154507925733924,
+            0.020671017933636904,
+            0.020593919791281223,
+            0.02058323286473751,
+            0.020594629924744368,
+            0.020565382204949856,
+            0.020578220020979643,
+            0.020589940017089248,
+            0.020570955937728286,
+            0.020599497947841883
+          ],
+          "best_s": 0.020565382204949856,
+          "best_GBps": 52.21112903710404,
+          "median_s": 0.020591929904185236,
+          "median_GBps": 52.1438169708302,
+          "verified": true
+        }
+      ]
+    }
+  }
+}

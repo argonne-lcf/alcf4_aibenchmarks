@@ -1,0 +1,39 @@
+/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/library.py:505: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::topk(Tensor self, SymInt k, int dim=-1, bool largest=True, bool sorted=True) -> (Tensor values, Tensor indices)
+    registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: XPU
+  previous kernel: registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterCPU_1.cpp:9289
+       new kernel: registered at /opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/__init__.py:3095 (Triggered internally at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/library.py:505: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::topk(Tensor self, SymInt k, int dim=-1, bool largest=True, bool sorted=True) -> (Tensor values, Tensor indices)
+    registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: XPU
+  previous kernel: registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterCPU_1.cpp:9289
+       new kernel: registered at /opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/__init__.py:3095 (Triggered internally at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+x1921c0s0b0n0:cpu -> x1921c0s3b0n0:cpu | 1 GiB
+CPU affinity: source [4], destination [4]
+RUN CONFIG: {"accelerator_backend": "xpu", "source_host_id": 0, "source_host_name": "x1921c0s0b0n0", "source_cpu_id": 4, "source_cpu_affinity": [4], "source_gpu_id": null, "destination_host_id": 1, "destination_host_name": "x1921c0s3b0n0", "destination_cpu_id": 4, "destination_cpu_affinity": [4], "destination_gpu_id": null, "source_device": "x1921c0s0b0n0:cpu", "destination_device": "x1921c0s3b0n0:cpu", "direction": "bidirectional", "host_memory": "both", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "network with host staging", "overlap_verified": false}
+
+=== Host memory: pinned ===
+BIDIRECTIONAL iteration=0 warmup=True buffer=1 GiB per direction int32 host=XPU-pinned 339.321 ms aggregate=6.33 GB/s | verified
+BIDIRECTIONAL iteration=1 warmup=True buffer=1 GiB per direction int32 host=XPU-pinned 317.291 ms aggregate=6.77 GB/s | verified
+BIDIRECTIONAL iteration=2 warmup=False buffer=1 GiB per direction int32 host=XPU-pinned 319.690 ms aggregate=6.72 GB/s | verified
+BIDIRECTIONAL iteration=3 warmup=False buffer=1 GiB per direction int32 host=XPU-pinned 306.861 ms aggregate=7.00 GB/s | verified
+BIDIRECTIONAL iteration=4 warmup=False buffer=1 GiB per direction int32 host=XPU-pinned 316.357 ms aggregate=6.79 GB/s | verified
+BIDIRECTIONAL iteration=5 warmup=False buffer=1 GiB per direction int32 host=XPU-pinned 316.301 ms aggregate=6.79 GB/s | verified
+BIDIRECTIONAL iteration=6 warmup=False buffer=1 GiB per direction int32 host=XPU-pinned 318.511 ms aggregate=6.74 GB/s | verified
+BIDIRECTIONAL SUMMARY: {"elapsed_s": {"median_s": 0.3163566719740629, "per_direction_GBps": 3.394086229633977, "aggregate_GBps": 6.788172459267954}, "h2h_s": {"median_s": 0.31634931010194123, "per_direction_GBps": 3.394165214566122, "aggregate_GBps": 6.788330429132244}}
+
+=== Host memory: pageable ===
+BIDIRECTIONAL iteration=0 warmup=True buffer=1 GiB per direction int32 host=ordinary/pageable 310.041 ms aggregate=6.93 GB/s | verified
+BIDIRECTIONAL iteration=1 warmup=True buffer=1 GiB per direction int32 host=ordinary/pageable 46.212 ms aggregate=46.47 GB/s | verified
+BIDIRECTIONAL iteration=2 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 46.176 ms aggregate=46.51 GB/s | verified
+BIDIRECTIONAL iteration=3 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 46.187 ms aggregate=46.50 GB/s | verified
+BIDIRECTIONAL iteration=4 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 46.191 ms aggregate=46.49 GB/s | verified
+BIDIRECTIONAL iteration=5 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 46.165 ms aggregate=46.52 GB/s | verified
+BIDIRECTIONAL iteration=6 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 46.190 ms aggregate=46.49 GB/s | verified
+BIDIRECTIONAL SUMMARY: {"elapsed_s": {"median_s": 0.04618706787005067, "per_direction_GBps": 23.24767242252787, "aggregate_GBps": 46.49534484505574}, "h2h_s": {"median_s": 0.04618035303428769, "per_direction_GBps": 23.25105274103849, "aggregate_GBps": 46.50210548207698}}

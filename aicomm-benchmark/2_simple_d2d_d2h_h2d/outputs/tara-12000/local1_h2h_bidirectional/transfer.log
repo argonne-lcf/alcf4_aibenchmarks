@@ -1,0 +1,23 @@
+x4819c4s3b0n0:cpu -> x4819c4s3b0n0:cpu | 1 GiB
+CPU affinity: source [4], destination [4]
+RUN CONFIG: {"accelerator_backend": "cuda", "source_host_id": 1, "source_host_name": "x4819c4s3b0n0", "source_cpu_id": 4, "source_cpu_affinity": [4], "source_gpu_id": null, "destination_host_id": 1, "destination_host_name": "x4819c4s3b0n0", "destination_cpu_id": 4, "destination_cpu_affinity": [4], "destination_gpu_id": null, "source_device": "x4819c4s3b0n0:cpu", "destination_device": "x4819c4s3b0n0:cpu", "direction": "bidirectional", "host_memory": "both", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "physical link unknown", "overlap_verified": false}
+
+=== Host memory: pinned ===
+BIDIRECTIONAL iteration=0 warmup=True buffer=1 GiB per direction int32 host=CUDA-pinned 142.145 ms aggregate=15.11 GB/s | verified
+BIDIRECTIONAL iteration=1 warmup=True buffer=1 GiB per direction int32 host=CUDA-pinned 143.497 ms aggregate=14.97 GB/s | verified
+BIDIRECTIONAL iteration=2 warmup=False buffer=1 GiB per direction int32 host=CUDA-pinned 141.752 ms aggregate=15.15 GB/s | verified
+BIDIRECTIONAL iteration=3 warmup=False buffer=1 GiB per direction int32 host=CUDA-pinned 142.545 ms aggregate=15.07 GB/s | verified
+BIDIRECTIONAL iteration=4 warmup=False buffer=1 GiB per direction int32 host=CUDA-pinned 141.953 ms aggregate=15.13 GB/s | verified
+BIDIRECTIONAL iteration=5 warmup=False buffer=1 GiB per direction int32 host=CUDA-pinned 141.812 ms aggregate=15.14 GB/s | verified
+BIDIRECTIONAL iteration=6 warmup=False buffer=1 GiB per direction int32 host=CUDA-pinned 142.549 ms aggregate=15.06 GB/s | verified
+BIDIRECTIONAL SUMMARY: {"elapsed_s": {"median_s": 0.14195318380370736, "per_direction_GBps": 7.564055945971374, "aggregate_GBps": 15.128111891942748}}
+
+=== Host memory: pageable ===
+BIDIRECTIONAL iteration=0 warmup=True buffer=1 GiB per direction int32 host=ordinary/pageable 177.513 ms aggregate=12.10 GB/s | verified
+BIDIRECTIONAL iteration=1 warmup=True buffer=1 GiB per direction int32 host=ordinary/pageable 142.552 ms aggregate=15.06 GB/s | verified
+BIDIRECTIONAL iteration=2 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 142.011 ms aggregate=15.12 GB/s | verified
+BIDIRECTIONAL iteration=3 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 141.851 ms aggregate=15.14 GB/s | verified
+BIDIRECTIONAL iteration=4 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 141.923 ms aggregate=15.13 GB/s | verified
+BIDIRECTIONAL iteration=5 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 141.714 ms aggregate=15.15 GB/s | verified
+BIDIRECTIONAL iteration=6 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 141.629 ms aggregate=15.16 GB/s | verified
+BIDIRECTIONAL SUMMARY: {"elapsed_s": {"median_s": 0.14185107499361038, "per_direction_GBps": 7.569500788403374, "aggregate_GBps": 15.139001576806749}}

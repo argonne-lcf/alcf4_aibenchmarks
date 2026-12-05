@@ -10,7 +10,7 @@ from typing import Any
 def write(path, rows):
     fields = list(dict.fromkeys(key for row in rows for key in row))
     with path.open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fields)
+        writer = csv.DictWriter(stream, fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

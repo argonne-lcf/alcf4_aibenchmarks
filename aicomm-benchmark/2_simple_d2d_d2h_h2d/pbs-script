@@ -1,17 +1,14 @@
 #!/bin/bash
 # Run under PBS or on the first compute node of an existing allocation.
 
-module load frameworks/2026.1.0
-
-EXPERIMENT_DIR="${PBS_O_WORKDIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
-FRAMEWORKS_DIR=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0
-
-# Select the project-local DLcomm installation without modifying the shared runtime.
-export AICOMM_INSTALL="${AICOMM_INSTALL:?See ../README.md for pip installation and export AICOMM_INSTALL}"
-
-# A bug for frameworks module, python intefers with host /usr/lib versions
-export LD_PRELOAD=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/libcrypto.so.3:/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/libssl.so.3
-
+# Sunspot loads its site stack; Tara uses the caller's CUDA/MPI environment.
+if [[ ${AICOMM_DEVICE:-auto} != cuda ]] && [[ -d /opt/aurora ]]; then
+ module load frameworks/2026.1.0 || exit 1
+ export LD_PRELOAD=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/libcrypto.so.3:/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/libssl.so.3
+fi
+EXPERIMENT_DIR="${AICOMM_EXPERIMENT_DIR:-${PBS_O_WORKDIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}}"
+[[ -f "$EXPERIMENT_DIR/transfer_expanded.py" ]] || { printf 'Missing transfer source in %s\n' "$EXPERIMENT_DIR"; exit 1; }
+export AICOMM_INSTALL="${AICOMM_INSTALL:?Export the project-local package installation}"
 # Make the project installation take precedence when importing Python packages.
 export PYTHONPATH="$AICOMM_INSTALL${PYTHONPATH:+:$PYTHONPATH}"
 
@@ -36,10 +33,12 @@ mapfile -t ALLOCATED_HOSTS < <(sort -u "$PBS_NODEFILE" | while IFS= read -r NODE
 done)
 [[ ${#ALLOCATED_HOSTS[@]} == 2 ]] || { printf 'Two nodes required\n'; exit 1; }
 
+PEER_GPU_ID=${PEER_GPU_ID:-$(PYTHONPATH="$EXPERIMENT_DIR:$PYTHONPATH" python -c 'import torch; from transfer_expanded import select_backend; b=select_backend(torch); print(6 if getattr(torch,b).device_count()>6 else 2)' )}
 RUN_OUTPUT_DIR="$EXPERIMENT_DIR/outputs/$(date -u +%Y%m%dT%H%M%SZ)-${PBS_JOBID:-held}"
 mkdir -p "$RUN_OUTPUT_DIR"; cp "$EXPERIMENT_DIR/transfer_expanded.py" "$RUN_OUTPUT_DIR/transfer_expanded.py"
 
-env | sort > "$RUN_OUTPUT_DIR/environment.txt"
+# Capture only explicitly relevant settings, not credentials from the environment.
+printf 'AICOMM_DEVICE=%s\nPEER_GPU_ID=%s\n' "${AICOMM_DEVICE:-auto}" "$PEER_GPU_ID" > "$RUN_OUTPUT_DIR/environment.txt"
 printf '%s\n' "${ALLOCATED_HOSTS[@]}" > "$RUN_OUTPUT_DIR/hosts"
 printf 'case\texit_code\n' > "$RUN_OUTPUT_DIR/status.tsv"
 
@@ -53,7 +52,7 @@ run_case() {
  local CASE_OUTPUT_DIR="$RUN_OUTPUT_DIR/${CASE_NAME}_${TRANSFER_DIRECTION}"
  mkdir -p "$CASE_OUTPUT_DIR"
  cd "$CASE_OUTPUT_DIR"
- local MPI_COMMAND=(mpiexec --hosts "${ALLOCATED_HOSTS[0]},${ALLOCATED_HOSTS[1]}" -n 2 -ppn 1 --cpu-bind none python -u "$RUN_OUTPUT_DIR/transfer_expanded.py" --source-host-name "$SOURCE_HOST" --destination-host-name "$DESTINATION_HOST" --source-cpu-id 4 --destination-cpu-id 4 --source-gpu-id "$SOURCE_GPU_ID" --destination-gpu-id "$DESTINATION_GPU_ID" --direction "$TRANSFER_DIRECTION" --host-memory both)
+ local MPI_COMMAND=(mpiexec --hosts "${ALLOCATED_HOSTS[0]},${ALLOCATED_HOSTS[1]}" -n 2 -ppn 1 --cpu-bind none python -u "$RUN_OUTPUT_DIR/transfer_expanded.py" --device "${AICOMM_DEVICE:-auto}" --source-host-name "$SOURCE_HOST" --destination-host-name "$DESTINATION_HOST" --source-cpu-id 4 --destination-cpu-id 4 --source-gpu-id "$SOURCE_GPU_ID" --destination-gpu-id "$DESTINATION_GPU_ID" --direction "$TRANSFER_DIRECTION" --host-memory both)
  printf '%q ' "${MPI_COMMAND[@]}" > command.txt;printf '\n' >> command.txt
  local EXIT_CODE=0;timeout 120 "${MPI_COMMAND[@]}" > transfer.log 2>&1 || EXIT_CODE=$?
  printf '%s\t%s\n' "${CASE_NAME}_${TRANSFER_DIRECTION}" "$EXIT_CODE" >> "$RUN_OUTPUT_DIR/status.tsv"
@@ -67,12 +66,12 @@ for TRANSFER_DIRECTION in unidirectional bidirectional;do
   run_case local${NODE_INDEX}_d2h "$NODE_HOST" "$NODE_HOST" 0 host "$TRANSFER_DIRECTION"
   run_case local${NODE_INDEX}_d2d_same "$NODE_HOST" "$NODE_HOST" 0 0 "$TRANSFER_DIRECTION"
   run_case local${NODE_INDEX}_d2d_peer01 "$NODE_HOST" "$NODE_HOST" 0 1 "$TRANSFER_DIRECTION"
-  run_case local${NODE_INDEX}_d2d_peer06 "$NODE_HOST" "$NODE_HOST" 0 6 "$TRANSFER_DIRECTION"
+  run_case local${NODE_INDEX}_d2d_peer0${PEER_GPU_ID} "$NODE_HOST" "$NODE_HOST" 0 "$PEER_GPU_ID" "$TRANSFER_DIRECTION"
  done
  run_case network_h2h "${ALLOCATED_HOSTS[0]}" "${ALLOCATED_HOSTS[1]}" host host "$TRANSFER_DIRECTION"
- run_case network_h2d "${ALLOCATED_HOSTS[0]}" "${ALLOCATED_HOSTS[1]}" host 6 "$TRANSFER_DIRECTION"
+ run_case network_h2d "${ALLOCATED_HOSTS[0]}" "${ALLOCATED_HOSTS[1]}" host "$PEER_GPU_ID" "$TRANSFER_DIRECTION"
  run_case network_d2h "${ALLOCATED_HOSTS[0]}" "${ALLOCATED_HOSTS[1]}" 0 host "$TRANSFER_DIRECTION"
- run_case network_d2d_staged "${ALLOCATED_HOSTS[0]}" "${ALLOCATED_HOSTS[1]}" 0 6 "$TRANSFER_DIRECTION"
+ run_case network_d2d_staged "${ALLOCATED_HOSTS[0]}" "${ALLOCATED_HOSTS[1]}" 0 "$PEER_GPU_ID" "$TRANSFER_DIRECTION"
 done
 
 python "$EXPERIMENT_DIR/summarize_results.py" "$RUN_OUTPUT_DIR" || exit 1

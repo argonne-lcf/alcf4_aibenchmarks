@@ -1,0 +1,78 @@
+{
+  "accelerator_backend": "cuda",
+  "source_host_id": 1,
+  "source_host_name": "x4819c4s3b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": null,
+  "destination_host_id": 1,
+  "destination_host_name": "x4819c4s3b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": null,
+  "source_device": "x4819c4s3b0n0:cpu",
+  "destination_device": "x4819c4s3b0n0:cpu",
+  "hosts": [
+    "x4819c4s2b1n0",
+    "x4819c4s3b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "measurements": [
+        {
+          "direction": "h2h",
+          "bytes": 1073741824,
+          "times_s": [
+            0.07036277186125517,
+            0.07035058084875345,
+            0.07030456606298685,
+            0.07052321499213576,
+            0.0705150868743658,
+            0.07043768186122179,
+            0.07050529634580016,
+            0.07055134186521173,
+            0.07059834897518158,
+            0.0705271833576262
+          ],
+          "best_s": 0.07030456606298685,
+          "best_GBps": 15.272718176484009,
+          "median_s": 0.07051019161008298,
+          "median_GBps": 15.22817906860509,
+          "verified": true
+        }
+      ]
+    },
+    "pageable": {
+      "measurements": [
+        {
+          "direction": "h2h",
+          "bytes": 1073741824,
+          "times_s": [
+            0.09007720416411757,
+            0.07089469069615006,
+            0.07068100199103355,
+            0.07087046792730689,
+            0.07103116670623422,
+            0.07071316009387374,
+            0.0707818940281868,
+            0.07080714125186205,
+            0.0708071100525558,
+            0.07064404292032123
+          ],
+          "best_s": 0.07064404292032123,
+          "best_GBps": 15.199325797520729,
+          "median_s": 0.07080712565220892,
+          "median_GBps": 15.164318761843472,
+          "verified": true
+        }
+      ]
+    }
+  }
+}

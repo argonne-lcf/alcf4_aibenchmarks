@@ -1,0 +1,156 @@
+{
+  "accelerator_backend": "xpu",
+  "source_host_id": 0,
+  "source_host_name": "x1921c0s0b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": null,
+  "destination_host_id": 1,
+  "destination_host_name": "x1921c0s3b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": null,
+  "source_device": "x1921c0s0b0n0:cpu",
+  "destination_device": "x1921c0s3b0n0:cpu",
+  "hosts": [
+    "x1921c0s0b0n0",
+    "x1921c0s3b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "bytes": 1073741824,
+      "rows": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "bad_elements": 0,
+          "h2h_s": 0.1896632108837366,
+          "destination_pipeline_s": 0.18966951593756676
+        },
+        {
+          "iteration": 1,
+          "warmup": true,
+          "bad_elements": 0,
+          "h2h_s": 0.18235291703604162,
+          "destination_pipeline_s": 0.18235902185551822
+        },
+        {
+          "iteration": 2,
+          "warmup": false,
+          "bad_elements": 0,
+          "h2h_s": 0.18261079490184784,
+          "destination_pipeline_s": 0.1826174610760063
+        },
+        {
+          "iteration": 3,
+          "warmup": false,
+          "bad_elements": 0,
+          "h2h_s": 0.18166619702242315,
+          "destination_pipeline_s": 0.1816722471266985
+        },
+        {
+          "iteration": 4,
+          "warmup": false,
+          "bad_elements": 0,
+          "h2h_s": 0.18186640716157854,
+          "destination_pipeline_s": 0.18187274714000523
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "bad_elements": 0,
+          "h2h_s": 0.18153813807293773,
+          "destination_pipeline_s": 0.18154310411773622
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "bad_elements": 0,
+          "h2h_s": 0.18714796798303723,
+          "destination_pipeline_s": 0.18715323600918055
+        }
+      ],
+      "summary": {
+        "h2h_s": {
+          "median_s": 0.18186640716157854,
+          "median_GBps": 5.904014054921303
+        },
+        "destination_pipeline_s": {
+          "median_s": 0.18187274714000523,
+          "median_GBps": 5.9038082444173785
+        }
+      }
+    },
+    "pageable": {
+      "bytes": 1073741824,
+      "rows": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "bad_elements": 0,
+          "h2h_s": 0.30739261698909104,
+          "destination_pipeline_s": 0.30739872297272086
+        },
+        {
+          "iteration": 1,
+          "warmup": true,
+          "bad_elements": 0,
+          "h2h_s": 0.04425961710512638,
+          "destination_pipeline_s": 0.04426256800070405
+        },
+        {
+          "iteration": 2,
+          "warmup": false,
+          "bad_elements": 0,
+          "h2h_s": 0.04426567303016782,
+          "destination_pipeline_s": 0.04426613193936646
+        },
+        {
+          "iteration": 3,
+          "warmup": false,
+          "bad_elements": 0,
+          "h2h_s": 0.04424424120225012,
+          "destination_pipeline_s": 0.04424730408936739
+        },
+        {
+          "iteration": 4,
+          "warmup": false,
+          "bad_elements": 0,
+          "h2h_s": 0.04424371896311641,
+          "destination_pipeline_s": 0.04424688685685396
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "bad_elements": 0,
+          "h2h_s": 0.044243137119337916,
+          "destination_pipeline_s": 0.04424714203923941
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "bad_elements": 0,
+          "h2h_s": 0.0442593100015074,
+          "destination_pipeline_s": 0.044263276970013976
+        }
+      ],
+      "summary": {
+        "h2h_s": {
+          "median_s": 0.04424424120225012,
+          "median_GBps": 24.268510315086903
+        },
+        "destination_pipeline_s": {
+          "median_s": 0.04424730408936739,
+          "median_GBps": 24.266830400137753
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+x4819c4s2b1n0:cuda:0 -> x4819c4s3b0n0:cpu | 1 GiB
+CPU affinity: source [4], destination [4]
+RUN CONFIG: {"accelerator_backend": "cuda", "source_host_id": 0, "source_host_name": "x4819c4s2b1n0", "source_cpu_id": 4, "source_cpu_affinity": [4], "source_gpu_id": 0, "destination_host_id": 1, "destination_host_name": "x4819c4s3b0n0", "destination_cpu_id": 4, "destination_cpu_affinity": [4], "destination_gpu_id": null, "source_device": "x4819c4s2b1n0:cuda:0", "destination_device": "x4819c4s3b0n0:cpu", "direction": "bidirectional", "host_memory": "both", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "network with host staging", "overlap_verified": false}
+
+=== Host memory: pinned ===
+BIDIRECTIONAL iteration=0 warmup=True buffer=1 GiB per direction int32 host=CUDA-pinned 62.081 ms aggregate=34.59 GB/s | verified
+BIDIRECTIONAL iteration=1 warmup=True buffer=1 GiB per direction int32 host=CUDA-pinned 55.031 ms aggregate=39.02 GB/s | verified
+BIDIRECTIONAL iteration=2 warmup=False buffer=1 GiB per direction int32 host=CUDA-pinned 55.006 ms aggregate=39.04 GB/s | verified
+BIDIRECTIONAL iteration=3 warmup=False buffer=1 GiB per direction int32 host=CUDA-pinned 55.012 ms aggregate=39.04 GB/s | verified
+BIDIRECTIONAL iteration=4 warmup=False buffer=1 GiB per direction int32 host=CUDA-pinned 55.000 ms aggregate=39.04 GB/s | verified
+BIDIRECTIONAL iteration=5 warmup=False buffer=1 GiB per direction int32 host=CUDA-pinned 55.003 ms aggregate=39.04 GB/s | verified
+BIDIRECTIONAL iteration=6 warmup=False buffer=1 GiB per direction int32 host=CUDA-pinned 55.259 ms aggregate=38.86 GB/s | verified
+BIDIRECTIONAL SUMMARY: {"elapsed_s": {"median_s": 0.05500643374398351, "per_direction_GBps": 19.52029518942307, "aggregate_GBps": 39.04059037884614}, "h2h_s": {"median_s": 0.0460456102155149, "per_direction_GBps": 23.319092069241524, "aggregate_GBps": 46.63818413848305}}
+
+=== Host memory: pageable ===
+BIDIRECTIONAL iteration=0 warmup=True buffer=1 GiB per direction int32 host=ordinary/pageable 425.987 ms aggregate=5.04 GB/s | verified
+BIDIRECTIONAL iteration=1 warmup=True buffer=1 GiB per direction int32 host=ordinary/pageable 55.597 ms aggregate=38.63 GB/s | verified
+BIDIRECTIONAL iteration=2 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 55.516 ms aggregate=38.68 GB/s | verified
+BIDIRECTIONAL iteration=3 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 55.316 ms aggregate=38.82 GB/s | verified
+BIDIRECTIONAL iteration=4 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 55.618 ms aggregate=38.61 GB/s | verified
+BIDIRECTIONAL iteration=5 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 55.508 ms aggregate=38.69 GB/s | verified
+BIDIRECTIONAL iteration=6 warmup=False buffer=1 GiB per direction int32 host=ordinary/pageable 55.392 ms aggregate=38.77 GB/s | verified
+BIDIRECTIONAL SUMMARY: {"elapsed_s": {"median_s": 0.055508241057395935, "per_direction_GBps": 19.343827214588604, "aggregate_GBps": 38.68765442917721}, "h2h_s": {"median_s": 0.04677749006077647, "per_direction_GBps": 22.954241935702882, "aggregate_GBps": 45.908483871405764}}

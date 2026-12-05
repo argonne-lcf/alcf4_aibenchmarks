@@ -1,0 +1,33 @@
+x4819c4s3b0n0:cpu -> x4819c4s3b0n0:cuda:0 | 1 GiB
+CPU affinity: source [4], destination [4]
+RUN CONFIG: {"accelerator_backend": "cuda", "source_host_id": 1, "source_host_name": "x4819c4s3b0n0", "source_cpu_id": 4, "source_cpu_affinity": [4], "source_gpu_id": null, "destination_host_id": 1, "destination_host_name": "x4819c4s3b0n0", "destination_cpu_id": 4, "destination_cpu_affinity": [4], "destination_gpu_id": 0, "source_device": "x4819c4s3b0n0:cpu", "destination_device": "x4819c4s3b0n0:cuda:0", "direction": "unidirectional", "host_memory": "both", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "physical link unknown", "overlap_verified": false}
+
+=== Host memory: pinned ===
+Iteration   Copy (ms)   Bandwidth (GB/s)
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=1 | 2.756 ms | 389.57 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=2 | 2.591 ms | 414.40 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=3 | 2.589 ms | 414.74 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=4 | 2.585 ms | 415.37 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=5 | 2.586 ms | 415.29 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=6 | 2.584 ms | 415.53 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=7 | 2.588 ms | 414.82 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=8 | 2.585 ms | 415.41 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=9 | 2.584 ms | 415.48 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=10 | 2.585 ms | 415.40 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | median | 2.585 ms | 415.33 GB/s
+Median: 2.585 ms | 415.33 GB/s | verified
+
+=== Host memory: pageable ===
+Iteration   Copy (ms)   Bandwidth (GB/s)
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | timed iteration=1 | 2.680 ms | 400.65 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | timed iteration=2 | 2.576 ms | 416.75 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | timed iteration=3 | 2.570 ms | 417.87 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | timed iteration=4 | 2.570 ms | 417.85 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | timed iteration=5 | 2.564 ms | 418.73 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | timed iteration=6 | 2.567 ms | 418.22 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | timed iteration=7 | 2.567 ms | 418.34 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | timed iteration=8 | 2.561 ms | 419.31 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | timed iteration=9 | 2.562 ms | 419.11 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | timed iteration=10 | 2.568 ms | 418.05 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=ordinary/pageable | median | 2.568 ms | 418.14 GB/s
+Median: 2.568 ms | 418.14 GB/s | verified

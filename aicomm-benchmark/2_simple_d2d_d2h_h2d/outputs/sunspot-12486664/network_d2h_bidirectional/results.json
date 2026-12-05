@@ -1,0 +1,162 @@
+{
+  "accelerator_backend": "xpu",
+  "source_host_id": 0,
+  "source_host_name": "x1921c0s0b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": 0,
+  "destination_host_id": 1,
+  "destination_host_name": "x1921c0s3b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": null,
+  "source_device": "x1921c0s0b0n0:xpu:0",
+  "destination_device": "x1921c0s3b0n0:cpu",
+  "hosts": [
+    "x1921c0s0b0n0",
+    "x1921c0s3b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "bidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "rows": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "elapsed_s": 0.3785751420073211,
+          "h2h_s": 0.33955954504199326,
+          "verified": true
+        },
+        {
+          "iteration": 1,
+          "warmup": true,
+          "elapsed_s": 0.37139717885293067,
+          "h2h_s": 0.3328933569137007,
+          "verified": true
+        },
+        {
+          "iteration": 2,
+          "warmup": false,
+          "elapsed_s": 0.34960280708037317,
+          "h2h_s": 0.3100439941044897,
+          "verified": true
+        },
+        {
+          "iteration": 3,
+          "warmup": false,
+          "elapsed_s": 0.3563983850181103,
+          "h2h_s": 0.3168720530811697,
+          "verified": true
+        },
+        {
+          "iteration": 4,
+          "warmup": false,
+          "elapsed_s": 0.3460075769107789,
+          "h2h_s": 0.30642801499925554,
+          "verified": true
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "elapsed_s": 0.35758466203697026,
+          "h2h_s": 0.3180235270410776,
+          "verified": true
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "elapsed_s": 0.35483749490231276,
+          "h2h_s": 0.3165242120157927,
+          "verified": true
+        }
+      ],
+      "summary": {
+        "elapsed_s": {
+          "median_s": 0.35483749490231276,
+          "per_direction_GBps": 3.026010045233812,
+          "aggregate_GBps": 6.052020090467624
+        },
+        "h2h_s": {
+          "median_s": 0.3165242120157927,
+          "per_direction_GBps": 3.3922896992992952,
+          "aggregate_GBps": 6.7845793985985905
+        }
+      },
+      "overlap_verified": false,
+      "per_direction_definition": "one payload divided by shared completion interval"
+    },
+    "pageable": {
+      "rows": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "elapsed_s": 0.3661109278909862,
+          "h2h_s": 0.30996813206002116,
+          "verified": true
+        },
+        {
+          "iteration": 1,
+          "warmup": true,
+          "elapsed_s": 0.08706142893061042,
+          "h2h_s": 0.04621105012483895,
+          "verified": true
+        },
+        {
+          "iteration": 2,
+          "warmup": false,
+          "elapsed_s": 0.08694414095953107,
+          "h2h_s": 0.04620746290311217,
+          "verified": true
+        },
+        {
+          "iteration": 3,
+          "warmup": false,
+          "elapsed_s": 0.08692286699078977,
+          "h2h_s": 0.046196616953238845,
+          "verified": true
+        },
+        {
+          "iteration": 4,
+          "warmup": false,
+          "elapsed_s": 0.08690829598344862,
+          "h2h_s": 0.04619716200977564,
+          "verified": true
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "elapsed_s": 0.08693059883080423,
+          "h2h_s": 0.046182326041162014,
+          "verified": true
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "elapsed_s": 0.08689011004753411,
+          "h2h_s": 0.04617706616409123,
+          "verified": true
+        }
+      ],
+      "summary": {
+        "elapsed_s": {
+          "median_s": 0.08692286699078977,
+          "per_direction_GBps": 12.352811879913858,
+          "aggregate_GBps": 24.705623759827716
+        },
+        "h2h_s": {
+          "median_s": 0.046196616953238845,
+          "per_direction_GBps": 23.242867006622223,
+          "aggregate_GBps": 46.485734013244446
+        }
+      },
+      "overlap_verified": false,
+      "per_direction_definition": "one payload divided by shared completion interval"
+    }
+  }
+}

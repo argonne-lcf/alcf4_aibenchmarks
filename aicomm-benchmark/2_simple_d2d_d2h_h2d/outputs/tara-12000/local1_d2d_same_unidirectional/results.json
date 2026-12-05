@@ -1,0 +1,78 @@
+{
+  "accelerator_backend": "cuda",
+  "source_host_id": 1,
+  "source_host_name": "x4819c4s3b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": 0,
+  "destination_host_id": 1,
+  "destination_host_name": "x4819c4s3b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": 0,
+  "source_device": "x4819c4s3b0n0:cuda:0",
+  "destination_device": "x4819c4s3b0n0:cuda:0",
+  "hosts": [
+    "x4819c4s2b1n0",
+    "x4819c4s3b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.0006770659238100052,
+            0.000621418934315443,
+            0.0006150840781629086,
+            0.0006156601011753082,
+            0.0006177080795168877,
+            0.0006119799800217152,
+            0.0006085238419473171,
+            0.0006103478372097015,
+            0.0006154361180961132,
+            0.0006114998832345009
+          ],
+          "best_s": 0.0006085238419473171,
+          "best_GBps": 1764.5024730073912,
+          "median_s": 0.0006152600981295109,
+          "median_GBps": 1745.1835853882721,
+          "verified": true
+        }
+      ]
+    },
+    "pageable": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.0006193402223289013,
+            0.0006242357194423676,
+            0.0006097718141973019,
+            0.0006093243137001991,
+            0.0006069880910217762,
+            0.0006092921830713749,
+            0.0006080120801925659,
+            0.0006135799922049046,
+            0.000609131995588541,
+            0.000608460046350956
+          ],
+          "best_s": 0.0006069880910217762,
+          "best_GBps": 1768.9668708203346,
+          "median_s": 0.000609308248385787,
+          "median_GBps": 1762.2309017555829,
+          "verified": true
+        }
+      ]
+    }
+  }
+}

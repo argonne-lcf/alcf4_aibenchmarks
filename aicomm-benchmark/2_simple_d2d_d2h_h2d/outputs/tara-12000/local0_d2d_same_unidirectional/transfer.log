@@ -1,0 +1,33 @@
+x4819c4s2b1n0:cuda:0 -> x4819c4s2b1n0:cuda:0 | 1 GiB
+CPU affinity: source [4], destination [4]
+RUN CONFIG: {"accelerator_backend": "cuda", "source_host_id": 0, "source_host_name": "x4819c4s2b1n0", "source_cpu_id": 4, "source_cpu_affinity": [4], "source_gpu_id": 0, "destination_host_id": 0, "destination_host_name": "x4819c4s2b1n0", "destination_cpu_id": 4, "destination_cpu_affinity": [4], "destination_gpu_id": 0, "source_device": "x4819c4s2b1n0:cuda:0", "destination_device": "x4819c4s2b1n0:cuda:0", "direction": "unidirectional", "host_memory": "both", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "physical link unknown", "overlap_verified": false}
+
+=== Host memory: pinned ===
+Iteration   Copy (ms)   Bandwidth (GB/s)
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | timed iteration=1 | 0.686 ms | 1564.80 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | timed iteration=2 | 0.617 ms | 1741.52 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | timed iteration=3 | 0.609 ms | 1764.13 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | timed iteration=4 | 0.607 ms | 1768.97 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | timed iteration=5 | 0.606 ms | 1771.68 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | timed iteration=6 | 0.607 ms | 1768.60 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | timed iteration=7 | 0.607 ms | 1768.41 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | timed iteration=8 | 0.608 ms | 1766.73 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | timed iteration=9 | 0.610 ms | 1760.71 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | timed iteration=10 | 0.606 ms | 1770.74 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=CUDA-pinned | median | 0.607 ms | 1767.57 GB/s
+Median: 0.607 ms | 1767.57 GB/s | verified
+
+=== Host memory: pageable ===
+Iteration   Copy (ms)   Bandwidth (GB/s)
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | timed iteration=1 | 0.626 ms | 1714.73 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | timed iteration=2 | 0.606 ms | 1771.87 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | timed iteration=3 | 0.605 ms | 1775.43 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | timed iteration=4 | 0.605 ms | 1775.52 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | timed iteration=5 | 0.604 ms | 1777.03 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | timed iteration=6 | 0.604 ms | 1778.16 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | timed iteration=7 | 0.604 ms | 1777.22 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | timed iteration=8 | 0.605 ms | 1773.93 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | timed iteration=9 | 0.604 ms | 1777.78 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | timed iteration=10 | 0.605 ms | 1773.93 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:0 | host=ordinary/pageable | median | 0.605 ms | 1775.48 GB/s
+Median: 0.605 ms | 1775.48 GB/s | verified

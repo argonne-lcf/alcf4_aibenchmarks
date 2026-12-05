@@ -1,0 +1,78 @@
+{
+  "accelerator_backend": "xpu",
+  "source_host_id": 1,
+  "source_host_name": "x1921c0s3b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": 0,
+  "destination_host_id": 1,
+  "destination_host_name": "x1921c0s3b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": 0,
+  "source_device": "x1921c0s3b0n0:xpu:0",
+  "destination_device": "x1921c0s3b0n0:xpu:0",
+  "hosts": [
+    "x1921c0s0b0n0",
+    "x1921c0s3b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.02789507689885795,
+            0.0020807478576898575,
+            0.0020561618730425835,
+            0.0020637770649045706,
+            0.002053722972050309,
+            0.0020535120274871588,
+            0.0020693468395620584,
+            0.002055590972304344,
+            0.0020526829175651073,
+            0.00205805292353034
+          ],
+          "best_s": 0.0020526829175651073,
+          "best_GBps": 523.0919080642385,
+          "median_s": 0.002057107398286462,
+          "median_GBps": 521.9668282241414,
+          "verified": true
+        }
+      ]
+    },
+    "pageable": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.002173779997974634,
+            0.002062029903754592,
+            0.002060317900031805,
+            0.002057523000985384,
+            0.002059206133708358,
+            0.002051337156444788,
+            0.0020563770085573196,
+            0.0020618599373847246,
+            0.002051197225227952,
+            0.002057683886960149
+          ],
+          "best_s": 0.002051197225227952,
+          "best_GBps": 523.4707861310966,
+          "median_s": 0.0020584450103342533,
+          "median_GBps": 521.6276454359323,
+          "verified": true
+        }
+      ]
+    }
+  }
+}

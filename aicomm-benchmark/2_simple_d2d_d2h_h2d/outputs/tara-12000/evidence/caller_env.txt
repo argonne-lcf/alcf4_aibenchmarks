@@ -1,0 +1,7 @@
+PATH_prefix=/home/kaushikvelusamy/node_health_20261026/venv_tc/bin:/opt/cray/pals/1.8/bin
+PYTHONPATH=/home/kaushikvelusamy/dlcomm-alltest-20261024/mpi4py_only
+AICOMM_INSTALL=/home/kaushikvelusamy/tara3_20261205/aicomm-install-0.5.1
+AICOMM_DEVICE=cuda
+PEER_GPU_ID=2
+mpiexec=/opt/cray/pals/1.8/bin/mpiexec
+python=/home/kaushikvelusamy/node_health_20261026/venv_tc/bin/python

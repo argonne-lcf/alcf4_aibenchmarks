@@ -1,0 +1,91 @@
+x4819c4s2b1n0:cuda:0 -> x4819c4s3b0n0:cuda:2 | 1 GiB
+CPU affinity: source [4], destination [4]
+RUN CONFIG: {"accelerator_backend": "cuda", "source_host_id": 0, "source_host_name": "x4819c4s2b1n0", "source_cpu_id": 4, "source_cpu_affinity": [4], "source_gpu_id": 0, "destination_host_id": 1, "destination_host_name": "x4819c4s3b0n0", "destination_cpu_id": 4, "destination_cpu_affinity": [4], "destination_gpu_id": 2, "source_device": "x4819c4s2b1n0:cuda:0", "destination_device": "x4819c4s3b0n0:cuda:2", "direction": "unidirectional", "host_memory": "both", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "network with host staging", "overlap_verified": false}
+
+=== Host memory: pinned ===
+Iteration   Phase   d2h_s   h2h_s   h2d_s   destination_pipeline_s (ms)
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=CUDA-pinned | warmup iteration=0 | 6.410 ms | 167.51 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | warmup iteration=0 | 46.755 ms | 22.97 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | warmup iteration=0 | 12.202 ms | 88.00 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | warmup iteration=0 | 65.381 ms | 16.42 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=CUDA-pinned | warmup iteration=1 | 6.349 ms | 169.12 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | warmup iteration=1 | 44.233 ms | 24.27 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | warmup iteration=1 | 12.138 ms | 88.46 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | warmup iteration=1 | 62.733 ms | 17.12 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=CUDA-pinned | timed iteration=2 | 6.343 ms | 169.29 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=2 | 44.230 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | timed iteration=2 | 12.128 ms | 88.53 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | timed iteration=2 | 62.710 ms | 17.12 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=CUDA-pinned | timed iteration=3 | 6.342 ms | 169.30 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=3 | 44.225 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | timed iteration=3 | 12.126 ms | 88.55 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | timed iteration=3 | 62.705 ms | 17.12 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=CUDA-pinned | timed iteration=4 | 6.339 ms | 169.38 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=4 | 44.231 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | timed iteration=4 | 12.128 ms | 88.53 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | timed iteration=4 | 62.709 ms | 17.12 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=CUDA-pinned | timed iteration=5 | 6.343 ms | 169.29 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=5 | 44.224 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | timed iteration=5 | 12.125 ms | 88.55 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | timed iteration=5 | 62.703 ms | 17.12 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=CUDA-pinned | timed iteration=6 | 6.338 ms | 169.41 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=6 | 44.223 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | timed iteration=6 | 12.124 ms | 88.57 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | timed iteration=6 | 62.696 ms | 17.13 GB/s
+Full destination buffer verified
+
+MEDIANS: five measured iterations; two warmups excluded
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=CUDA-pinned | median | 6.342 ms | 169.30 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | median | 44.225 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | median | 12.126 ms | 88.55 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | median | 62.705 ms | 17.12 GB/s
+
+=== Host memory: pageable ===
+Iteration   Phase   d2h_s   h2h_s   h2d_s   destination_pipeline_s (ms)
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | warmup iteration=0 | 349.622 ms | 3.07 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | warmup iteration=0 | 54.983 ms | 19.53 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=ordinary/pageable | warmup iteration=0 | 12.174 ms | 88.20 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=ordinary/pageable | warmup iteration=0 | 416.795 ms | 2.58 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | warmup iteration=1 | 6.049 ms | 177.51 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | warmup iteration=1 | 44.224 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=ordinary/pageable | warmup iteration=1 | 12.156 ms | 88.33 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=ordinary/pageable | warmup iteration=1 | 62.445 ms | 17.20 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | timed iteration=2 | 6.045 ms | 177.61 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=2 | 44.228 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=ordinary/pageable | timed iteration=2 | 12.156 ms | 88.33 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=ordinary/pageable | timed iteration=2 | 62.444 ms | 17.20 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | timed iteration=3 | 6.046 ms | 177.60 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=3 | 44.222 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=ordinary/pageable | timed iteration=3 | 12.151 ms | 88.36 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=ordinary/pageable | timed iteration=3 | 62.434 ms | 17.20 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | timed iteration=4 | 6.043 ms | 177.67 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=4 | 44.228 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=ordinary/pageable | timed iteration=4 | 12.156 ms | 88.33 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=ordinary/pageable | timed iteration=4 | 62.442 ms | 17.20 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | timed iteration=5 | 6.040 ms | 177.76 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=5 | 44.229 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=ordinary/pageable | timed iteration=5 | 12.154 ms | 88.35 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=ordinary/pageable | timed iteration=5 | 62.439 ms | 17.20 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | timed iteration=6 | 6.043 ms | 177.67 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=6 | 44.226 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=ordinary/pageable | timed iteration=6 | 12.153 ms | 88.35 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=ordinary/pageable | timed iteration=6 | 62.434 ms | 17.20 GB/s
+Full destination buffer verified
+
+MEDIANS: five measured iterations; two warmups excluded
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> source host memory | host=ordinary/pageable | median | 6.043 ms | 177.67 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | median | 44.228 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=ordinary/pageable | median | 12.154 ms | 88.35 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=ordinary/pageable | median | 62.439 ms | 17.20 GB/s

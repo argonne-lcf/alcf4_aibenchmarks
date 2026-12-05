@@ -1,0 +1,18 @@
+# JOB 12000.tara-north-pbs-01.lab.alcf.anl.gov start 2026-12-05T03:42:39Z
+transfer_expanded.py: OK
+pbs-script: OK
+summarize_results.py: OK
+torch 2.12.0+cu130 cuda 13.0 cuda_avail True xpu_attr True xpu_avail False
+mpi4py 4.1.2
+aicomm-benchmark 0.5.1
+########## FULL MATRIX: bash canonical/pbs-script 2026-12-05T03:42:44Z
+pbs-script rc=0 start=2026-12-05T03:42:44Z end=2026-12-05T03:46:29Z
+32 launches; 88 metric rows; 520 sample rows
+RESULT_DIR=/home/kaushikvelusamy/unified_20261205/canonical/outputs/20261205T034244Z-12000.tara-north-pbs-01.lab.alcf.anl.gov
+launches 32 failed 0
+########## NEGATIVE: --device xpu on Tara 2026-12-05T03:46:29Z
+negative rc=2 results_json_present=no
+                            [--direction {unidirectional,bidirectional}]
+transfer_expanded.py: error: Backend selection failed on ranks: [('xpu', 'Requested xpu backend is unavailable'), ('xpu', 'Requested xpu backend is unavailable')]
+x4819c4s2b1n0.hsn4819.north.tara.alcf.anl.gov: rank 0 exited with code 2
+# JOB end 2026-12-05T03:46:33Z

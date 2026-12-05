@@ -1,0 +1,59 @@
+x4819c4s2b1n0:cpu -> x4819c4s3b0n0:cpu | 1 GiB
+CPU affinity: source [4], destination [4]
+RUN CONFIG: {"accelerator_backend": "cuda", "source_host_id": 0, "source_host_name": "x4819c4s2b1n0", "source_cpu_id": 4, "source_cpu_affinity": [4], "source_gpu_id": null, "destination_host_id": 1, "destination_host_name": "x4819c4s3b0n0", "destination_cpu_id": 4, "destination_cpu_affinity": [4], "destination_gpu_id": null, "source_device": "x4819c4s2b1n0:cpu", "destination_device": "x4819c4s3b0n0:cpu", "direction": "unidirectional", "host_memory": "both", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "network with host staging", "overlap_verified": false}
+
+=== Host memory: pinned ===
+Iteration   Phase   h2h_s   destination_pipeline_s (ms)
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | warmup iteration=0 | 48.070 ms | 22.34 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | warmup iteration=0 | 48.081 ms | 22.33 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | warmup iteration=1 | 44.225 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | warmup iteration=1 | 44.229 ms | 24.28 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=2 | 44.222 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=2 | 44.227 ms | 24.28 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=3 | 44.226 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=3 | 44.232 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=4 | 44.222 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=4 | 44.228 ms | 24.28 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=5 | 44.222 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=5 | 44.230 ms | 24.28 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=6 | 44.227 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=6 | 44.234 ms | 24.27 GB/s
+Full destination buffer verified
+
+MEDIANS: five measured iterations; two warmups excluded
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | median | 44.222 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | median | 44.230 ms | 24.28 GB/s
+
+=== Host memory: pageable ===
+Iteration   Phase   h2h_s   destination_pipeline_s (ms)
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | warmup iteration=0 | 54.969 ms | 19.53 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=ordinary/pageable | warmup iteration=0 | 54.976 ms | 19.53 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | warmup iteration=1 | 44.225 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=ordinary/pageable | warmup iteration=1 | 44.230 ms | 24.28 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=2 | 44.225 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=ordinary/pageable | timed iteration=2 | 44.231 ms | 24.28 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=3 | 44.225 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=ordinary/pageable | timed iteration=3 | 44.232 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=4 | 44.222 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=ordinary/pageable | timed iteration=4 | 44.229 ms | 24.28 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=5 | 44.223 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=ordinary/pageable | timed iteration=5 | 44.228 ms | 24.28 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=6 | 44.224 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=ordinary/pageable | timed iteration=6 | 44.231 ms | 24.28 GB/s
+Full destination buffer verified
+
+MEDIANS: five measured iterations; two warmups excluded
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | median | 44.224 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=ordinary/pageable | median | 44.231 ms | 24.28 GB/s
