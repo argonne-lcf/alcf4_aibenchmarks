@@ -8,9 +8,41 @@ from pathlib import Path
 def write_csv(path, rows):
     fields = list(dict.fromkeys(key for row in rows for key in row))
     with path.open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+
+
+def headline_rows(summaries):
+    """One scenario per row, memory types side-by-side; stages stay in backup."""
+    grouped = {}
+    for row in summaries:
+        name = row['case']
+        grouped.setdefault(name, []).append(row)
+    result = []
+    for name, rows in grouped.items():
+        if 'bidirectional' in name:
+            metric = 'elapsed_s'
+        elif name.startswith('network_'):
+            metric = 'destination_pipeline_s'
+        else:
+            metric = next((row.get('metric') for row in rows if 'metric' in row), None)
+        base = dict(scenario=name, metric=metric)
+        for key in ('scope', 'direction', 'source_host_name', 'destination_host_name',
+                    'source_gpu_id', 'destination_gpu_id', 'bytes_per_direction'):
+            base[key] = rows[0].get(key)
+        for memory in ('pinned', 'pageable'):
+            matching = [row for row in rows if row.get('metric') == metric
+                        and row.get('host_memory') == memory]
+            if len(matching) == 1:
+                row = matching[0]
+                for key in ('median_ms', 'per_direction_GBps', 'aggregate_GBps', 'verified'):
+                    base[f'{memory}_{key}'] = row.get(key)
+            else:
+                base[f'{memory}_verified'] = False
+                base[f'{memory}_error'] = 'missing or ambiguous headline metric'
+        result.append(base)
+    return result
 
 
 def summarize(root):
@@ -68,9 +100,9 @@ def summarize(root):
                         if key.endswith('_s'):
                             sample[key[:-2] + '_ms'] = sample.pop(key) * 1000
                     samples.append(sample)
-    write_csv(root / 'results_summary.csv', summaries)
-    write_csv(root / 'status.csv', summaries)
-    write_csv(root / 'results_samples.csv', samples)
+    write_csv(root / 'results_summary.csv', headline_rows(summaries))
+    write_csv(root / 'backup_detailed_results_summary.csv', summaries)
+    write_csv(root / 'backup_detailed_results_samples.csv', samples)
     print(f'{len(statuses)} launches; {len(summaries)} metric rows; {len(samples)} sample rows')
     return summaries, samples
 

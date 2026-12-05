@@ -34,11 +34,10 @@ def report(root):
             rows.append(row)
         write(path.parent / 'status.csv', rows)
         combined.setdefault(run.split('-')[0], []).extend(rows)
-    for path in sorted(root.glob('2_simple_d2d_d2h_h2d/outputs/*/results_summary.csv')):
+    for path in sorted(root.glob('2_simple_d2d_d2h_h2d/outputs/*/backup_detailed_results_summary.csv')):
         run = path.parent.name
         rows = [dict(system=run.split('-')[0], run=run, benchmark='transfer', **row)
                 for row in csv.DictReader(path.open())]
-        write(path.parent / 'status.csv', rows)
         combined.setdefault(run.split('-')[0], []).extend(rows)
     for folder in sorted((root / 'miniapp/logs').iterdir()):
         if not folder.is_dir():
