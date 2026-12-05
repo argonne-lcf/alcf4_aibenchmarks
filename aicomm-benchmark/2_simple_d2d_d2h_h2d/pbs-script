@@ -75,6 +75,7 @@ for TRANSFER_DIRECTION in unidirectional bidirectional;do
  run_case network_d2d_staged "${ALLOCATED_HOSTS[0]}" "${ALLOCATED_HOSTS[1]}" 0 6 "$TRANSFER_DIRECTION"
 done
 
+python "$EXPERIMENT_DIR/summarize_results.py" "$RUN_OUTPUT_DIR" || exit 1
 printf 'RESULT_DIR=%s\n' "$RUN_OUTPUT_DIR"
 # Do not convert failed cases into a successful matrix verdict.
 

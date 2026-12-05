@@ -62,3 +62,7 @@ For each direction, run on both nodes: local H2H, H2D, D2H, same-XPU D2D, peer 0
 - Local unidirectional: ten timed copies, including the first; no separate warmups. Local bidirectional and cross-node: two warmups plus five measured iterations.
 - Destination verification is outside timing; local unidirectional verifies after all ten copies. Allocation/fill is excluded.
 
+
+### Consolidated results
+
+`results_summary.csv` contains one row per launch, host-memory type and measured metric: endpoints, CPU affinity, direction, local/network scope, bytes, median/best milliseconds, per-direction bandwidth, bidirectional aggregate bandwidth when recorded, and verification. `results_samples.csv` contains every recorded timing sample including warmup flags where supplied. `status.tsv` remains the launch exit-status record. Stage timings and end-to-end pipeline timings are separate; hardware overlap is not inferred. Regenerate with `python summarize_results.py outputs/<run>`; PBS generates these CSVs automatically.
