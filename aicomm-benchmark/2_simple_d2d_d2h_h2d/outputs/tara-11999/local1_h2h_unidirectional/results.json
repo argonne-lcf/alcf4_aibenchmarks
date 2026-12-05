@@ -1,0 +1,77 @@
+{
+  "source_host_id": 1,
+  "source_host_name": "x4819c4s3b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": null,
+  "destination_host_id": 1,
+  "destination_host_name": "x4819c4s3b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": null,
+  "source_device": "x4819c4s3b0n0:cpu",
+  "destination_device": "x4819c4s3b0n0:cpu",
+  "hosts": [
+    "x4819c4s2b1n0",
+    "x4819c4s3b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "measurements": [
+        {
+          "direction": "h2h",
+          "bytes": 1073741824,
+          "times_s": [
+            0.07037323294207454,
+            0.07039505708962679,
+            0.07048519840463996,
+            0.0704884622246027,
+            0.07050180621445179,
+            0.07057633111253381,
+            0.07049255771562457,
+            0.0705839148722589,
+            0.07054106798022985,
+            0.0705325249582529
+          ],
+          "best_s": 0.07037323294207454,
+          "best_GBps": 15.257815778959822,
+          "median_s": 0.07049718196503818,
+          "median_GBps": 15.230989297309828,
+          "verified": true
+        }
+      ]
+    },
+    "pageable": {
+      "measurements": [
+        {
+          "direction": "h2h",
+          "bytes": 1073741824,
+          "times_s": [
+            0.0898173376917839,
+            0.07044459180906415,
+            0.07031192304566503,
+            0.07031237101182342,
+            0.0703138429671526,
+            0.07042545592412353,
+            0.07032958697527647,
+            0.07037784112617373,
+            0.07041470473632216,
+            0.07034209789708257
+          ],
+          "best_s": 0.07031192304566503,
+          "best_GBps": 15.271120138509708,
+          "median_s": 0.07035996951162815,
+          "median_GBps": 15.260692002183804,
+          "verified": true
+        }
+      ]
+    }
+  }
+}

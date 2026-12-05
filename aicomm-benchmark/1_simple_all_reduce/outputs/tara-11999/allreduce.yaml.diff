@@ -1,0 +1,20 @@
+2c2
+< ccl_backend: xccl
+---
+> ccl_backend: nccl
+10,12c10,12
+<   num_compute_nodes: 1
+<   num_devices_per_node: 6
+<   device_ids_per_node: [0,1,2,3,4,5]
+---
+>   num_compute_nodes: 2
+>   num_devices_per_node: 4
+>   device_ids_per_node: [0,1,2,3]
+28,30c28,30
+<   num_compute_nodes: 1
+<   num_devices_per_node: 6
+<   device_ids_per_node: [0,1,2,3,4,5]
+---
+>   num_compute_nodes: 2
+>   num_devices_per_node: 4
+>   device_ids_per_node: [0,1,2,3]

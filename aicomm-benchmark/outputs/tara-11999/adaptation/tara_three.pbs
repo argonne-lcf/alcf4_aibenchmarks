@@ -1,0 +1,146 @@
+#!/bin/bash
+#PBS -N tara3_aicomm
+#PBS -A tara_deployment
+#PBS -q workq
+#PBS -l select=2:ngpus=4
+#PBS -l walltime=01:00:00
+#PBS -j oe
+# task_id=tara-three-benchmarks-20261205
+# Tara GH200 adaptation of argonne-lcf/alcf4_aibenchmarks@8d0e92f (feat/transfer-results-summary)
+# aicomm-benchmark/{1_simple_all_reduce,2_simple_d2d_d2h_h2d,miniapp} with PyPI aicomm-benchmark==0.5.1
+# installed --target outside the checkout. Checkout is never modified; the only source adaptation is
+# adapt/transfer_expanded_cuda.py (XPU->CUDA device plumbing, diff in adapt/transfer_expanded_cuda.diff).
+set -uo pipefail
+ulimit -c 0
+D=${TASKDIR:?TASKDIR not set}
+SRC=$D/src/alcf4_aibenchmarks/aicomm-benchmark
+JID=${PBS_JOBID%%.*}
+R=$D/results/job_$JID; mkdir -p "$R"/{1_allreduce,2_transfer,3_miniapp,nccl_dbg}
+exec > >(tee -a "$R/job_console.log") 2>&1
+ts(){ date -u +%Y-%m-%dT%H:%M:%SZ; }
+echo "# JOB $PBS_JOBID start $(ts)"
+
+module load PrgEnv-gnu gcc-native/14 cray-mpich cuda/13.0 >/dev/null 2>&1
+module -t list 2>&1 > "$R/modules.txt"
+MPIEXEC=/opt/cray/pals/1.8/bin/mpiexec
+C13=/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0
+FI=/opt/cray/libfabric/2.3.1
+PLUG=/home/kaushikvelusamy/node_health_20261026/plugin/lib            # aws-ofi-nccl (rpath-fixed) site build
+PY=/home/kaushikvelusamy/node_health_20261026/venv_tc/bin/python      # site CUDA torch 2.12.0+cu130
+MPI4PY=/home/kaushikvelusamy/dlcomm-alltest-20261024/mpi4py_only       # mpi4py 4.1.2 built vs cray-mpich
+export AICOMM_INSTALL=$D/aicomm-install-0.5.1
+export PYTHONPATH="$AICOMM_INSTALL:$MPI4PY" PYTHONNOUSERSITE=1 PATH="$AICOMM_INSTALL/bin:$PATH"
+export OMP_NUM_THREADS=1
+# Tara Simple mitigation: LL128 corrupted allreduce data in prior two-node Tara validation.
+export NCCL_PROTO=Simple
+export FI_PROVIDER=cxi NCCL_NET_PLUGIN=$PLUG/libnccl-net.so NCCL_SOCKET_IFNAME=hsn
+export LD_LIBRARY_PATH="$PLUG:$FI/lib64:$C13/lib64:${LD_LIBRARY_PATH:-}"
+printf 'NCCL_PROTO=%s\nFI_PROVIDER=%s\nNCCL_NET_PLUGIN=%s\nNCCL_SOCKET_IFNAME=%s\nPYTHONPATH=%s\nPY=%s\nOMP_NUM_THREADS=%s\n' \
+  "$NCCL_PROTO" "$FI_PROVIDER" "$NCCL_NET_PLUGIN" "$NCCL_SOCKET_IFNAME" "$PYTHONPATH" "$PY" "$OMP_NUM_THREADS" > "$R/selected_env.txt"
+
+mapfile -t HOSTS < <(awk 'NF{sub(/\..*/,"");if(!s[$0]++)print}' "$PBS_NODEFILE")
+[ ${#HOSTS[@]} -eq 2 ] || { echo "FATAL need 2 nodes got ${#HOSTS[@]}"; exit 2; }
+printf '%s\n' "${HOSTS[@]}" > "$R/hosts"
+"$MPIEXEC" -n 2 -ppn 1 --hosts "${HOSTS[0]},${HOSTS[1]}" bash -c 'echo "== $(hostname)"; nvidia-smi --query-gpu=index,name,pci.bus_id --format=csv,noheader; nvidia-smi topo -m' > "$R/node_map.txt" 2>&1
+{ $PY -c "import torch,mpi4py,aicomm_benchmark,importlib.metadata as m;print('torch',torch.__version__,'cuda',torch.version.cuda,'nccl',torch.cuda.nccl.version());print('mpi4py',mpi4py.__version__,mpi4py.__file__);print('aicomm-benchmark',m.version('aicomm-benchmark'),aicomm_benchmark.__file__)";
+  strings $PLUG/libnccl-net.so | grep -m1 'aws-ofi-nccl'; $FI/bin/fi_info --version | head -1;
+  sha256sum "$SRC/1_simple_all_reduce/pbs-script" "$SRC/2_simple_d2d_d2h_h2d/transfer_expanded.py" "$SRC/2_simple_d2d_d2h_h2d/summarize_results.py" "$SRC/2_simple_d2d_d2h_h2d/pbs-script" "$SRC/miniapp/miniapp_tp_sp_dp_comm_benchmark.py" "$D/adapt/"* "$D/wheels/"*; } > "$R/versions.txt" 2>&1
+cat "$R/versions.txt"
+CNT='s=0; for f in /sys/class/cxi/cxi*/device/telemetry/hni_llr_tx_ok_*; do v=$(cut -d@ -f1 "$f" 2>/dev/null); s=$((s+${v:-0})); done; echo $s'
+nic(){ "$MPIEXEC" -n 2 -ppn 1 --hosts "${HOSTS[0]},${HOSTS[1]}" bash -c "$CNT" 2>/dev/null | paste -sd+ | bc; }
+echo "benchmark,exit_code,started_utc,ended_utc,result_check,detail" > "$R/status.csv"
+
+############ 1. Allreduce (aicomm 0.5.1, NCCL, 2 nodes x 4 GPUs, float32 1MiB/1GiB, correctness on) ############
+echo "########## 1_allreduce $(ts)"; A=$R/1_allreduce; cd "$A"
+sed -e 's/^ccl_backend: xccl/ccl_backend: nccl/' -e 's/num_compute_nodes: 1/num_compute_nodes: 2/' \
+    -e 's/num_devices_per_node: 6/num_devices_per_node: 4/' -e 's/device_ids_per_node: \[0,1,2,3,4,5\]/device_ids_per_node: [0,1,2,3]/' \
+    "$SRC/1_simple_all_reduce/allreduce.yaml" > allreduce.yaml
+diff "$SRC/1_simple_all_reduce/allreduce.yaml" allreduce.yaml > allreduce.yaml.diff
+export AICOMM_LOG_DIR=.
+T0=$(ts); B0=$(nic)
+timeout 900 "$MPIEXEC" -n 8 -ppn 4 --hosts "${HOSTS[0]},${HOSTS[1]}" --cpu-bind depth -d 16 \
+  --env NCCL_DEBUG=INFO --env NCCL_DEBUG_SUBSYS=INIT,NET --env NCCL_DEBUG_FILE="$R/nccl_dbg/allreduce.%h.%p.log" \
+  $PY -m aicomm_benchmark.aicomm_main --config-path="$A" --config-name=allreduce > aicomm_terminal.log 2>&1
+rc=$?; B1=$(nic); T1=$(ts)
+echo "nic_tx_ok_before=$B0 after=$B1 delta=$((B1-B0))" > nic_counters.txt
+chk=$($PY - <<'EOF'
+import json,os
+try:
+  j=json.load(open('results.json'));c=j['correctness']
+  ms=j['measurements'];print(f"{'PASS' if c['passed'] and c['total_failures']==0 and len(ms)==2 else 'FAIL'},checks={c['total_checks']} failures={c['total_failures']} skipped={c['total_skipped']} measurements={len(ms)} sizes={[m['buffer_bytes'] for m in ms]} group={ms[0]['group_size']}")
+except Exception as e: print(f"FAIL,no valid results.json ({type(e).__name__})")
+EOF
+)
+prov=$(grep -h -o 'Selected provider is [a-z]*' "$R"/nccl_dbg/allreduce.* 2>/dev/null | sort | uniq -c | tr '\n' ' ')
+echo "1_allreduce,$rc,$T0,$T1,${chk%%,*},\"${chk#*,}; nic_delta=$((B1-B0)); $prov\"" >> "$R/status.csv"
+tail -3 "$R/status.csv"
+
+############ 2. Expanded transfer matrix (CUDA-adapted transfer_expanded.py; launcher logic of pbs-script) ############
+echo "########## 2_transfer $(ts)"; RUN_OUTPUT_DIR=$R/2_transfer
+cp "$D/adapt/transfer_expanded_cuda.py" "$RUN_OUTPUT_DIR/transfer_expanded.py"
+printf 'case\texit_code\n' > "$RUN_OUTPUT_DIR/status.tsv"
+run_case() {
+ local CASE_NAME=$1 SOURCE_HOST=$2 DESTINATION_HOST=$3 SOURCE_GPU_ID=$4 DESTINATION_GPU_ID=$5 TRANSFER_DIRECTION=$6
+ local CASE_OUTPUT_DIR="$RUN_OUTPUT_DIR/${CASE_NAME}_${TRANSFER_DIRECTION}"
+ mkdir -p "$CASE_OUTPUT_DIR"; cd "$CASE_OUTPUT_DIR"
+ local MPI_COMMAND=("$MPIEXEC" --hosts "${HOSTS[0]},${HOSTS[1]}" -n 2 -ppn 1 --cpu-bind none $PY -u "$RUN_OUTPUT_DIR/transfer_expanded.py" --source-host-name "$SOURCE_HOST" --destination-host-name "$DESTINATION_HOST" --source-cpu-id 4 --destination-cpu-id 4 --source-gpu-id "$SOURCE_GPU_ID" --destination-gpu-id "$DESTINATION_GPU_ID" --direction "$TRANSFER_DIRECTION" --host-memory both)
+ printf '%q ' "${MPI_COMMAND[@]}" > command.txt; printf '\n' >> command.txt
+ local EXIT_CODE=0; timeout 180 "${MPI_COMMAND[@]}" > transfer.log 2>&1 || EXIT_CODE=$?
+ printf '%s\t%s\n' "${CASE_NAME}_${TRANSFER_DIRECTION}" "$EXIT_CODE" >> "$RUN_OUTPUT_DIR/status.tsv"
+ echo "  CASE ${CASE_NAME}_${TRANSFER_DIRECTION} rc=$EXIT_CODE"
+}
+T0=$(ts)
+# Tara GH200 nodes expose 4 GPUs (0-3): Sunspot's XPU 6 endpoint is replaced by GPU 2 (peer06 -> peer02).
+for TRANSFER_DIRECTION in unidirectional bidirectional; do
+ for NODE_INDEX in 0 1; do
+  NODE_HOST=${HOSTS[$NODE_INDEX]}
+  run_case local${NODE_INDEX}_h2h "$NODE_HOST" "$NODE_HOST" host host "$TRANSFER_DIRECTION"
+  run_case local${NODE_INDEX}_h2d "$NODE_HOST" "$NODE_HOST" host 0 "$TRANSFER_DIRECTION"
+  run_case local${NODE_INDEX}_d2h "$NODE_HOST" "$NODE_HOST" 0 host "$TRANSFER_DIRECTION"
+  run_case local${NODE_INDEX}_d2d_same "$NODE_HOST" "$NODE_HOST" 0 0 "$TRANSFER_DIRECTION"
+  run_case local${NODE_INDEX}_d2d_peer01 "$NODE_HOST" "$NODE_HOST" 0 1 "$TRANSFER_DIRECTION"
+  run_case local${NODE_INDEX}_d2d_peer02 "$NODE_HOST" "$NODE_HOST" 0 2 "$TRANSFER_DIRECTION"
+ done
+ run_case network_h2h "${HOSTS[0]}" "${HOSTS[1]}" host host "$TRANSFER_DIRECTION"
+ run_case network_h2d "${HOSTS[0]}" "${HOSTS[1]}" host 2 "$TRANSFER_DIRECTION"
+ run_case network_d2h "${HOSTS[0]}" "${HOSTS[1]}" 0 host "$TRANSFER_DIRECTION"
+ run_case network_d2d_staged "${HOSTS[0]}" "${HOSTS[1]}" 0 2 "$TRANSFER_DIRECTION"
+done
+cd "$RUN_OUTPUT_DIR"
+$PY "$SRC/2_simple_d2d_d2h_h2d/summarize_results.py" "$RUN_OUTPUT_DIR" > summarize.log 2>&1; src=$?
+T1=$(ts); cat summarize.log
+chk=$($PY - "$RUN_OUTPUT_DIR" <<'EOF'
+import csv,sys,os
+r=sys.argv[1]
+st=list(csv.DictReader(open(f'{r}/status.tsv'),delimiter='\t'))
+fails=[x['case'] for x in st if int(x['exit_code'])!=0]
+try: rows=list(csv.DictReader(open(f'{r}/results_summary.csv')))
+except Exception: rows=[]
+bad=[x['case'] for x in rows if x.get('verified')!='True' or x.get('error')]
+missing=[x['case'] for x in st if not os.path.exists(f"{r}/{x['case']}/results.json")]
+cases={(x['case'],x.get('host_memory')) for x in rows if x.get('host_memory')}
+ok=not fails and not bad and not missing and len(st)==32 and len(cases)==64
+print(f"{'PASS' if ok else 'FAIL'},launches={len(st)} nonzero_exit={len(fails)} {fails[:6]} missing_results={len(missing)} memory_cases={len(cases)} metric_rows={len(rows)} unverified_rows={len(bad)}")
+EOF
+)
+n=$(awk -F'\t' 'NR>1 && $2!=0' status.tsv | wc -l)
+echo "2_transfer,$n,$T0,$T1,${chk%%,*},\"summarizer_rc=$src; ${chk#*,}\"" >> "$R/status.csv"
+tail -1 "$R/status.csv"
+
+############ 3. Legacy miniapp (--device cuda, 2 nodes, 1 rank/node, TP2) ############
+echo "########## 3_miniapp $(ts)"; M=$R/3_miniapp; cd "$M"
+printf '%s\n' 'Two nodes, one CUDA rank/node, TP=2, sequence=128 hidden=256 float32 layers=1 iterations=3 warmup=1 bucket=65536; legacy miniapp native NCCL plumbing (--device cuda); no numerical correctness claim.' > PARAMETERS.txt
+sha256sum "$SRC/miniapp/miniapp_tp_sp_dp_comm_benchmark.py" > SOURCE.sha256
+T0=$(ts); rc=0
+timeout 300 "$MPIEXEC" -n 2 -ppn 1 --hosts "${HOSTS[0]},${HOSTS[1]}" \
+  --env NCCL_DEBUG=INFO --env NCCL_DEBUG_SUBSYS=INIT,NET --env NCCL_DEBUG_FILE="$R/nccl_dbg/miniapp.%h.%p.log" \
+  $PY -u "$SRC/miniapp/miniapp_tp_sp_dp_comm_benchmark.py" --device cuda -tp_degree 2 --sequence_length 128 --hidden_dimension 256 --precision float32 -n_layers 1 --iterations 3 --warmup_iterations 1 -bucket 65536 --logging --log_directory "$M" --log_file miniapp.log > run.log 2>&1 || rc=$?
+T1=$(ts); printf '%s\n' "$rc" > exit_code.txt
+nlog=$(ls "$M"/miniapp.log_R*_of_2.log 2>/dev/null | wc -l)
+tl=$(grep -h -c -i 'timing\|T_timing_loop\|allgather\|reduce_scatter' "$M"/miniapp.log_R*_of_2.log 2>/dev/null | paste -sd/)
+st=FAIL; [ "$rc" = 0 ] && [ "$nlog" = 2 ] && st=EXECUTED
+echo "3_miniapp,$rc,$T0,$T1,$st,\"rank_logs=$nlog timing_lines_per_rank=$tl; execution only - no numerical correctness claim\"" >> "$R/status.csv"
+tail -1 "$R/status.csv"
+
+echo; cat "$R/status.csv"
+echo "# JOB end $(ts)"

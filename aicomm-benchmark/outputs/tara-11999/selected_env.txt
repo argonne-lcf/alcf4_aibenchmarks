@@ -1,0 +1,7 @@
+NCCL_PROTO=Simple
+FI_PROVIDER=cxi
+NCCL_NET_PLUGIN=/home/kaushikvelusamy/node_health_20261026/plugin/lib/libnccl-net.so
+NCCL_SOCKET_IFNAME=hsn
+PYTHONPATH=/home/kaushikvelusamy/tara3_20261205/aicomm-install-0.5.1:/home/kaushikvelusamy/dlcomm-alltest-20261024/mpi4py_only
+PY=/home/kaushikvelusamy/node_health_20261026/venv_tc/bin/python
+OMP_NUM_THREADS=1

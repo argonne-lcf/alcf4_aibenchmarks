@@ -69,6 +69,7 @@ def summarize(root):
                             sample[key[:-2] + '_ms'] = sample.pop(key) * 1000
                     samples.append(sample)
     write_csv(root / 'results_summary.csv', summaries)
+    write_csv(root / 'status.csv', summaries)
     write_csv(root / 'results_samples.csv', samples)
     print(f'{len(statuses)} launches; {len(summaries)} metric rows; {len(samples)} sample rows')
     return summaries, samples

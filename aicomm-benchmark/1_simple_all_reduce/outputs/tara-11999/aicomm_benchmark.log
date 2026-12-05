@@ -1,0 +1,287 @@
+2026-12-05 03:14:25.671 - AICOMM - INFO - -------------------------------------------------------------------------
+2026-12-05 03:14:25.672 - AICOMM - INFO - [CONFIG] Loading schema and validating user YAML
+2026-12-05 03:14:25.673 - AICOMM - INFO - [DEBUG] Current working directory: /home/kaushikvelusamy/tara3_20261205/results/job_11999/1_allreduce
+2026-12-05 03:14:25.674 - AICOMM - INFO - [DEBUG] Script location: /home/kaushikvelusamy/tara3_20261205/aicomm-install-0.5.1/aicomm_benchmark
+2026-12-05 03:14:25.676 - AICOMM - INFO - [DEBUG] Tasks to run: ['allreduce-1MiB', 'allreduce-1GiB']
+2026-12-05 03:14:25.678 - AICOMM - INFO - [DEBUG] Config loaded successfully
+2026-12-05 03:14:27.299 - AICOMM - INFO - 
+2026-12-05 03:14:27.299 - AICOMM - INFO - [SYSTEM] Collecting environment information...
+2026-12-05 03:14:27.300 - AICOMM - INFO - [SYSTEM] ======================================================
+2026-12-05 03:14:27.302 - AICOMM - INFO - [SYSTEM] PyTorch version: 2.12.0+cu130
+2026-12-05 03:14:27.303 - AICOMM - INFO - [SYSTEM] Is CUDA available: True
+2026-12-05 03:14:27.304 - AICOMM - INFO - [SYSTEM] CUDA used to build PyTorch: 13.0
+2026-12-05 03:14:27.305 - AICOMM - INFO - [SYSTEM] GPU models and configuration:
+2026-12-05 03:14:27.524 - AICOMM - INFO - [SYSTEM] GPU 0: NVIDIA GH200 120GB (95.0 GB)
+2026-12-05 03:14:27.524 - AICOMM - INFO - [SYSTEM] GPU 1: NVIDIA GH200 120GB (95.0 GB)
+2026-12-05 03:14:27.525 - AICOMM - INFO - [SYSTEM] GPU 2: NVIDIA GH200 120GB (95.0 GB)
+2026-12-05 03:14:27.526 - AICOMM - INFO - [SYSTEM] GPU 3: NVIDIA GH200 120GB (95.0 GB)
+2026-12-05 03:14:27.527 - AICOMM - INFO - 
+2026-12-05 03:14:27.533 - AICOMM - INFO - [SYSTEM] OS: Linux-6.4.0-150700.53.63-64kb-aarch64-with-glibc2.38
+2026-12-05 03:14:27.536 - AICOMM - INFO - [SYSTEM] GCC version: gcc (SUSE Linux) 14.3.0
+2026-12-05 03:14:27.536 - AICOMM - INFO - 
+2026-12-05 03:14:27.537 - AICOMM - INFO - [SYSTEM] Python version: 3.12.12 (main, Dec 12 2025, 01:56:08) [GCC 14.3.0]
+2026-12-05 03:14:27.538 - AICOMM - INFO - [SYSTEM] Python platform: Linux-6.4.0-150700.53.63-64kb-aarch64-with-glibc2.38
+2026-12-05 03:14:27.539 - AICOMM - INFO - 
+2026-12-05 03:14:27.540 - AICOMM - INFO - [SYSTEM] Distributed Backend Availability:
+2026-12-05 03:14:27.541 - AICOMM - INFO - [SYSTEM] NCCL backend available: True
+2026-12-05 03:14:27.542 - AICOMM - INFO - [SYSTEM] MPI backend available: False
+2026-12-05 03:14:27.543 - AICOMM - INFO - [SYSTEM] XCCL backend available: False
+2026-12-05 03:14:27.545 - AICOMM - INFO - 
+2026-12-05 03:14:27.547 - AICOMM - INFO - [SYSTEM] Versions of relevant libraries:
+2026-12-05 03:14:27.550 - AICOMM - INFO - [SYSTEM] numpy: 2.5.4
+2026-12-05 03:14:27.551 - AICOMM - INFO - [SYSTEM] mpi4py: 4.1.2
+2026-12-05 03:14:27.552 - AICOMM - INFO - [SYSTEM] hydra-core: 1.3.8
+2026-12-05 03:14:27.553 - AICOMM - INFO - [SYSTEM] omegaconf: 2.3.1
+2026-12-05 03:14:27.554 - AICOMM - INFO - [SYSTEM] oneccl_bindings_for_pytorch: Not available
+2026-12-05 03:14:27.555 - AICOMM - INFO - [SYSTEM] intel_extension_for_pytorch: Not available
+2026-12-05 03:14:27.556 - AICOMM - INFO - [SYSTEM] NCCL version: 2.29.7
+2026-12-05 03:14:27.558 - AICOMM - INFO - 
+2026-12-05 03:14:27.559 - AICOMM - INFO - [SYSTEM] Relevant Environment Variables:
+2026-12-05 03:14:27.561 - AICOMM - INFO - [SYSTEM] CRAY_CUDATOOLKIT_INCLUDE_OPTS  = -I/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/include -I/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/nvvm/include -I/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/extras/Debugger/include -I/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/extras/CUPTI/include -I/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/math_libs/13.0/include
+2026-12-05 03:14:27.561 - AICOMM - INFO - [SYSTEM] CRAY_CUDATOOLKIT_POST_LINK_OPTS = -L/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/lib64 -L/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/nvvm/lib64 -L/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/extras/Debugger/lib64 -L/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/extras/CUPTI/lib64 -L/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/math_libs/13.0/lib64 -Wl,--as-needed,-lcupti,-lcudart,--no-as-needed -lcuda
+2026-12-05 03:14:27.563 - AICOMM - INFO - [SYSTEM] CRAY_CUDA_VERSION              = 13.0
+2026-12-05 03:14:27.564 - AICOMM - INFO - [SYSTEM] CUDATOOLKIT_HOME               = /opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0
+2026-12-05 03:14:27.565 - AICOMM - INFO - [SYSTEM] CUDA_HOME                      = /opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0
+2026-12-05 03:14:27.566 - AICOMM - INFO - [SYSTEM] FI_PROVIDER                    = cxi
+2026-12-05 03:14:27.567 - AICOMM - INFO - [SYSTEM] LMOD_FAMILY_CUDA               = cuda
+2026-12-05 03:14:27.569 - AICOMM - INFO - [SYSTEM] LMOD_FAMILY_CUDA_VERSION       = 13.0
+2026-12-05 03:14:27.570 - AICOMM - INFO - [SYSTEM] MASTER_ADDR                    = x4819c4s2b1n0
+2026-12-05 03:14:27.571 - AICOMM - INFO - [SYSTEM] MASTER_PORT                    = 2268
+2026-12-05 03:14:27.572 - AICOMM - INFO - [SYSTEM] NCCL_DEBUG                     = INFO
+2026-12-05 03:14:27.573 - AICOMM - INFO - [SYSTEM] NCCL_DEBUG_FILE                = /home/kaushikvelusamy/tara3_20261205/results/job_11999/nccl_dbg/allreduce.%h.%p.log
+2026-12-05 03:14:27.574 - AICOMM - INFO - [SYSTEM] NCCL_DEBUG_SUBSYS              = INIT,NET
+2026-12-05 03:14:27.575 - AICOMM - INFO - [SYSTEM] NCCL_NET_PLUGIN                = /home/kaushikvelusamy/node_health_20261026/plugin/lib/libnccl-net.so
+2026-12-05 03:14:27.576 - AICOMM - INFO - [SYSTEM] NCCL_PROTO                     = Simple
+2026-12-05 03:14:27.577 - AICOMM - INFO - [SYSTEM] NCCL_SOCKET_IFNAME             = hsn
+2026-12-05 03:14:27.578 - AICOMM - INFO - [SYSTEM] NVHPC_CUDA_HOME                = /opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0
+2026-12-05 03:14:27.579 - AICOMM - INFO - [SYSTEM] PALS_LOCAL_RANKID              = 0
+2026-12-05 03:14:27.580 - AICOMM - INFO - [SYSTEM] PALS_RANKID                    = 0
+2026-12-05 03:14:27.581 - AICOMM - INFO - [SYSTEM] PMI_LOCAL_RANK                 = 0
+2026-12-05 03:14:27.582 - AICOMM - INFO - [SYSTEM] PMI_RANK                       = 0
+2026-12-05 03:14:27.583 - AICOMM - INFO - [SYSTEM] ======================================================
+2026-12-05 03:14:27.584 - AICOMM - INFO - 
+2026-12-05 03:14:32.951 - AICOMM - INFO - 
+2026-12-05 03:14:32.951 - AICOMM - INFO - ================================================================================
+2026-12-05 03:14:32.954 - AICOMM - INFO - [TASK 1/2] ==================== ALLREDUCE-1MIB ====================
+2026-12-05 03:14:32.956 - AICOMM - INFO - ================================================================================
+2026-12-05 03:14:32.958 - AICOMM - INFO - 
+2026-12-05 03:14:32.959 - AICOMM - INFO - 
+2026-12-05 03:14:32.960 - AICOMM - INFO - [CONFIG] Setup
+2026-12-05 03:14:32.961 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:32.963 - AICOMM - INFO - [CONFIG] Task Name            : allreduce-1MiB
+2026-12-05 03:14:32.964 - AICOMM - INFO - [CONFIG] Framework            : pytorch
+2026-12-05 03:14:32.965 - AICOMM - INFO - [CONFIG] Backend              : nccl
+2026-12-05 03:14:32.966 - AICOMM - INFO - [CONFIG] Extended Logging     : False
+2026-12-05 03:14:32.967 - AICOMM - INFO - [CONFIG] Barrier Enabled      : True
+2026-12-05 03:14:32.968 - AICOMM - INFO - [CONFIG] World Size           : 8
+2026-12-05 03:14:32.969 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:32.970 - AICOMM - INFO - 
+2026-12-05 03:14:32.971 - AICOMM - INFO - [CONFIG] Communication Group
+2026-12-05 03:14:32.972 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:32.973 - AICOMM - INFO - [CONFIG] Mode                 : flatview
+2026-12-05 03:14:32.974 - AICOMM - INFO - [CONFIG] Topology             : 2 nodes x 4 devices
+2026-12-05 03:14:32.975 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:32.976 - AICOMM - INFO - 
+2026-12-05 03:14:32.977 - AICOMM - INFO - [CONFIG] Communication Group Details
+2026-12-05 03:14:32.979 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:32.980 - AICOMM - INFO - [CONFIG] Collective Name      : allreduce
+2026-12-05 03:14:32.981 - AICOMM - INFO - [CONFIG] Operation            : sum
+2026-12-05 03:14:32.982 - AICOMM - INFO - [CONFIG] Scale Up Algorithm   : default
+2026-12-05 03:14:32.983 - AICOMM - INFO - [CONFIG] Scale Out Algorithm  : default
+2026-12-05 03:14:32.984 - AICOMM - INFO - [CONFIG] Data Type            : float32
+2026-12-05 03:14:32.985 - AICOMM - INFO - [CONFIG] Element Count        : 262144
+2026-12-05 03:14:32.986 - AICOMM - INFO - [CONFIG] Buffer Size          : 1MB (1048576 bytes)
+2026-12-05 03:14:32.987 - AICOMM - INFO - [CONFIG] Iterations           : 5
+2026-12-05 03:14:32.988 - AICOMM - INFO - [CONFIG] Verify Correctness   : True
+2026-12-05 03:14:32.989 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:32.990 - AICOMM - INFO - 
+2026-12-05 03:14:32.991 - AICOMM - INFO - [COMM][CONFIG] Flatview: 2 nodes, 4 devices per node, Device IDs: [0, 1, 2, 3]
+2026-12-05 03:14:32.992 - AICOMM - INFO - 
+2026-12-05 03:14:32.993 - AICOMM - INFO - [COMM][GROUP CREATION] Flatview groups:
+2026-12-05 03:14:32.994 - AICOMM - INFO - [COMM][GROUP CREATION][Flatview] Ranks: [0, 1, 2, 3, 4, 5, 6, 7], Required Devices: [0, 1, 2, 3], Logging: rank 0
+2026-12-05 03:14:34.132 - AICOMM - OUTPUT - 
+2026-12-05 03:14:34.132 - AICOMM - OUTPUT - [TIMERS - SETUP] ---------------------------------------------------------
+2026-12-05 03:14:34.133 - AICOMM - OUTPUT - [TIMERS][LOGGING RANK - 0] import time                         = 1.618286 s
+2026-12-05 03:14:34.134 - AICOMM - OUTPUT - [TIMERS][LOGGING RANK - 0] init time                           = 0.121841 s
+2026-12-05 03:14:34.135 - AICOMM - OUTPUT - [TIMERS][LOGGING RANK - 0] Group Creation (Flatview)           = 0.802043 s
+2026-12-05 03:14:34.136 - AICOMM - OUTPUT - [TIMERS - SETUP] ---------------------------------------------------------
+2026-12-05 03:14:34.138 - AICOMM - OUTPUT - 
+2026-12-05 03:14:34.139 - AICOMM - OUTPUT - [MPI] Launching profiling job
+2026-12-05 03:14:34.140 - AICOMM - INFO - 
+2026-12-05 03:14:34.142 - AICOMM - INFO -   [WARMUP] Running 2 warmup iterations...
+2026-12-05 03:14:37.347 - AICOMM - INFO -   [WARMUP] Warmup completed, starting timed iterations...
+2026-12-05 03:14:37.347 - AICOMM - INFO - 
+2026-12-05 03:14:37.879 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.879 - AICOMM - OUTPUT - [TIMERS] ---------------------------------------------------------
+2026-12-05 03:14:37.880 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.881 - AICOMM - INFO -   [TIMERS] [BARRIER ENABLED] Timing measurements used MPI barriers for synchronization
+2026-12-05 03:14:37.883 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.887 - AICOMM - OUTPUT - [TIMERS] ITERATION TABLE FOR ALLREDUCE (seconds):
+2026-12-05 03:14:37.889 - AICOMM - OUTPUT - Iteration        (Flatview)     
+2026-12-05 03:14:37.892 - AICOMM - OUTPUT -               LOGGING RANK - 0  
+2026-12-05 03:14:37.893 - AICOMM - OUTPUT - --------------------------------
+2026-12-05 03:14:37.895 - AICOMM - OUTPUT - 0                 0.000418      
+2026-12-05 03:14:37.897 - AICOMM - OUTPUT - 1                 0.000401      
+2026-12-05 03:14:37.898 - AICOMM - OUTPUT - 2                 0.000188      
+2026-12-05 03:14:37.899 - AICOMM - OUTPUT - 3                 0.000186      
+2026-12-05 03:14:37.900 - AICOMM - OUTPUT - 4                 0.000185      
+2026-12-05 03:14:37.902 - AICOMM - OUTPUT - --------------------------------
+2026-12-05 03:14:37.903 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.904 - AICOMM - OUTPUT - [TIMERS] ---------------------------------------------------------
+2026-12-05 03:14:37.905 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.906 - AICOMM - OUTPUT - [BANDWIDTH] -------------------------------------------
+2026-12-05 03:14:37.907 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.908 - AICOMM - OUTPUT - [BANDWIDTH] ALGBW TABLE FOR ALLREDUCE (bytes/s, = buffer/time):
+2026-12-05 03:14:37.909 - AICOMM - OUTPUT - Iteration         (Flatview)      
+2026-12-05 03:14:37.910 - AICOMM - OUTPUT -                LOGGING RANK - 0   
+2026-12-05 03:14:37.911 - AICOMM - OUTPUT - ----------------------------------
+2026-12-05 03:14:37.912 - AICOMM - OUTPUT - 0                 2.506e+09       
+2026-12-05 03:14:37.913 - AICOMM - OUTPUT - 1                 2.615e+09       
+2026-12-05 03:14:37.914 - AICOMM - OUTPUT - 2                 5.591e+09       
+2026-12-05 03:14:37.915 - AICOMM - OUTPUT - 3                 5.646e+09       
+2026-12-05 03:14:37.916 - AICOMM - OUTPUT - 4                 5.658e+09       
+2026-12-05 03:14:37.917 - AICOMM - OUTPUT - ----------------------------------
+2026-12-05 03:14:37.918 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.919 - AICOMM - OUTPUT - [BANDWIDTH] BUSBW TABLE FOR ALLREDUCE (bytes/s, = algbw x factor):
+2026-12-05 03:14:37.920 - AICOMM - OUTPUT - Iteration         (Flatview)      
+2026-12-05 03:14:37.921 - AICOMM - OUTPUT -                LOGGING RANK - 0   
+2026-12-05 03:14:37.922 - AICOMM - OUTPUT - ----------------------------------
+2026-12-05 03:14:37.923 - AICOMM - OUTPUT - 0                 4.386e+09       
+2026-12-05 03:14:37.924 - AICOMM - OUTPUT - 1                 4.577e+09       
+2026-12-05 03:14:37.925 - AICOMM - OUTPUT - 2                 9.784e+09       
+2026-12-05 03:14:37.925 - AICOMM - OUTPUT - 3                 9.880e+09       
+2026-12-05 03:14:37.926 - AICOMM - OUTPUT - 4                 9.901e+09       
+2026-12-05 03:14:37.927 - AICOMM - OUTPUT - ----------------------------------
+2026-12-05 03:14:37.928 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.930 - AICOMM - OUTPUT - [BANDWIDTH] SUMMARY (iteration 0 excluded; time in s, bandwidth in bytes/s):
+2026-12-05 03:14:37.931 - AICOMM - OUTPUT - group                       n       bytes       t_min       t_med      t_mean       t_std       t_p99     algbw_med     busbw_med
+2026-12-05 03:14:37.932 - AICOMM - OUTPUT - ---------------------------------------------------------------------------------------------------------------------------------
+2026-12-05 03:14:37.933 - AICOMM - OUTPUT - (Flatview)                  8     1048576    0.000185    0.000187    0.000240    0.000107    0.000401     5.618e+09     9.832e+09
+2026-12-05 03:14:37.934 - AICOMM - OUTPUT - ---------------------------------------------------------------------------------------------------------------------------------
+2026-12-05 03:14:37.935 - AICOMM - OUTPUT - [BANDWIDTH] busbw factor for allreduce at n=8: 1.750000
+2026-12-05 03:14:37.936 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.937 - AICOMM - OUTPUT - [BANDWIDTH] -------------------------------------------
+2026-12-05 03:14:37.938 - AICOMM - INFO - -------------------------------------------------------------------------
+2026-12-05 03:14:37.938 - AICOMM - INFO - [MPI] Job complete
+2026-12-05 03:14:37.939 - AICOMM - INFO - -------------------------------------------------------------------------
+2026-12-05 03:14:37.940 - AICOMM - INFO - -------------------------------------------------------------------------
+2026-12-05 03:14:37.941 - AICOMM - INFO - [EXIT] All Done.
+2026-12-05 03:14:37.942 - AICOMM - INFO - -------------------------------------------------------------------------
+2026-12-05 03:14:37.943 - AICOMM - OUTPUT - [TASK-CORRECTNESS] allreduce-1MiB collective=allreduce checks=5 failures=0 skipped=0 [ok]
+2026-12-05 03:14:37.944 - AICOMM - INFO - 
+2026-12-05 03:14:37.945 - AICOMM - INFO - ================================================================================
+2026-12-05 03:14:37.946 - AICOMM - INFO - [TASK 2/2] ==================== ALLREDUCE-1GIB ====================
+2026-12-05 03:14:37.947 - AICOMM - INFO - ================================================================================
+2026-12-05 03:14:37.949 - AICOMM - INFO - 
+2026-12-05 03:14:37.950 - AICOMM - INFO - 
+2026-12-05 03:14:37.951 - AICOMM - INFO - [CONFIG] Setup
+2026-12-05 03:14:37.952 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:37.953 - AICOMM - INFO - [CONFIG] Task Name            : allreduce-1GiB
+2026-12-05 03:14:37.954 - AICOMM - INFO - [CONFIG] Framework            : pytorch
+2026-12-05 03:14:37.955 - AICOMM - INFO - [CONFIG] Backend              : nccl
+2026-12-05 03:14:37.956 - AICOMM - INFO - [CONFIG] Extended Logging     : False
+2026-12-05 03:14:37.957 - AICOMM - INFO - [CONFIG] Barrier Enabled      : True
+2026-12-05 03:14:37.958 - AICOMM - INFO - [CONFIG] World Size           : 8
+2026-12-05 03:14:37.959 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:37.961 - AICOMM - INFO - 
+2026-12-05 03:14:37.962 - AICOMM - INFO - [CONFIG] Communication Group
+2026-12-05 03:14:37.963 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:37.964 - AICOMM - INFO - [CONFIG] Mode                 : flatview
+2026-12-05 03:14:37.965 - AICOMM - INFO - [CONFIG] Topology             : 2 nodes x 4 devices
+2026-12-05 03:14:37.966 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:37.968 - AICOMM - INFO - 
+2026-12-05 03:14:37.969 - AICOMM - INFO - [CONFIG] Communication Group Details
+2026-12-05 03:14:37.969 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:37.971 - AICOMM - INFO - [CONFIG] Collective Name      : allreduce
+2026-12-05 03:14:37.972 - AICOMM - INFO - [CONFIG] Operation            : sum
+2026-12-05 03:14:37.973 - AICOMM - INFO - [CONFIG] Scale Up Algorithm   : default
+2026-12-05 03:14:37.974 - AICOMM - INFO - [CONFIG] Scale Out Algorithm  : default
+2026-12-05 03:14:37.975 - AICOMM - INFO - [CONFIG] Data Type            : float32
+2026-12-05 03:14:37.976 - AICOMM - INFO - [CONFIG] Element Count        : 268435456
+2026-12-05 03:14:37.977 - AICOMM - INFO - [CONFIG] Buffer Size          : 1GB (1073741824 bytes)
+2026-12-05 03:14:37.978 - AICOMM - INFO - [CONFIG] Iterations           : 5
+2026-12-05 03:14:37.979 - AICOMM - INFO - [CONFIG] Verify Correctness   : True
+2026-12-05 03:14:37.980 - AICOMM - INFO - [CONFIG] ------------------------------------------------------
+2026-12-05 03:14:37.981 - AICOMM - INFO - 
+2026-12-05 03:14:37.982 - AICOMM - INFO - [COMM][CONFIG] Flatview: 2 nodes, 4 devices per node, Device IDs: [0, 1, 2, 3]
+2026-12-05 03:14:37.983 - AICOMM - INFO - 
+2026-12-05 03:14:37.984 - AICOMM - INFO - [COMM][GROUP CREATION] Flatview groups:
+2026-12-05 03:14:37.985 - AICOMM - INFO - [COMM][GROUP CREATION][Flatview] Ranks: [0, 1, 2, 3, 4, 5, 6, 7], Required Devices: [0, 1, 2, 3], Logging: rank 0
+2026-12-05 03:14:37.987 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.988 - AICOMM - OUTPUT - [TIMERS - SETUP] ---------------------------------------------------------
+2026-12-05 03:14:37.988 - AICOMM - OUTPUT - [TIMERS][LOGGING RANK - 0] Group Creation (Flatview)           = 0.001812 s
+2026-12-05 03:14:37.989 - AICOMM - OUTPUT - [TIMERS - SETUP] ---------------------------------------------------------
+2026-12-05 03:14:37.990 - AICOMM - OUTPUT - 
+2026-12-05 03:14:37.991 - AICOMM - OUTPUT - [MPI] Launching profiling job
+2026-12-05 03:14:37.992 - AICOMM - INFO - 
+2026-12-05 03:14:37.993 - AICOMM - INFO -   [WARMUP] Running 2 warmup iterations...
+2026-12-05 03:14:38.603 - AICOMM - INFO -   [WARMUP] Warmup completed, starting timed iterations...
+2026-12-05 03:14:38.603 - AICOMM - INFO - 
+2026-12-05 03:14:55.660 - AICOMM - OUTPUT - 
+2026-12-05 03:14:55.661 - AICOMM - OUTPUT - [TIMERS] ---------------------------------------------------------
+2026-12-05 03:14:55.664 - AICOMM - OUTPUT - 
+2026-12-05 03:14:55.666 - AICOMM - INFO -   [TIMERS] [BARRIER ENABLED] Timing measurements used MPI barriers for synchronization
+2026-12-05 03:14:55.668 - AICOMM - OUTPUT - 
+2026-12-05 03:14:55.670 - AICOMM - OUTPUT - [TIMERS] ITERATION TABLE FOR ALLREDUCE (seconds):
+2026-12-05 03:14:55.673 - AICOMM - OUTPUT - Iteration        (Flatview)     
+2026-12-05 03:14:55.675 - AICOMM - OUTPUT -               LOGGING RANK - 0  
+2026-12-05 03:14:55.677 - AICOMM - OUTPUT - --------------------------------
+2026-12-05 03:14:55.679 - AICOMM - OUTPUT - 0                 0.012554      
+2026-12-05 03:14:55.681 - AICOMM - OUTPUT - 1                 0.012708      
+2026-12-05 03:14:55.683 - AICOMM - OUTPUT - 2                 0.012719      
+2026-12-05 03:14:55.684 - AICOMM - OUTPUT - 3                 0.012706      
+2026-12-05 03:14:55.685 - AICOMM - OUTPUT - 4                 0.012723      
+2026-12-05 03:14:55.686 - AICOMM - OUTPUT - --------------------------------
+2026-12-05 03:14:55.687 - AICOMM - OUTPUT - 
+2026-12-05 03:14:55.688 - AICOMM - OUTPUT - [TIMERS] ---------------------------------------------------------
+2026-12-05 03:14:55.689 - AICOMM - OUTPUT - 
+2026-12-05 03:14:55.691 - AICOMM - OUTPUT - [BANDWIDTH] -------------------------------------------
+2026-12-05 03:14:55.693 - AICOMM - OUTPUT - 
+2026-12-05 03:14:55.694 - AICOMM - OUTPUT - [BANDWIDTH] ALGBW TABLE FOR ALLREDUCE (bytes/s, = buffer/time):
+2026-12-05 03:14:55.695 - AICOMM - OUTPUT - Iteration         (Flatview)      
+2026-12-05 03:14:55.696 - AICOMM - OUTPUT -                LOGGING RANK - 0   
+2026-12-05 03:14:55.697 - AICOMM - OUTPUT - ----------------------------------
+2026-12-05 03:14:55.698 - AICOMM - OUTPUT - 0                 8.553e+10       
+2026-12-05 03:14:55.699 - AICOMM - OUTPUT - 1                 8.449e+10       
+2026-12-05 03:14:55.700 - AICOMM - OUTPUT - 2                 8.442e+10       
+2026-12-05 03:14:55.701 - AICOMM - OUTPUT - 3                 8.450e+10       
+2026-12-05 03:14:55.702 - AICOMM - OUTPUT - 4                 8.439e+10       
+2026-12-05 03:14:55.703 - AICOMM - OUTPUT - ----------------------------------
+2026-12-05 03:14:55.704 - AICOMM - OUTPUT - 
+2026-12-05 03:14:55.705 - AICOMM - OUTPUT - [BANDWIDTH] BUSBW TABLE FOR ALLREDUCE (bytes/s, = algbw x factor):
+2026-12-05 03:14:55.707 - AICOMM - OUTPUT - Iteration         (Flatview)      
+2026-12-05 03:14:55.707 - AICOMM - OUTPUT -                LOGGING RANK - 0   
+2026-12-05 03:14:55.708 - AICOMM - OUTPUT - ----------------------------------
+2026-12-05 03:14:55.709 - AICOMM - OUTPUT - 0                 1.497e+11       
+2026-12-05 03:14:55.710 - AICOMM - OUTPUT - 1                 1.479e+11       
+2026-12-05 03:14:55.711 - AICOMM - OUTPUT - 2                 1.477e+11       
+2026-12-05 03:14:55.712 - AICOMM - OUTPUT - 3                 1.479e+11       
+2026-12-05 03:14:55.713 - AICOMM - OUTPUT - 4                 1.477e+11       
+2026-12-05 03:14:55.714 - AICOMM - OUTPUT - ----------------------------------
+2026-12-05 03:14:55.715 - AICOMM - OUTPUT - 
+2026-12-05 03:14:55.716 - AICOMM - OUTPUT - [BANDWIDTH] SUMMARY (iteration 0 excluded; time in s, bandwidth in bytes/s):
+2026-12-05 03:14:55.717 - AICOMM - OUTPUT - group                       n       bytes       t_min       t_med      t_mean       t_std       t_p99     algbw_med     busbw_med
+2026-12-05 03:14:55.718 - AICOMM - OUTPUT - ---------------------------------------------------------------------------------------------------------------------------------
+2026-12-05 03:14:55.718 - AICOMM - OUTPUT - (Flatview)                  8  1073741824    0.012706    0.012714    0.012714    0.000008    0.012723     8.446e+10     1.478e+11
+2026-12-05 03:14:55.719 - AICOMM - OUTPUT - ---------------------------------------------------------------------------------------------------------------------------------
+2026-12-05 03:14:55.720 - AICOMM - OUTPUT - [BANDWIDTH] busbw factor for allreduce at n=8: 1.750000
+2026-12-05 03:14:55.721 - AICOMM - OUTPUT - 
+2026-12-05 03:14:55.722 - AICOMM - OUTPUT - [BANDWIDTH] -------------------------------------------
+2026-12-05 03:14:55.723 - AICOMM - INFO - -------------------------------------------------------------------------
+2026-12-05 03:14:55.724 - AICOMM - INFO - [MPI] Job complete
+2026-12-05 03:14:55.725 - AICOMM - INFO - -------------------------------------------------------------------------
+2026-12-05 03:14:55.726 - AICOMM - INFO - -------------------------------------------------------------------------
+2026-12-05 03:14:55.727 - AICOMM - INFO - [EXIT] All Done.
+2026-12-05 03:14:55.728 - AICOMM - INFO - -------------------------------------------------------------------------
+2026-12-05 03:14:55.729 - AICOMM - OUTPUT - [TASK-CORRECTNESS] allreduce-1GiB collective=allreduce checks=5 failures=0 skipped=0 [ok]
+2026-12-05 03:14:56.021 - AICOMM - OUTPUT - 
+2026-12-05 03:14:56.021 - AICOMM - OUTPUT - [CORRECTNESS] ---------------------------------------------------------
+2026-12-05 03:14:56.022 - AICOMM - OUTPUT - [CORRECTNESS] checks=80 failures=0 skipped=0
+2026-12-05 03:14:56.024 - AICOMM - OUTPUT - [CORRECTNESS] all checks passed
+2026-12-05 03:14:56.025 - AICOMM - OUTPUT - [CORRECTNESS] ---------------------------------------------------------
+2026-12-05 03:14:56.048 - AICOMM - OUTPUT - [RESULTS] Wrote ./results.json
+2026-12-05 03:14:56.050 - AICOMM - OUTPUT - [RESULTS] Wrote ./results.csv
+2026-12-05 03:14:56.051 - AICOMM - INFO - 
+2026-12-05 03:14:56.051 - AICOMM - INFO - ================================================================================
+2026-12-05 03:14:56.053 - AICOMM - INFO - [FINAL] All 2 tasks completed successfully!
+2026-12-05 03:14:56.054 - AICOMM - INFO - ================================================================================

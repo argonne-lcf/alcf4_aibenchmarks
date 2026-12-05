@@ -1,0 +1,1 @@
+Two nodes, one CUDA rank/node, TP=2, sequence=128 hidden=256 float32 layers=1 iterations=3 warmup=1 bucket=65536; legacy miniapp native NCCL plumbing (--device cuda); no numerical correctness claim.

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-05T03:14:56.026437+00:00",
+  "provenance": {
+    "git": null,
+    "config_sha256": "ab2973273d9e90f4bb5f0ad8610fed7507ab3130523db9e28b099106961cef42",
+    "hostname": "x4819c4s2b1n0",
+    "platform": "Linux-6.4.0-150700.53.63-64kb-aarch64-with-glibc2.38",
+    "libraries": {
+      "python": "3.12.12",
+      "torch": "2.12.0+cu130",
+      "torch_backend_cuda": true,
+      "torch_backend_xpu": false,
+      "mpi4py": "4.1.2"
+    },
+    "launch_env": {
+      "PALS_LOCAL_SIZE": "4",
+      "PBS_JOBID": "11999.tara-north-pbs-01.lab.alcf.anl.gov",
+      "PBS_NODEFILE": "/var/spool/pbs/aux/11999.tara-north-pbs-01.lab.alcf.anl.gov",
+      "FI_PROVIDER": "cxi"
+    }
+  },
+  "run": {
+    "mpi_size": 8,
+    "comm_mode": null,
+    "collective": null,
+    "framework": "pytorch"
+  },
+  "correctness": {
+    "enabled": true,
+    "total_checks": 80,
+    "total_failures": 0,
+    "total_skipped": 0,
+    "passed": true
+  },
+  "measurements": [
+    {
+      "label": "(Flatview)",
+      "collective": "allreduce",
+      "comm_mode": "flatview",
+      "group_size": 8,
+      "buffer_bytes": 1048576,
+      "logging_rank": 0,
+      "times_s": [
+        0.0004183538258075714,
+        0.0004009460099041462,
+        0.00018754508346319199,
+        0.00018572062253952026,
+        0.0001853378489613533
+      ],
+      "time_stats_s": {
+        "count": 4,
+        "first": 0.0004183538258075714,
+        "min": 0.0001853378489613533,
+        "max": 0.0004009460099041462,
+        "mean": 0.00023988739121705294,
+        "median": 0.00018663285300135612,
+        "stddev": 0.00010737673122184665,
+        "p99": 0.0004009460099041462,
+        "dropped_first": true
+      },
+      "busbw_factor": 1.75,
+      "algbw_median_bytes_per_s": 5618389169.630177,
+      "busbw_median_bytes_per_s": 9832181046.85281
+    },
+    {
+      "label": "(Flatview)",
+      "collective": "allreduce",
+      "comm_mode": "flatview",
+      "group_size": 8,
+      "buffer_bytes": 1073741824,
+      "logging_rank": 0,
+      "times_s": [
+        0.01255361083894968,
+        0.012707781977951527,
+        0.012719334103167057,
+        0.012706342153251171,
+        0.012723205145448446
+      ],
+      "time_stats_s": {
+        "count": 4,
+        "first": 0.01255361083894968,
+        "min": 0.012706342153251171,
+        "max": 0.012723205145448446,
+        "mean": 0.01271416584495455,
+        "median": 0.012713558040559292,
+        "stddev": 8.374241381600085e-06,
+        "p99": 0.012723205145448446,
+        "dropped_first": true
+      },
+      "busbw_factor": 1.75,
+      "algbw_median_bytes_per_s": 84456437810.28935,
+      "busbw_median_bytes_per_s": 147798766168.00638
+    }
+  ]
+}

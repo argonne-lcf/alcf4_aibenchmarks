@@ -1,0 +1,1 @@
+nic_tx_ok_before=94680677318 after=94695455734 delta=14778416

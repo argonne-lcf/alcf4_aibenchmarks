@@ -1,0 +1,3 @@
+system,run,benchmark,label,collective,comm_mode,group_size,buffer_bytes,logging_rank,busbw_factor,iterations,t_min_ms,t_median_ms,t_mean_ms,t_stddev_ms,t_p99_ms,algbw_median_GBps,busbw_median_GBps,correctness_checks,correctness_failures,verified
+tara,tara-11999,allreduce,(Flatview),allreduce,flatview,8,1048576,0,1.75,4,0.1853378489613533,0.18663285300135612,0.23988739121705294,0.10737673122184664,0.4009460099041462,5.618389169630176,9.83218104685281,80,0,True
+tara,tara-11999,allreduce,(Flatview),allreduce,flatview,8,1073741824,0,1.75,4,12.706342153251171,12.713558040559292,12.71416584495455,0.008374241381600086,12.723205145448446,84.45643781028936,147.79876616800638,80,0,True
