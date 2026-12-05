@@ -1,6 +1,0 @@
-NAME=ALCF4-DLComm
-rm -rf outputs
-rm -f ${NAME}.{out,err} core.* hpm_histogram.* mpi_profile.* dlcomm.log results.csv results.json
-qsub -A Performance -N ${NAME} -l select=1 -l walltime=0:10:00,filesystems=home -q workq -k doe -o ${NAME}.out -e ${NAME}.err ./pbs-script
-
-#watch -n 5 qstat -aw -u morozov

@@ -1,0 +1,77 @@
+{
+  "source_host_id": 1,
+  "source_host_name": "x1921c1s1b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": 0,
+  "destination_host_id": 1,
+  "destination_host_name": "x1921c1s1b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": 1,
+  "source_device": "x1921c1s1b0n0:xpu:0",
+  "destination_device": "x1921c1s1b0n0:xpu:1",
+  "hosts": [
+    "x1921c1s0b0n0",
+    "x1921c1s1b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.030497728032059968,
+            0.007299488061107695,
+            0.0072411890141665936,
+            0.007226784015074372,
+            0.007238721940666437,
+            0.007256547920405865,
+            0.007341056945733726,
+            0.007236142992042005,
+            0.0072541809640824795,
+            0.0072256040293723345
+          ],
+          "best_s": 0.0072256040293723345,
+          "best_GBps": 148.6023617728292,
+          "median_s": 0.0072476849891245365,
+          "median_GBps": 148.14962648227618,
+          "verified": true
+        }
+      ]
+    },
+    "pageable": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.007267417968250811,
+            0.007194846053607762,
+            0.007217166014015675,
+            0.007204129942692816,
+            0.007207531947642565,
+            0.007238767924718559,
+            0.0072285180212929845,
+            0.00720736407674849,
+            0.007249439018778503,
+            0.007169123040512204
+          ],
+          "best_s": 0.007169123040512204,
+          "best_GBps": 149.773105850236,
+          "median_s": 0.00721234898082912,
+          "median_GBps": 148.8754671819228,
+          "verified": true
+        }
+      ]
+    }
+  }
+}

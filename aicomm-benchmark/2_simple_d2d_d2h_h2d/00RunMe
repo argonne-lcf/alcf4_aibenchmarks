@@ -1,0 +1,7 @@
+#!/bin/bash
+# Submit two nodes in the same tier1 group; retain past output generations.
+set -euo pipefail
+cd "$(dirname "$0")"
+ : "${AICOMM_INSTALL:?Set AICOMM_INSTALL using ../README.md pip instructions}"
+qsub -v AICOMM_INSTALL -A datascience -N ALCF4-AIComm -l select=2 -l place=scatter:group=tier1 -l walltime=00:30:00,filesystems=tegu -q workq -k doe -o ALCF4-AIComm.out -e ALCF4-AIComm.err ./pbs-script
+mkdir -p outputs

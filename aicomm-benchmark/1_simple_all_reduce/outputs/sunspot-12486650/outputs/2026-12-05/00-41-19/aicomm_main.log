@@ -1,0 +1,305 @@
+[2026-12-05 00:41:19,091][AICOMM][INFO] - -------------------------------------------------------------------------
+[2026-12-05 00:41:19,093][AICOMM][INFO] - [CONFIG] Loading schema and validating user YAML
+[2026-12-05 00:41:19,094][AICOMM][INFO] - [DEBUG] Current working directory: /lus/tegu/projects/datascience/kaushik/alcf4-aicomm-migration/aicomm-benchmark/1_simple_all_reduce/outputs/12486650.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov
+[2026-12-05 00:41:19,094][AICOMM][INFO] - [DEBUG] Script location: /lus/tegu/projects/datascience/kaushik/alcf4-aicomm-migration/install/aicomm_benchmark
+[2026-12-05 00:41:19,094][AICOMM][INFO] - [DEBUG] Tasks to run: ['allreduce-1MiB', 'allreduce-1GiB']
+[2026-12-05 00:41:19,094][AICOMM][INFO] - [DEBUG] Config loaded successfully
+[2026-12-05 00:41:20,638][AICOMM][INFO] - 
+[2026-12-05 00:41:20,638][AICOMM][INFO] - [SYSTEM] Collecting environment information...
+[2026-12-05 00:41:20,638][AICOMM][INFO] - [SYSTEM] ======================================================
+[2026-12-05 00:41:20,638][AICOMM][INFO] - [SYSTEM] PyTorch version: 2.13.0a0+gitcf30153
+[2026-12-05 00:41:20,638][AICOMM][INFO] - [SYSTEM] Is CUDA available: False
+[2026-12-05 00:41:20,638][AICOMM][INFO] - [SYSTEM] CUDA runtime version: N/A
+[2026-12-05 00:41:20,638][AICOMM][INFO] - [SYSTEM] GPU models and configuration: N/A
+[2026-12-05 00:41:20,658][AICOMM][INFO] - [SYSTEM] Is XPU available: True
+[2026-12-05 00:41:20,658][AICOMM][INFO] - [SYSTEM] XPU device count: 12
+[2026-12-05 00:41:20,658][AICOMM][INFO] - 
+[2026-12-05 00:41:20,664][AICOMM][INFO] - [SYSTEM] OS: Linux-6.4.0-150700.53.90-default-x86_64-with-glibc2.38
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] GCC version: gcc (Spack GCC) 14.3.0
+[2026-12-05 00:41:20,700][AICOMM][INFO] - 
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] Python version: 3.12.12 | packaged by conda-forge | (main, Jan 26 2026, 23:51:32) [GCC 14.3.0]
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] Python platform: Linux-6.4.0-150700.53.90-default-x86_64-with-glibc2.38
+[2026-12-05 00:41:20,700][AICOMM][INFO] - 
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] Distributed Backend Availability:
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] NCCL backend available: False
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] MPI backend available: False
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] XCCL backend available: True
+[2026-12-05 00:41:20,700][AICOMM][INFO] - 
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] Versions of relevant libraries:
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] numpy: 2.3.5
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] mpi4py: 4.1.2
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] hydra-core: 1.3.8
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] omegaconf: 2.3.1
+[2026-12-05 00:41:20,700][AICOMM][INFO] - [SYSTEM] oneccl_bindings_for_pytorch: Not available
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] intel_extension_for_pytorch: Not available
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] NCCL version: Not available
+[2026-12-05 00:41:20,701][AICOMM][INFO] - 
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] Relevant Environment Variables:
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] CCL_ATL_TRANSPORT              = mpi
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] CCL_CONFIGURATION              = cpu_gpu_dpcpp
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] CCL_CONFIGURATION_PATH         = 
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] CCL_KVS_MODE                   = mpi
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] CCL_PROCESS_LAUNCHER           = pmix
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] CCL_ROOT                       = /opt/aurora/26.181.0/oneapi/ccl/latest
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] FI_CXI_DEFAULT_CQ_SIZE         = 131072
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] FI_CXI_DEFAULT_TX_SIZE         = 1024
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] FI_CXI_OFLOW_BUF_COUNT         = 3
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] FI_CXI_OFLOW_BUF_SIZE          = 12582912
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] FI_CXI_RDZV_EAGER_SIZE         = 2048
+[2026-12-05 00:41:20,701][AICOMM][INFO] - [SYSTEM] FI_CXI_RDZV_THRESHOLD          = 16384
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] FI_CXI_REQ_BUF_MAX_CACHED      = 0
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] FI_CXI_REQ_BUF_MIN_POSTED      = 6
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] FI_CXI_REQ_BUF_SIZE            = 12582912
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] FI_CXI_RX_MATCH_MODE           = hardware
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] FI_MR_CACHE_MAX_COUNT          = 524288
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] FI_MR_CACHE_MAX_SIZE           = -1
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] FI_PROVIDER                    = cxi,tcp;ofi_rxm
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] MASTER_ADDR                    = x1921c0s3b0n0
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] MASTER_PORT                    = 2268
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] MPIR_CVAR_CH4_OFI_EAGER_THRESHOLD = 1000000
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] MPIR_CVAR_CH4_OFI_MAX_NICS     = 1
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] PALS_LOCAL_RANKID              = 0
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] PALS_RANKID                    = 0
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] PMIX_RANK                      = 0
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_CXI_DEFAULT_CQ_SIZE = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_CXI_DEFAULT_TX_SIZE = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_CXI_OFLOW_BUF_COUNT = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_CXI_OFLOW_BUF_SIZE = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_CXI_RDZV_EAGER_SIZE = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_CXI_RDZV_THRESHOLD = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_CXI_REQ_BUF_MAX_CACHED = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_CXI_REQ_BUF_MIN_POSTED = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_CXI_REQ_BUF_SIZE = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_CXI_RX_MATCH_MODE = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_MR_CACHE_MAX_COUNT = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_MR_CACHE_MAX_SIZE = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_FI_PROVIDER       = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_MPIR_CVAR_CH4_OFI_EAGER_THRESHOLD = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] __LMOD_STACK_MPIR_CVAR_CH4_OFI_MAX_NICS = false
+[2026-12-05 00:41:20,702][AICOMM][INFO] - [SYSTEM] ======================================================
+[2026-12-05 00:41:20,702][AICOMM][INFO] - 
+[2026-12-05 00:41:20,857][AICOMM][INFO] - 
+[2026-12-05 00:41:20,858][AICOMM][INFO] - ================================================================================
+[2026-12-05 00:41:20,858][AICOMM][INFO] - [TASK 1/2] ==================== ALLREDUCE-1MIB ====================
+[2026-12-05 00:41:20,858][AICOMM][INFO] - ================================================================================
+[2026-12-05 00:41:20,858][AICOMM][INFO] - 
+[2026-12-05 00:41:20,859][AICOMM][INFO] - 
+[2026-12-05 00:41:20,859][AICOMM][INFO] - [CONFIG] Setup
+[2026-12-05 00:41:20,859][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:20,859][AICOMM][INFO] - [CONFIG] Task Name            : allreduce-1MiB
+[2026-12-05 00:41:20,859][AICOMM][INFO] - [CONFIG] Framework            : pytorch
+[2026-12-05 00:41:20,859][AICOMM][INFO] - [CONFIG] Backend              : xccl
+[2026-12-05 00:41:20,859][AICOMM][INFO] - [CONFIG] Extended Logging     : False
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Barrier Enabled      : True
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] World Size           : 12
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:20,860][AICOMM][INFO] - 
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Communication Group
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Mode                 : flatview
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Topology             : 2 nodes x 6 devices
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:20,860][AICOMM][INFO] - 
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Communication Group Details
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Collective Name      : allreduce
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Operation            : sum
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Scale Up Algorithm   : default
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Scale Out Algorithm  : default
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Data Type            : float32
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Element Count        : 262144
+[2026-12-05 00:41:20,860][AICOMM][INFO] - [CONFIG] Buffer Size          : 1MB (1048576 bytes)
+[2026-12-05 00:41:20,861][AICOMM][INFO] - [CONFIG] Iterations           : 5
+[2026-12-05 00:41:20,861][AICOMM][INFO] - [CONFIG] Verify Correctness   : True
+[2026-12-05 00:41:20,861][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:20,861][AICOMM][INFO] - 
+[2026-12-05 00:41:20,861][AICOMM][INFO] - [COMM][CONFIG] Flatview: 2 nodes, 6 devices per node, Device IDs: [0, 1, 2, 3, 4, 5]
+[2026-12-05 00:41:20,861][AICOMM][INFO] - 
+[2026-12-05 00:41:20,861][AICOMM][INFO] - [COMM][GROUP CREATION] Flatview groups:
+[2026-12-05 00:41:20,861][AICOMM][INFO] - [COMM][GROUP CREATION][Flatview] Ranks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], Required Devices: [0, 1, 2, 3, 4, 5], Logging: rank 0
+[2026-12-05 00:41:20,883][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:20,883][AICOMM][OUTPUT] - [TIMERS - SETUP] ---------------------------------------------------------
+[2026-12-05 00:41:20,883][AICOMM][OUTPUT] - [TIMERS][LOGGING RANK - 0] import time                         = 1.543749 s
+[2026-12-05 00:41:20,883][AICOMM][OUTPUT] - [TIMERS][LOGGING RANK - 0] init time                           = 0.119074 s
+[2026-12-05 00:41:20,883][AICOMM][OUTPUT] - [TIMERS][LOGGING RANK - 0] Group Creation (Flatview)           = 0.000667 s
+[2026-12-05 00:41:20,883][AICOMM][OUTPUT] - [TIMERS - SETUP] ---------------------------------------------------------
+[2026-12-05 00:41:20,883][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:20,883][AICOMM][OUTPUT] - [MPI] Launching profiling job
+[2026-12-05 00:41:20,883][AICOMM][INFO] - 
+[2026-12-05 00:41:20,883][AICOMM][INFO] -   [WARMUP] Running 2 warmup iterations...
+[2026-12-05 00:41:21,788][AICOMM][INFO] -   [WARMUP] Warmup completed, starting timed iterations...
+[2026-12-05 00:41:21,788][AICOMM][INFO] - 
+[2026-12-05 00:41:22,391][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - [TIMERS] ---------------------------------------------------------
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,392][AICOMM][INFO] -   [TIMERS] [BARRIER ENABLED] Timing measurements used MPI barriers for synchronization
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - [TIMERS] ITERATION TABLE FOR ALLREDUCE (seconds):
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - Iteration        (Flatview)     
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] -               LOGGING RANK - 0  
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - --------------------------------
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 0                 0.085281      
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 1                 0.001023      
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 2                 0.000814      
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 3                 0.000831      
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 4                 0.000340      
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - --------------------------------
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - [TIMERS] ---------------------------------------------------------
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - [BANDWIDTH] -------------------------------------------
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - [BANDWIDTH] ALGBW TABLE FOR ALLREDUCE (bytes/s, = buffer/time):
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - Iteration         (Flatview)      
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] -                LOGGING RANK - 0   
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - ----------------------------------
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 0                 1.230e+07       
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 1                 1.025e+09       
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 2                 1.288e+09       
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 3                 1.263e+09       
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - 4                 3.087e+09       
+[2026-12-05 00:41:22,392][AICOMM][OUTPUT] - ----------------------------------
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - [BANDWIDTH] BUSBW TABLE FOR ALLREDUCE (bytes/s, = algbw x factor):
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - Iteration         (Flatview)      
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] -                LOGGING RANK - 0   
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - ----------------------------------
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - 0                 2.254e+07       
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - 1                 1.880e+09       
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - 2                 2.362e+09       
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - 3                 2.315e+09       
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - 4                 5.659e+09       
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - ----------------------------------
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - [BANDWIDTH] SUMMARY (iteration 0 excluded; time in s, bandwidth in bytes/s):
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - group                       n       bytes       t_min       t_med      t_mean       t_std       t_p99     algbw_med     busbw_med
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - ---------------------------------------------------------------------------------------------------------------------------------
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - (Flatview)                 12     1048576    0.000340    0.000822    0.000752    0.000291    0.001023     1.275e+09     2.338e+09
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - ---------------------------------------------------------------------------------------------------------------------------------
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - [BANDWIDTH] busbw factor for allreduce at n=12: 1.833333
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - [BANDWIDTH] -------------------------------------------
+[2026-12-05 00:41:22,393][AICOMM][INFO] - -------------------------------------------------------------------------
+[2026-12-05 00:41:22,393][AICOMM][INFO] - [MPI] Job complete
+[2026-12-05 00:41:22,393][AICOMM][INFO] - -------------------------------------------------------------------------
+[2026-12-05 00:41:22,393][AICOMM][INFO] - -------------------------------------------------------------------------
+[2026-12-05 00:41:22,393][AICOMM][INFO] - [EXIT] All Done.
+[2026-12-05 00:41:22,393][AICOMM][INFO] - -------------------------------------------------------------------------
+[2026-12-05 00:41:22,393][AICOMM][OUTPUT] - [TASK-CORRECTNESS] allreduce-1MiB collective=allreduce checks=5 failures=0 skipped=0 [ok]
+[2026-12-05 00:41:22,393][AICOMM][INFO] - 
+[2026-12-05 00:41:22,393][AICOMM][INFO] - ================================================================================
+[2026-12-05 00:41:22,393][AICOMM][INFO] - [TASK 2/2] ==================== ALLREDUCE-1GIB ====================
+[2026-12-05 00:41:22,393][AICOMM][INFO] - ================================================================================
+[2026-12-05 00:41:22,393][AICOMM][INFO] - 
+[2026-12-05 00:41:22,394][AICOMM][INFO] - 
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] Setup
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] Task Name            : allreduce-1GiB
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] Framework            : pytorch
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] Backend              : xccl
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] Extended Logging     : False
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] Barrier Enabled      : True
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] World Size           : 12
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:22,394][AICOMM][INFO] - 
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] Communication Group
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:22,394][AICOMM][INFO] - [CONFIG] Mode                 : flatview
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Topology             : 2 nodes x 6 devices
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:22,395][AICOMM][INFO] - 
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Communication Group Details
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Collective Name      : allreduce
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Operation            : sum
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Scale Up Algorithm   : default
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Scale Out Algorithm  : default
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Data Type            : float32
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Element Count        : 268435456
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Buffer Size          : 1GB (1073741824 bytes)
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Iterations           : 5
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] Verify Correctness   : True
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [CONFIG] ------------------------------------------------------
+[2026-12-05 00:41:22,395][AICOMM][INFO] - 
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [COMM][CONFIG] Flatview: 2 nodes, 6 devices per node, Device IDs: [0, 1, 2, 3, 4, 5]
+[2026-12-05 00:41:22,395][AICOMM][INFO] - 
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [COMM][GROUP CREATION] Flatview groups:
+[2026-12-05 00:41:22,395][AICOMM][INFO] - [COMM][GROUP CREATION][Flatview] Ranks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], Required Devices: [0, 1, 2, 3, 4, 5], Logging: rank 0
+[2026-12-05 00:41:22,396][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,396][AICOMM][OUTPUT] - [TIMERS - SETUP] ---------------------------------------------------------
+[2026-12-05 00:41:22,396][AICOMM][OUTPUT] - [TIMERS][LOGGING RANK - 0] Group Creation (Flatview)           = 0.000423 s
+[2026-12-05 00:41:22,396][AICOMM][OUTPUT] - [TIMERS - SETUP] ---------------------------------------------------------
+[2026-12-05 00:41:22,396][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:22,396][AICOMM][OUTPUT] - [MPI] Launching profiling job
+[2026-12-05 00:41:22,396][AICOMM][INFO] - 
+[2026-12-05 00:41:22,396][AICOMM][INFO] -   [WARMUP] Running 2 warmup iterations...
+[2026-12-05 00:41:23,098][AICOMM][INFO] -   [WARMUP] Warmup completed, starting timed iterations...
+[2026-12-05 00:41:23,099][AICOMM][INFO] - 
+[2026-12-05 00:41:50,577][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:50,577][AICOMM][OUTPUT] - [TIMERS] ---------------------------------------------------------
+[2026-12-05 00:41:50,577][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:50,577][AICOMM][INFO] -   [TIMERS] [BARRIER ENABLED] Timing measurements used MPI barriers for synchronization
+[2026-12-05 00:41:50,577][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:50,577][AICOMM][OUTPUT] - [TIMERS] ITERATION TABLE FOR ALLREDUCE (seconds):
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - Iteration        (Flatview)     
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] -               LOGGING RANK - 0  
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - --------------------------------
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 0                 0.050375      
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 1                 0.051555      
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 2                 0.050300      
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 3                 0.050316      
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 4                 0.050260      
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - --------------------------------
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - [TIMERS] ---------------------------------------------------------
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - [BANDWIDTH] -------------------------------------------
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - [BANDWIDTH] ALGBW TABLE FOR ALLREDUCE (bytes/s, = buffer/time):
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - Iteration         (Flatview)      
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] -                LOGGING RANK - 0   
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - ----------------------------------
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 0                 2.132e+10       
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 1                 2.083e+10       
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 2                 2.135e+10       
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 3                 2.134e+10       
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 4                 2.136e+10       
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - ----------------------------------
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - [BANDWIDTH] BUSBW TABLE FOR ALLREDUCE (bytes/s, = algbw x factor):
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - Iteration         (Flatview)      
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] -                LOGGING RANK - 0   
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - ----------------------------------
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 0                 3.908e+10       
+[2026-12-05 00:41:50,578][AICOMM][OUTPUT] - 1                 3.818e+10       
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - 2                 3.914e+10       
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - 3                 3.912e+10       
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - 4                 3.917e+10       
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - ----------------------------------
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - [BANDWIDTH] SUMMARY (iteration 0 excluded; time in s, bandwidth in bytes/s):
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - group                       n       bytes       t_min       t_med      t_mean       t_std       t_p99     algbw_med     busbw_med
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - ---------------------------------------------------------------------------------------------------------------------------------
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - (Flatview)                 12  1073741824    0.050260    0.050308    0.050608    0.000632    0.051555     2.134e+10     3.913e+10
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - ---------------------------------------------------------------------------------------------------------------------------------
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - [BANDWIDTH] busbw factor for allreduce at n=12: 1.833333
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - [BANDWIDTH] -------------------------------------------
+[2026-12-05 00:41:50,579][AICOMM][INFO] - -------------------------------------------------------------------------
+[2026-12-05 00:41:50,579][AICOMM][INFO] - [MPI] Job complete
+[2026-12-05 00:41:50,579][AICOMM][INFO] - -------------------------------------------------------------------------
+[2026-12-05 00:41:50,579][AICOMM][INFO] - -------------------------------------------------------------------------
+[2026-12-05 00:41:50,579][AICOMM][INFO] - [EXIT] All Done.
+[2026-12-05 00:41:50,579][AICOMM][INFO] - -------------------------------------------------------------------------
+[2026-12-05 00:41:50,579][AICOMM][OUTPUT] - [TASK-CORRECTNESS] allreduce-1GiB collective=allreduce checks=5 failures=0 skipped=0 [ok]
+[2026-12-05 00:41:50,978][AICOMM][OUTPUT] - 
+[2026-12-05 00:41:50,978][AICOMM][OUTPUT] - [CORRECTNESS] ---------------------------------------------------------
+[2026-12-05 00:41:50,978][AICOMM][OUTPUT] - [CORRECTNESS] checks=120 failures=0 skipped=0
+[2026-12-05 00:41:50,978][AICOMM][OUTPUT] - [CORRECTNESS] all checks passed
+[2026-12-05 00:41:50,978][AICOMM][OUTPUT] - [CORRECTNESS] ---------------------------------------------------------
+[2026-12-05 00:41:51,002][AICOMM][OUTPUT] - [RESULTS] Wrote ./results.json
+[2026-12-05 00:41:51,005][AICOMM][OUTPUT] - [RESULTS] Wrote ./results.csv
+[2026-12-05 00:41:51,005][AICOMM][INFO] - 
+[2026-12-05 00:41:51,005][AICOMM][INFO] - ================================================================================
+[2026-12-05 00:41:51,005][AICOMM][INFO] - [FINAL] All 2 tasks completed successfully!
+[2026-12-05 00:41:51,005][AICOMM][INFO] - ================================================================================
