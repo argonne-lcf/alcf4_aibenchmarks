@@ -1,0 +1,137 @@
+{
+  "source_host_id": 0,
+  "source_host_name": "x1921c1s0b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": null,
+  "destination_host_id": 0,
+  "destination_host_name": "x1921c1s0b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": null,
+  "source_device": "x1921c1s0b0n0:cpu",
+  "destination_device": "x1921c1s0b0n0:cpu",
+  "hosts": [
+    "x1921c1s0b0n0",
+    "x1921c1s1b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "bidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "rows": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "elapsed_s": 0.39547497802414,
+          "verified": true
+        },
+        {
+          "iteration": 1,
+          "warmup": true,
+          "elapsed_s": 0.39363803807646036,
+          "verified": true
+        },
+        {
+          "iteration": 2,
+          "warmup": false,
+          "elapsed_s": 0.3930396009236574,
+          "verified": true
+        },
+        {
+          "iteration": 3,
+          "warmup": false,
+          "elapsed_s": 0.39301225589588284,
+          "verified": true
+        },
+        {
+          "iteration": 4,
+          "warmup": false,
+          "elapsed_s": 0.39300370682030916,
+          "verified": true
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "elapsed_s": 0.39298192295245826,
+          "verified": true
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "elapsed_s": 0.3929779939353466,
+          "verified": true
+        }
+      ],
+      "summary": {
+        "elapsed_s": {
+          "median_s": 0.39300370682030916,
+          "per_direction_GBps": 2.7321417212253953,
+          "aggregate_GBps": 5.464283442450791
+        }
+      },
+      "overlap_verified": false,
+      "per_direction_definition": "one payload divided by shared completion interval"
+    },
+    "pageable": {
+      "rows": [
+        {
+          "iteration": 0,
+          "warmup": true,
+          "elapsed_s": 0.758672864176333,
+          "verified": true
+        },
+        {
+          "iteration": 1,
+          "warmup": true,
+          "elapsed_s": 0.39244287996552885,
+          "verified": true
+        },
+        {
+          "iteration": 2,
+          "warmup": false,
+          "elapsed_s": 0.39232509420253336,
+          "verified": true
+        },
+        {
+          "iteration": 3,
+          "warmup": false,
+          "elapsed_s": 0.3928271848708391,
+          "verified": true
+        },
+        {
+          "iteration": 4,
+          "warmup": false,
+          "elapsed_s": 0.3922574920579791,
+          "verified": true
+        },
+        {
+          "iteration": 5,
+          "warmup": false,
+          "elapsed_s": 0.3923126820009202,
+          "verified": true
+        },
+        {
+          "iteration": 6,
+          "warmup": false,
+          "elapsed_s": 0.3922819138970226,
+          "verified": true
+        }
+      ],
+      "summary": {
+        "elapsed_s": {
+          "median_s": 0.3923126820009202,
+          "per_direction_GBps": 2.736954152293964,
+          "aggregate_GBps": 5.473908304587928
+        }
+      },
+      "overlap_verified": false,
+      "per_direction_definition": "one payload divided by shared completion interval"
+    }
+  }
+}

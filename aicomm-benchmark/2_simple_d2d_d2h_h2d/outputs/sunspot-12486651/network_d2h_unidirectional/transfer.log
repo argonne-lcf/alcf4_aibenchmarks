@@ -1,0 +1,91 @@
+/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/library.py:505: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::topk(Tensor self, SymInt k, int dim=-1, bool largest=True, bool sorted=True) -> (Tensor values, Tensor indices)
+    registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: XPU
+  previous kernel: registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterCPU_1.cpp:9289
+       new kernel: registered at /opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/__init__.py:3095 (Triggered internally at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/library.py:505: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::topk(Tensor self, SymInt k, int dim=-1, bool largest=True, bool sorted=True) -> (Tensor values, Tensor indices)
+    registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: XPU
+  previous kernel: registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterCPU_1.cpp:9289
+       new kernel: registered at /opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/__init__.py:3095 (Triggered internally at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+x1921c1s0b0n0:xpu:0 -> x1921c1s1b0n0:cpu | 1 GiB
+CPU affinity: source [4], destination [4]
+RUN CONFIG: {"source_host_id": 0, "source_host_name": "x1921c1s0b0n0", "source_cpu_id": 4, "source_cpu_affinity": [4], "source_gpu_id": 0, "destination_host_id": 1, "destination_host_name": "x1921c1s1b0n0", "destination_cpu_id": 4, "destination_cpu_affinity": [4], "destination_gpu_id": null, "source_device": "x1921c1s0b0n0:xpu:0", "destination_device": "x1921c1s1b0n0:cpu", "direction": "unidirectional", "host_memory": "both", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "network with host staging", "overlap_verified": false}
+
+=== Host memory: pinned ===
+Iteration   Phase   d2h_s   h2h_s   destination_pipeline_s (ms)
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=XPU-pinned | warmup iteration=0 | 19.732 ms | 54.42 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | warmup iteration=0 | 190.756 ms | 5.63 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=XPU-pinned | warmup iteration=0 | 210.486 ms | 5.10 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=XPU-pinned | warmup iteration=1 | 19.454 ms | 55.19 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | warmup iteration=1 | 182.652 ms | 5.88 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=XPU-pinned | warmup iteration=1 | 202.108 ms | 5.31 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=XPU-pinned | timed iteration=2 | 19.448 ms | 55.21 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | timed iteration=2 | 182.309 ms | 5.89 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=XPU-pinned | timed iteration=2 | 201.759 ms | 5.32 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=XPU-pinned | timed iteration=3 | 19.442 ms | 55.23 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | timed iteration=3 | 182.308 ms | 5.89 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=XPU-pinned | timed iteration=3 | 201.753 ms | 5.32 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=XPU-pinned | timed iteration=4 | 19.409 ms | 55.32 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | timed iteration=4 | 182.627 ms | 5.88 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=XPU-pinned | timed iteration=4 | 202.038 ms | 5.31 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=XPU-pinned | timed iteration=5 | 19.463 ms | 55.17 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | timed iteration=5 | 182.104 ms | 5.90 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=XPU-pinned | timed iteration=5 | 201.568 ms | 5.33 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=XPU-pinned | timed iteration=6 | 19.405 ms | 55.33 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | timed iteration=6 | 186.600 ms | 5.75 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=XPU-pinned | timed iteration=6 | 206.007 ms | 5.21 GB/s
+Full destination buffer verified
+
+MEDIANS: five measured iterations; two warmups excluded
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=XPU-pinned | median | 19.442 ms | 55.23 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | median | 182.309 ms | 5.89 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=XPU-pinned | median | 201.759 ms | 5.32 GB/s
+
+=== Host memory: pageable ===
+Iteration   Phase   d2h_s   h2h_s   destination_pipeline_s (ms)
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=ordinary/pageable | warmup iteration=0 | 32.391 ms | 33.15 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | warmup iteration=0 | 307.647 ms | 3.49 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=ordinary/pageable | warmup iteration=0 | 340.049 ms | 3.16 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=ordinary/pageable | warmup iteration=1 | 20.141 ms | 53.31 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | warmup iteration=1 | 44.272 ms | 24.25 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=ordinary/pageable | warmup iteration=1 | 64.417 ms | 16.67 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=ordinary/pageable | timed iteration=2 | 19.821 ms | 54.17 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=2 | 44.247 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=ordinary/pageable | timed iteration=2 | 64.068 ms | 16.76 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=ordinary/pageable | timed iteration=3 | 19.744 ms | 54.38 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=3 | 44.252 ms | 24.26 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=ordinary/pageable | timed iteration=3 | 63.996 ms | 16.78 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=ordinary/pageable | timed iteration=4 | 19.735 ms | 54.41 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=4 | 44.246 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=ordinary/pageable | timed iteration=4 | 63.981 ms | 16.78 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=ordinary/pageable | timed iteration=5 | 19.779 ms | 54.29 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=5 | 44.266 ms | 24.26 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=ordinary/pageable | timed iteration=5 | 64.046 ms | 16.77 GB/s
+Full destination buffer verified
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=ordinary/pageable | timed iteration=6 | 19.748 ms | 54.37 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | timed iteration=6 | 44.265 ms | 24.26 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=ordinary/pageable | timed iteration=6 | 64.013 ms | 16.77 GB/s
+Full destination buffer verified
+
+MEDIANS: five measured iterations; two warmups excluded
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> source host memory | host=ordinary/pageable | median | 19.748 ms | 54.37 GB/s
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=ordinary/pageable | median | 44.252 ms | 24.26 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source XPU memory -> destination host memory | host=ordinary/pageable | median | 64.013 ms | 16.77 GB/s

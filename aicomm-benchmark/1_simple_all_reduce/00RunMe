@@ -1,0 +1,6 @@
+#!/bin/bash
+# Retain output generations; use Sunspot project/queue defaults.
+set -euo pipefail
+cd "$(dirname "$0")"
+: "${AICOMM_INSTALL:?Set AICOMM_INSTALL using ../README.md pip instructions}"
+qsub -A datascience -N ALCF4-AIComm -v AICOMM_INSTALL -l select=1 -l walltime=00:10:00,filesystems=tegu -q workq -j oe ./pbs-script

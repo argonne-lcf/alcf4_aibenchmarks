@@ -1,0 +1,93 @@
+#!/bin/bash
+
+module load frameworks/2026.1.0
+module list
+
+EXPERIMENT_DIR="${PBS_O_WORKDIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}"
+RUN_DIR="$EXPERIMENT_DIR/outputs/${PBS_JOBID:-$(date -u +%Y%m%dT%H%M%SZ)}"
+mkdir -p "$RUN_DIR"
+cd "$RUN_DIR"
+
+echo Jobid: $PBS_JOBID
+echo Running on host `hostname`
+echo Running on nodes `cat $PBS_NODEFILE`
+
+NNODES=`wc -l < $PBS_NODEFILE`
+NRANKS=${RANKS_PER_NODE:-6} # MPI ranks per node
+NDEVICES=$NRANKS # One XPU per rank
+LIST_DEVICES="$(python -c "import json;print(json.dumps(list(range($NDEVICES))))")"
+NTOTRANKS=$(( NNODES * NRANKS ))
+
+cat << EOF > allreduce.yaml
+framework: pytorch
+ccl_backend: xccl
+extended_logging: off
+barrier: on
+device_type: gpu
+memory_source: gpu
+order_of_run: [allreduce-1MiB, allreduce-1GiB]
+allreduce-1MiB:
+  comm_group: flatview
+  num_compute_nodes: $NNODES
+  num_devices_per_node: $NDEVICES
+  device_ids_per_node: $LIST_DEVICES
+  verify_correctness: on
+  collective:
+    collective_name: allreduce
+    collective_op: sum
+    scale_up_algorithm: default
+    scale_out_algorithm: default
+    iterations: 5
+    warmup_iterations: 2
+    add_mxm_compute: off
+    payload:
+      dtype: float32
+      count:
+      buffer_size: 1MB
+allreduce-1GiB:
+  comm_group: flatview
+  num_compute_nodes: $NNODES
+  num_devices_per_node: $NDEVICES
+  device_ids_per_node: $LIST_DEVICES
+  verify_correctness: on
+  collective:
+    collective_name: allreduce
+    collective_op: sum
+    scale_up_algorithm: default
+    scale_out_algorithm: default
+    iterations: 5
+    warmup_iterations: 2
+    add_mxm_compute: off
+    payload:
+      dtype: float32
+      count:
+      buffer_size: 1GB
+EOF
+
+
+# Select the project-local DLcomm installation without modifying the shared runtime.
+export AICOMM_INSTALL="${AICOMM_INSTALL:?See ../README.md for pip installation and export AICOMM_INSTALL}"
+
+# A bug for frameworks module, python intefers with host /usr/lib versions
+export LD_PRELOAD=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/libcrypto.so.3:/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/libssl.so.3
+
+# Make the project installation take precedence when importing Python packages.
+export PYTHONPATH="$AICOMM_INSTALL${PYTHONPATH:+:$PYTHONPATH}"
+
+# Make the project-local command-line tools available.
+export PATH="$AICOMM_INSTALL/bin:$PATH"
+
+# Expose XPU tiles as flat devices and limit CPU threading.
+export ZE_FLAT_DEVICE_HIERARCHY=FLAT
+export OMP_NUM_THREADS=1
+
+# Configure oneCCL/XCCL bootstrap and transport for the PALS/MPI launcher.
+export CCL_PROCESS_LAUNCHER=pmix 
+export CCL_ATL_TRANSPORT=mpi 
+export CCL_KVS_MODE=mpi
+
+# Send DLcomm result files to this run directory.
+export AICOMM_LOG_DIR=.
+
+mpiexec -np $NTOTRANKS -ppn $NRANKS python -m aicomm_benchmark.aicomm_main --config-path="$RUN_DIR" --config-name=allreduce
+

@@ -1,0 +1,110 @@
+INFO:root:rank 0/2
+INFO:root:Master Address = x1921c0s0b0n0
+INFO:root:TP group = [0, 1]
+INFO:root:DP group = [0]
+INFO:root:DP group = [1]
+INFO:root:start loop
+INFO:root:ulss_interim_1 Shape from results = torch.Size([128, 1, 128])
+INFO:root:Results from RANK 0 of 2
+INFO:root:==== Main Results ====
+
+INFO:root:Running with float32 data type
+INFO:root:==== List of Arguments ====
+INFO:root:Sequence Length = 128
+INFO:root:Hidden Dimension = 256
+INFO:root:Number of transformer layers = 1
+INFO:root:Precision Type = float32
+INFO:root:SP Value = False
+INFO:root:TP Degree = 2
+INFO:root:ULSS Value = False
+INFO:root:==== List of Arguments ====
+INFO:root:Input mean before operations = 0.000123
+INFO:root:Result mean after all  operations = -0.000000
+INFO:root:Shape of the (Q,K,V) atten. matrix = torch.Size([128, 256])
+INFO:root:Shape of the WO atten. matrix = torch.Size([256, 128])
+INFO:root:Shape of the Weight matrix (H --> 4H)= torch.Size([512, 256])
+INFO:root:Shape of the Weight matrix (4H --> H)= torch.Size([256, 512])
+INFO:root:Interim 2 Size = torch.Size([128, 1, 256])
+INFO:root:Interim 4 Size = torch.Size([128, 1, 256])
+INFO:root:Parameters (per rank) = 0.00032768 Billions
+INFO:root:N_iter_grad_sync = 5
+INFO:root:Allgather buffer size = 0.131072 MB
+INFO:root:Grad Sync Allreduce bucket size = 0.262144 MB
+INFO:root:Maximum DP Allreduce Throughput = 2591.713051301571 MB/s
+INFO:root:Minimum DP Allreduce Throughput = 37.56821800756197 MB/s
+INFO:root:TP Allreduce 1 data volume per layer per iteration = 0.131072 MB
+INFO:root:TP Allreduce 2 data volume per layer per iteration = 0.131072 MB
+INFO:root:TP Allreduce 1 Max. Throughput per layer per iteration = 382.42287908362295 MB/s
+INFO:root:TP Allreduce 2 Max. Throughput per layer per iteration = 246.8687492701596 MB/s
+INFO:root:TP Allreduce 1 Min. Throughput per layer per iteration = 0.5132296862995529 MB/s
+INFO:root:TP Allreduce 2 Min. Throughput per layer per iteration = 3.779775042941765 MB/s
+INFO:root:
+==== Timings per transformer layer ====
+INFO:root:First All2All for ULSS takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:Second All2All for ULSS takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:ULSS Attention Matrix W_QKV multiplication takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:ULSS Attention Matrix WO multiplication takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:ULSS H --> 4H Matrix multiplication takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:ULSS 4H --> H Matrix multiplication takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:First Allgather for SP takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:Column Parallel Attention Matrix W_QKV multiplication takes max. 48.5260 ms,  min. 0.3218 ms, avg. 16.4222 ms
+INFO:root:Row Parallel Attention Matrix WO multiplication takes max. 0.5261 ms,  min. 0.1593 ms, avg. 0.2869 ms
+INFO:root:First Reduce Scatter for SP takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:First Allreduce for TP takes max. 255.3866 ms,  min. 0.3427 ms, avg. 96.8738 ms
+INFO:root:Second Allgather for SP takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:H --> 4H Matrix multiplication takes max. 72.8214 ms,  min. 0.2386 ms, avg. 24.5238 ms
+INFO:root:4H --> H Matrix multiplication takes max. 25.3921 ms,  min. 0.1458 ms, avg. 8.5865 ms
+INFO:root:Second Reduce Scatter for SP takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:Second Allreduce for TP takes max. 34.6772 ms,  min. 0.5309 ms, avg. 12.0761 ms
+INFO:root:Grad Sync Allreduce over DP groups takes max. 6.9778 ms,  min. 0.1011 ms, avg. 0.5919 ms
+INFO:root:
+==== Total Times for all transformer layers ====
+INFO:root:First All2All for ULSS takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:Second All2All for ULSS takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:ULSS Attention Matrix W_QKV multiplication takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:ULSS Attention Matrix WO multiplication takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:ULSS H --> 4H Matrix multiplication takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:ULSS 4H --> H Matrix multiplication takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:First Allgather for SP takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:Column Parallel Attention Matrix W_QKV multiplication takes max. 48.5260 ms,  min. 0.3218 ms, avg. 16.4222 ms
+INFO:root:Row Parallel Attention Matrix WO multiplication takes max. 0.5261 ms,  min. 0.1593 ms, avg. 0.2869 ms
+INFO:root:First Reduce Scatter for SP takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:First Allreduce for TP takes max. 255.3866 ms,  min. 0.3427 ms, avg. 96.8738 ms
+INFO:root:Second Allgather for SP takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:H --> 4H Matrix multiplication takes max. 72.8214 ms,  min. 0.2386 ms, avg. 24.5238 ms
+INFO:root:4H --> H Matrix multiplication takes max. 25.3921 ms,  min. 0.1458 ms, avg. 8.5865 ms
+INFO:root:Second Reduce Scatter for SP takes max. 0.0000 ms,  min. 0.0000 ms, avg. 0.0000 ms
+INFO:root:Second Allreduce for TP takes max. 34.6772 ms,  min. 0.5309 ms, avg. 12.0761 ms
+INFO:root:Grad Sync Allreduce over DP groups takes max. 7.5285 ms,  min. 0.6531 ms, avg. 2.9596 ms
+INFO:root:
+==== ALL RESULTS ====
+INFO:root:First All2All total times from timing loop = [0. 0. 0.] ms
+INFO:root:Second All2All total times from timing loop = [0. 0. 0.] ms
+INFO:root:ULSS Attention W_QKV matrix multiplication total times from timing loop = [0. 0. 0.] ms
+INFO:root:ULSS Attention WO matrix multiplication total times from timing loop = [0. 0. 0.] ms
+INFO:root:ULSS Weight matrix (H --> 4H) multiplication total times from timing loop = [0. 0. 0.] ms
+INFO:root:ULSS Weight matrix (4H --> H) multiplication total times from timing loop = [0. 0. 0.] ms
+INFO:root:First allgather total times from timing loop = [0. 0. 0.] ms
+INFO:root:First reduce scatter total times from timing loop = [0. 0. 0.] ms
+INFO:root:First allreduce total times from timing loop = [255.38663   34.892116   0.342741] ms
+INFO:root:Attention W_QKV matrix multiplication total times from timing loop = [48.526012  0.418663  0.321789] ms
+INFO:root:Attention WO matrix multiplication total times from timing loop = [0.526119 0.175212 0.159333] ms
+INFO:root:Weight matrix (H --> 4H) multiplication total times from timing loop = [72.821389  0.511342  0.238636] ms
+INFO:root:Weight matrix (4H --> H) multiplication total times from timing loop = [25.39206   0.22153   0.145806] ms
+INFO:root:Second allgather total times from timing loop = [0. 0. 0.] ms
+INFO:root:Second reduce scatter total times from timing loop = [0. 0. 0.] ms
+INFO:root:Second allreduce total times from timing loop = [34.677196  0.530938  1.020204] ms
+INFO:root:Grad Sync Total times from timing loop = [7.528516 0.653112 0.697183] ms
+INFO:root:TP Sync times from timing loop = [0. 0. 0.] ms
+INFO:root:ULSS Sync times from timing loop = [0. 0. 0.] ms
+INFO:root:DP Sync Barrier at the beginning times from timing loop = [0. 0. 0.] ms
+INFO:root:DP Sync Barrier at the end times from timing loop = [0. 0. 0.] ms
+INFO:root:Timing loop times = [445.238984  37.690586   3.188113]
+INFO:root:Total time taken for 3 timing loops = 486.117683 ms
+INFO:root:
+==== TFLOPS per transformer layer ====
+INFO:root:Column Parallel Attention Matrix W_QKV multiplication TFLOPS max. 0.0260,  min. 0.0002, avg. 0.0005
+INFO:root:Row Parallel Attention Matrix WO multiplication TFLOPS max. 0.0524,  min. 0.0159, avg. 0.0291
+INFO:root:H --> 4H Matrix multiplication TFLOPS max. 0.1403,  min. 0.0005, avg. 0.0014
+INFO:root:4H --> H Matrix multiplication TFLOPS max. 0.2299,  min. 0.0013, avg. 0.0039
+INFO:root:==== Finished Running ====

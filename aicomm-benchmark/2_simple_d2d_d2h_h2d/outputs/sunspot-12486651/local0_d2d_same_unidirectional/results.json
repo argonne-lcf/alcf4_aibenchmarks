@@ -1,0 +1,77 @@
+{
+  "source_host_id": 0,
+  "source_host_name": "x1921c1s0b0n0",
+  "source_cpu_id": 4,
+  "source_cpu_affinity": [
+    4
+  ],
+  "source_gpu_id": 0,
+  "destination_host_id": 0,
+  "destination_host_name": "x1921c1s0b0n0",
+  "destination_cpu_id": 4,
+  "destination_cpu_affinity": [
+    4
+  ],
+  "destination_gpu_id": 0,
+  "source_device": "x1921c1s0b0n0:xpu:0",
+  "destination_device": "x1921c1s0b0n0:xpu:0",
+  "hosts": [
+    "x1921c1s0b0n0",
+    "x1921c1s1b0n0"
+  ],
+  "host_memory": "both",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "cases": {
+    "pinned": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.024877544958144426,
+            0.002061164006590843,
+            0.002050827955827117,
+            0.0020461920648813248,
+            0.0020380199421197176,
+            0.0020468069706112146,
+            0.002041058149188757,
+            0.0020458009093999863,
+            0.002046274021267891,
+            0.0020512898918241262
+          ],
+          "best_s": 0.0020380199421197176,
+          "best_GBps": 526.8554059795977,
+          "median_s": 0.002046540495939553,
+          "median_GBps": 524.6618994983788,
+          "verified": true
+        }
+      ]
+    },
+    "pageable": {
+      "measurements": [
+        {
+          "direction": "d2d",
+          "bytes": 1073741824,
+          "times_s": [
+            0.0021692628506571054,
+            0.002040322870016098,
+            0.002046620938926935,
+            0.0020523008424788713,
+            0.002049447037279606,
+            0.0020443249959498644,
+            0.0020476270001381636,
+            0.002052213065326214,
+            0.002044013002887368,
+            0.0020495587959885597
+          ],
+          "best_s": 0.002040322870016098,
+          "best_GBps": 526.2607402874077,
+          "median_s": 0.0020485370187088847,
+          "median_GBps": 524.1505592497122,
+          "verified": true
+        }
+      ]
+    }
+  }
+}
