@@ -1,0 +1,46 @@
+#!/bin/bash -l
+#PBS -N miniapp_tara
+#PBS -A tara_deployment
+#PBS -q workq
+#PBS -l select=2:ngpus=4
+#PBS -l walltime=00:30:00
+#PBS -j oe
+module load PrgEnv-gnu gcc-native/14 cray-mpich cuda/13.0 || exit 1
+set -euo pipefail
+MACHINE=tara
+DEVICE=cuda
+# Override these site-local defaults with qsub -v when using another install.
+V=${TARA_VENV:-/home/kaushikvelusamy/node_health_20261026/venv_tc}
+PLUG=${TARA_PLUGIN:-/home/kaushikvelusamy/node_health_20261026/plugin/lib}
+export PATH="$V/bin:$PATH"
+export PYTHONPATH=${TARA_MPI4PY:-/home/kaushikvelusamy/dlcomm-alltest-20261024/mpi4py_only}
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=1 FI_PROVIDER=cxi
+export LD_LIBRARY_PATH="$V/lib/python3.12/site-packages/nvidia/nccl/lib:$PLUG:/opt/cray/libfabric/2.3.1/lib64:/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/lib64:${LD_LIBRARY_PATH:-}"
+# Eager connections avoid the observed lazy-connect Ulysses hang; keep GPU P2P on.
+export NCCL_PROTO=Simple NCCL_RUNTIME_CONNECT=0 NCCL_NET_PLUGIN="$PLUG/libnccl-net.so"
+export NCCL_SOCKET_IFNAME=hsn NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,NET
+unset CUDA_VISIBLE_DEVICES NCCL_P2P_DISABLE NCCL_SHM_DISABLE NCCL_NET_DISABLE_INTRA
+WRAPPER=()
+
+# MINIAPP_ROOT is exported by the root master launcher, not inferred from PBS spool.
+ROOT=${MINIAPP_ROOT:?Use bash jobscript.sh from the miniapp checkout}
+cd "$ROOT"
+HOSTS=$(sort -u "${PBS_NODEFILE:?PBS allocation required}" | paste -sd, -)
+[[ $(tr ',' '\n' <<< "$HOSTS" | wc -l) == 2 ]] || { printf 'Exactly two nodes required\n' >&2; exit 2; }
+# Each job gets separate outputs and logs. Refuse stale directories.
+JOB=${PBS_JOBID%%.*}
+OUTPUT="$ROOT/$MACHINE/outputs/$JOB"
+LOG="$ROOT/$MACHINE/logs/$JOB"
+[[ ! -e "$OUTPUT" && ! -e "$LOG" ]] || { printf 'Existing job directory\n' >&2; exit 2; }
+mkdir -p "$OUTPUT" "$LOG"
+exec > >(tee "$LOG/job_console.log") 2>&1
+export DEVICE
+unset TORCH_DISTRIBUTED_DEBUG TORCH_CPP_LOG_LEVEL
+for REP in 1 2 3; do
+    export NCCL_DEBUG_FILE="$LOG/nccl.%h.%p.log"
+    export RUN="$OUTPUT/repeat$REP"
+    bash "$ROOT/run_matrix.sh" timeout -k 15 180 mpiexec --hosts "$HOSTS" -n 8 -ppn 4 --cpu-bind none "${WRAPPER[@]}"
+    # Put verbose launcher output in logs; keep CSV/JSON measurements in outputs.
+    mkdir -p "$LOG/repeat$REP"
+    for FILE in "$RUN"/*.log; do [[ ! -e "$FILE" ]] || mv "$FILE" "$LOG/repeat$REP/"; done
+done

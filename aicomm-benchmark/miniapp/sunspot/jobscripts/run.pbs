@@ -1,0 +1,40 @@
+#!/bin/bash -l
+#PBS -N miniapp_sunspot
+#PBS -A datascience
+#PBS -q workq
+#PBS -l select=2
+#PBS -l filesystems=home:tegu
+#PBS -l walltime=00:30:00
+#PBS -j oe
+# Lmod must run before nounset.
+module load frameworks/2026.1.0 || exit 1
+set -euo pipefail
+MACHINE=sunspot
+DEVICE=xpu
+F=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib
+export LD_PRELOAD="$F/libcrypto.so.3:$F/libssl.so.3"
+export OMP_NUM_THREADS=1 CCL_PROCESS_LAUNCHER=pmix CCL_ATL_TRANSPORT=mpi CCL_KVS_MODE=mpi FI_PROVIDER=cxi
+unset ZE_AFFINITY_MASK
+WRAPPER=("${MINIAPP_ROOT:?}/sunspot/jobscripts/ze_tile_per_card.sh")
+
+# MINIAPP_ROOT is exported by the root master launcher, not inferred from PBS spool.
+ROOT=${MINIAPP_ROOT:?Use bash jobscript.sh from the miniapp checkout}
+cd "$ROOT"
+HOSTS=$(sort -u "${PBS_NODEFILE:?PBS allocation required}" | paste -sd, -)
+[[ $(tr ',' '\n' <<< "$HOSTS" | wc -l) == 2 ]] || { printf 'Exactly two nodes required\n' >&2; exit 2; }
+# Each job gets separate outputs and logs. Refuse stale directories.
+JOB=${PBS_JOBID%%.*}
+OUTPUT="$ROOT/$MACHINE/outputs/$JOB"
+LOG="$ROOT/$MACHINE/logs/$JOB"
+[[ ! -e "$OUTPUT" && ! -e "$LOG" ]] || { printf 'Existing job directory\n' >&2; exit 2; }
+mkdir -p "$OUTPUT" "$LOG"
+exec > >(tee "$LOG/job_console.log") 2>&1
+export DEVICE
+unset TORCH_DISTRIBUTED_DEBUG TORCH_CPP_LOG_LEVEL
+for REP in 1 2 3; do
+    export RUN="$OUTPUT/repeat$REP"
+    bash "$ROOT/run_matrix.sh" timeout -k 15 180 mpiexec --hosts "$HOSTS" -n 8 -ppn 4 --cpu-bind none "${WRAPPER[@]}"
+    # Put verbose launcher output in logs; keep CSV/JSON measurements in outputs.
+    mkdir -p "$LOG/repeat$REP"
+    for FILE in "$RUN"/*.log; do [[ ! -e "$FILE" ]] || mv "$FILE" "$LOG/repeat$REP/"; done
+done
