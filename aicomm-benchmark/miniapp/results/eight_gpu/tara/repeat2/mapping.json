@@ -1,0 +1,193 @@
+{
+ "gate": "PASS",
+ "fails": [],
+ "allreduce_allgather": [
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ],
+  [
+   true,
+   true
+  ]
+ ],
+ "elapsed_s": 10.78,
+ "ranks": [
+  {
+   "rank": 0,
+   "host": "x4819c7s3b0n0",
+   "local_rank": 0,
+   "device": "cuda",
+   "device_count": 4,
+   "device_index": 0,
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "c5513507-dce0-304d-a28d-e60528547f13",
+   "total_memory": 102005473280,
+   "CUDA_VISIBLE_DEVICES": null,
+   "ZE_AFFINITY_MASK": null,
+   "ZE_FLAT_DEVICE_HIERARCHY": null,
+   "torch": "2.12.0+cu130",
+   "pci_bus_id": 1,
+   "pci_device_id": 0,
+   "pci_domain_id": 9,
+   "nvsmi": "0, 00000009:01:00.0, GPU-c5513507-dce0-304d-a28d-e60528547f13, NVIDIA GH200 120GB"
+  },
+  {
+   "rank": 1,
+   "host": "x4819c7s3b0n0",
+   "local_rank": 1,
+   "device": "cuda",
+   "device_count": 4,
+   "device_index": 1,
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "e84ecf99-e4a2-72cb-b9d4-7de969df6c32",
+   "total_memory": 102005473280,
+   "CUDA_VISIBLE_DEVICES": null,
+   "ZE_AFFINITY_MASK": null,
+   "ZE_FLAT_DEVICE_HIERARCHY": null,
+   "torch": "2.12.0+cu130",
+   "pci_bus_id": 1,
+   "pci_device_id": 0,
+   "pci_domain_id": 25,
+   "nvsmi": "1, 00000019:01:00.0, GPU-e84ecf99-e4a2-72cb-b9d4-7de969df6c32, NVIDIA GH200 120GB"
+  },
+  {
+   "rank": 2,
+   "host": "x4819c7s3b0n0",
+   "local_rank": 2,
+   "device": "cuda",
+   "device_count": 4,
+   "device_index": 2,
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "cde14b89-988a-f5c5-5b6f-0fbeae2c345e",
+   "total_memory": 102005473280,
+   "CUDA_VISIBLE_DEVICES": null,
+   "ZE_AFFINITY_MASK": null,
+   "ZE_FLAT_DEVICE_HIERARCHY": null,
+   "torch": "2.12.0+cu130",
+   "pci_bus_id": 1,
+   "pci_device_id": 0,
+   "pci_domain_id": 41,
+   "nvsmi": "2, 00000029:01:00.0, GPU-cde14b89-988a-f5c5-5b6f-0fbeae2c345e, NVIDIA GH200 120GB"
+  },
+  {
+   "rank": 3,
+   "host": "x4819c7s3b0n0",
+   "local_rank": 3,
+   "device": "cuda",
+   "device_count": 4,
+   "device_index": 3,
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "cb509cc8-c4d8-cded-cc77-c945bd14b8ff",
+   "total_memory": 102005473280,
+   "CUDA_VISIBLE_DEVICES": null,
+   "ZE_AFFINITY_MASK": null,
+   "ZE_FLAT_DEVICE_HIERARCHY": null,
+   "torch": "2.12.0+cu130",
+   "pci_bus_id": 1,
+   "pci_device_id": 0,
+   "pci_domain_id": 57,
+   "nvsmi": "3, 00000039:01:00.0, GPU-cb509cc8-c4d8-cded-cc77-c945bd14b8ff, NVIDIA GH200 120GB"
+  },
+  {
+   "rank": 4,
+   "host": "x4819c7s3b1n0",
+   "local_rank": 0,
+   "device": "cuda",
+   "device_count": 4,
+   "device_index": 0,
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "67f1537f-7a1d-433d-1517-671a42ad9e88",
+   "total_memory": 102005473280,
+   "CUDA_VISIBLE_DEVICES": null,
+   "ZE_AFFINITY_MASK": null,
+   "ZE_FLAT_DEVICE_HIERARCHY": null,
+   "torch": "2.12.0+cu130",
+   "pci_bus_id": 1,
+   "pci_device_id": 0,
+   "pci_domain_id": 9,
+   "nvsmi": "0, 00000009:01:00.0, GPU-67f1537f-7a1d-433d-1517-671a42ad9e88, NVIDIA GH200 120GB"
+  },
+  {
+   "rank": 5,
+   "host": "x4819c7s3b1n0",
+   "local_rank": 1,
+   "device": "cuda",
+   "device_count": 4,
+   "device_index": 1,
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "56ceeece-e15b-9162-1ee0-9a3fe196b4ca",
+   "total_memory": 102005473280,
+   "CUDA_VISIBLE_DEVICES": null,
+   "ZE_AFFINITY_MASK": null,
+   "ZE_FLAT_DEVICE_HIERARCHY": null,
+   "torch": "2.12.0+cu130",
+   "pci_bus_id": 1,
+   "pci_device_id": 0,
+   "pci_domain_id": 25,
+   "nvsmi": "1, 00000019:01:00.0, GPU-56ceeece-e15b-9162-1ee0-9a3fe196b4ca, NVIDIA GH200 120GB"
+  },
+  {
+   "rank": 6,
+   "host": "x4819c7s3b1n0",
+   "local_rank": 2,
+   "device": "cuda",
+   "device_count": 4,
+   "device_index": 2,
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "93718800-6775-16a6-26ad-75f7facb85d8",
+   "total_memory": 102005473280,
+   "CUDA_VISIBLE_DEVICES": null,
+   "ZE_AFFINITY_MASK": null,
+   "ZE_FLAT_DEVICE_HIERARCHY": null,
+   "torch": "2.12.0+cu130",
+   "pci_bus_id": 1,
+   "pci_device_id": 0,
+   "pci_domain_id": 41,
+   "nvsmi": "2, 00000029:01:00.0, GPU-93718800-6775-16a6-26ad-75f7facb85d8, NVIDIA GH200 120GB"
+  },
+  {
+   "rank": 7,
+   "host": "x4819c7s3b1n0",
+   "local_rank": 3,
+   "device": "cuda",
+   "device_count": 4,
+   "device_index": 3,
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "c1f9c8b6-b67b-fb23-038b-29eb5c8a0181",
+   "total_memory": 102005473280,
+   "CUDA_VISIBLE_DEVICES": null,
+   "ZE_AFFINITY_MASK": null,
+   "ZE_FLAT_DEVICE_HIERARCHY": null,
+   "torch": "2.12.0+cu130",
+   "pci_bus_id": 1,
+   "pci_device_id": 0,
+   "pci_domain_id": 57,
+   "nvsmi": "3, 00000039:01:00.0, GPU-c1f9c8b6-b67b-fb23-038b-29eb5c8a0181, NVIDIA GH200 120GB"
+  }
+ ]
+}

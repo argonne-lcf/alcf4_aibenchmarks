@@ -1,0 +1,190 @@
+PHASE START utc=2026-12-07T20:25:53Z
+jobid=12036.tara-north-pbs-01.lab.alcf.anl.gov
+
+Lmod is automatically replacing "nvidia/25.9" with "gcc-native/14".
+
+
+Lmod is automatically replacing "PrgEnv-nvidia/8.7.0" with "PrgEnv-gnu/8.7.0".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) cray-libsci/26.03.0     2) cray-mpich/9.1.0
+
+ROLE=perf_newpair NCCL_RUNTIME_CONNECT=0
+hosts=x4819c7s3b0n0.hsn4819.north.tara.alcf.anl.gov,x4819c7s3b1n0.hsn4819.north.tara.alcf.anl.gov
+f7d7da114fa737a59229a49574c3f99e29457466947e2498c9abd295eb4a82ba  job_tara10.pbs
+79889720f89ea6652a378826af17a078b320c05db2703d98141dd8a1fc0eaec4  probe_8rank.py
+a0bc5fbf9b9e91bec90520e934b95249b3a07060c6a6882876dd2a48d0c2c2a8  diag_site/sitecustomize.py
+PHASE VERIFY utc=2026-12-07T20:25:53Z
+REQUEST.md: OK
+metrics.py: OK
+miniapp_tp_sp_dp_comm_benchmark.py: OK
+run_matrix.sh: OK
+test_metrics.py: OK
+test_workload.py: OK
+python=/home/kaushikvelusamy/node_health_20261026/venv_tc/bin/python
+PHASE NODE_TOPO utc=2026-12-07T20:25:53Z
+topo_rc=0
+pytest_absent_in_selected_env
+PHASE PROBE_GATE_REPEAT1 utc=2026-12-07T20:25:54Z
+GATE PASS []
+MAP 0 x4819c7s3b0n0 lr 0 mask None cvd None idx 0 cnt 4 NVIDIA GH200 120GB uuid c5513507-dce0-304d-a28d-e60528547f13 bdf 9 1 0 cu None
+MAP 1 x4819c7s3b0n0 lr 1 mask None cvd None idx 1 cnt 4 NVIDIA GH200 120GB uuid e84ecf99-e4a2-72cb-b9d4-7de969df6c32 bdf 25 1 0 cu None
+MAP 2 x4819c7s3b0n0 lr 2 mask None cvd None idx 2 cnt 4 NVIDIA GH200 120GB uuid cde14b89-988a-f5c5-5b6f-0fbeae2c345e bdf 41 1 0 cu None
+MAP 3 x4819c7s3b0n0 lr 3 mask None cvd None idx 3 cnt 4 NVIDIA GH200 120GB uuid cb509cc8-c4d8-cded-cc77-c945bd14b8ff bdf 57 1 0 cu None
+MAP 4 x4819c7s3b1n0 lr 0 mask None cvd None idx 0 cnt 4 NVIDIA GH200 120GB uuid 67f1537f-7a1d-433d-1517-671a42ad9e88 bdf 9 1 0 cu None
+MAP 5 x4819c7s3b1n0 lr 1 mask None cvd None idx 1 cnt 4 NVIDIA GH200 120GB uuid 56ceeece-e15b-9162-1ee0-9a3fe196b4ca bdf 25 1 0 cu None
+MAP 6 x4819c7s3b1n0 lr 2 mask None cvd None idx 2 cnt 4 NVIDIA GH200 120GB uuid 93718800-6775-16a6-26ad-75f7facb85d8 bdf 41 1 0 cu None
+MAP 7 x4819c7s3b1n0 lr 3 mask None cvd None idx 3 cnt 4 NVIDIA GH200 120GB uuid c1f9c8b6-b67b-fb23-038b-29eb5c8a0181 bdf 57 1 0 cu None
+repeat1 gate_rc=0
+PHASE MATRIX_REPEAT1 utc=2026-12-07T20:26:15Z
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:26:23.454314455 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:26:23.932023917 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration tp8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  TP: critical-rank mean 1.510 ms (min 1.437, max 2.358) | algorithm 11.111 GB/s | normalized bus 19.445 GB/s
+  whole_step: critical-rank mean 2.094 ms (min 2.028, max 2.959)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat1/tp8/results_summary.csv; metadata.json; raw_rank*.jsonl
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:26:37.048896626 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:26:37.530262880 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration sp8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  SP: critical-rank mean 1.669 ms (min 1.525, max 2.777) | algorithm 20.105 GB/s | normalized bus 17.592 GB/s
+  whole_step: critical-rank mean 2.328 ms (min 2.174, max 3.493)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat1/sp8/results_summary.csv; metadata.json; raw_rank*.jsonl
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:26:50.151896749 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:26:50.634376218 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration ulysses8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  Ulysses_SP: critical-rank mean 0.675 ms (min 0.569, max 1.353) | algorithm 3.105 GB/s | normalized bus 2.717 GB/s
+  whole_step: critical-rank mean 1.561 ms (min 1.306, max 4.506)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat1/ulysses8/results_summary.csv; metadata.json; raw_rank*.jsonl
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:27:03.589390610 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:27:03.067991629 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration dp8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  DP_gradient_sync: critical-rank mean 7.326 ms (min 6.986, max 9.679) | algorithm 11.451 GB/s | normalized bus 20.039 GB/s
+  DP overall (proxy whole step): critical-rank mean 9.411 ms (min 9.049, max 11.857)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat1/dp8/results_summary.csv; metadata.json; raw_rank*.jsonl
+Section comparison (critical-rank mean latency; decimal GB/s):
+  TP: 1.510 ms | algorithm 11.111 | normalized bus 19.445 GB/s
+  SP: 1.669 ms | algorithm 20.105 | normalized bus 17.592 GB/s
+  Ulysses_SP: 0.675 ms | algorithm 3.105 | normalized bus 2.717 GB/s
+  DP_gradient_sync: 7.326 ms | algorithm 11.451 | normalized bus 20.039 GB/s
+  DP_overall: 9.411 ms
+repeat1 matrix_rc=0
+repeat1 stack_dumps=0
+PHASE PROBE_GATE_REPEAT2 utc=2026-12-07T20:27:09Z
+GATE PASS []
+MAP 0 x4819c7s3b0n0 lr 0 mask None cvd None idx 0 cnt 4 NVIDIA GH200 120GB uuid c5513507-dce0-304d-a28d-e60528547f13 bdf 9 1 0 cu None
+MAP 1 x4819c7s3b0n0 lr 1 mask None cvd None idx 1 cnt 4 NVIDIA GH200 120GB uuid e84ecf99-e4a2-72cb-b9d4-7de969df6c32 bdf 25 1 0 cu None
+MAP 2 x4819c7s3b0n0 lr 2 mask None cvd None idx 2 cnt 4 NVIDIA GH200 120GB uuid cde14b89-988a-f5c5-5b6f-0fbeae2c345e bdf 41 1 0 cu None
+MAP 3 x4819c7s3b0n0 lr 3 mask None cvd None idx 3 cnt 4 NVIDIA GH200 120GB uuid cb509cc8-c4d8-cded-cc77-c945bd14b8ff bdf 57 1 0 cu None
+MAP 4 x4819c7s3b1n0 lr 0 mask None cvd None idx 0 cnt 4 NVIDIA GH200 120GB uuid 67f1537f-7a1d-433d-1517-671a42ad9e88 bdf 9 1 0 cu None
+MAP 5 x4819c7s3b1n0 lr 1 mask None cvd None idx 1 cnt 4 NVIDIA GH200 120GB uuid 56ceeece-e15b-9162-1ee0-9a3fe196b4ca bdf 25 1 0 cu None
+MAP 6 x4819c7s3b1n0 lr 2 mask None cvd None idx 2 cnt 4 NVIDIA GH200 120GB uuid 93718800-6775-16a6-26ad-75f7facb85d8 bdf 41 1 0 cu None
+MAP 7 x4819c7s3b1n0 lr 3 mask None cvd None idx 3 cnt 4 NVIDIA GH200 120GB uuid c1f9c8b6-b67b-fb23-038b-29eb5c8a0181 bdf 57 1 0 cu None
+repeat2 gate_rc=0
+PHASE MATRIX_REPEAT2 utc=2026-12-07T20:27:21Z
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:27:28.632932540 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:27:28.112347368 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration tp8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  TP: critical-rank mean 1.490 ms (min 1.427, max 1.989) | algorithm 11.258 GB/s | normalized bus 19.702 GB/s
+  whole_step: critical-rank mean 2.094 ms (min 2.035, max 2.574)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat2/tp8/results_summary.csv; metadata.json; raw_rank*.jsonl
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:27:41.546327540 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:27:41.026308966 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration sp8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  SP: critical-rank mean 1.729 ms (min 1.526, max 4.387) | algorithm 19.403 GB/s | normalized bus 16.978 GB/s
+  whole_step: critical-rank mean 2.385 ms (min 2.167, max 5.048)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat2/sp8/results_summary.csv; metadata.json; raw_rank*.jsonl
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:27:54.576312754 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:27:54.059757425 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration ulysses8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  Ulysses_SP: critical-rank mean 0.709 ms (min 0.565, max 2.491) | algorithm 2.956 GB/s | normalized bus 2.586 GB/s
+  whole_step: critical-rank mean 1.458 ms (min 1.307, max 3.261)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat2/ulysses8/results_summary.csv; metadata.json; raw_rank*.jsonl
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:28:08.021500060 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:28:08.502131120 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration dp8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  DP_gradient_sync: critical-rank mean 7.306 ms (min 6.931, max 9.760) | algorithm 11.482 GB/s | normalized bus 20.093 GB/s
+  DP overall (proxy whole step): critical-rank mean 9.366 ms (min 8.959, max 11.840)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat2/dp8/results_summary.csv; metadata.json; raw_rank*.jsonl
+Section comparison (critical-rank mean latency; decimal GB/s):
+  TP: 1.490 ms | algorithm 11.258 | normalized bus 19.702 GB/s
+  SP: 1.729 ms | algorithm 19.403 | normalized bus 16.978 GB/s
+  Ulysses_SP: 0.709 ms | algorithm 2.956 | normalized bus 2.586 GB/s
+  DP_gradient_sync: 7.306 ms | algorithm 11.482 | normalized bus 20.093 GB/s
+  DP_overall: 9.366 ms
+repeat2 matrix_rc=0
+repeat2 stack_dumps=0
+PHASE PROBE_GATE_REPEAT3 utc=2026-12-07T20:28:13Z
+GATE PASS []
+MAP 0 x4819c7s3b0n0 lr 0 mask None cvd None idx 0 cnt 4 NVIDIA GH200 120GB uuid c5513507-dce0-304d-a28d-e60528547f13 bdf 9 1 0 cu None
+MAP 1 x4819c7s3b0n0 lr 1 mask None cvd None idx 1 cnt 4 NVIDIA GH200 120GB uuid e84ecf99-e4a2-72cb-b9d4-7de969df6c32 bdf 25 1 0 cu None
+MAP 2 x4819c7s3b0n0 lr 2 mask None cvd None idx 2 cnt 4 NVIDIA GH200 120GB uuid cde14b89-988a-f5c5-5b6f-0fbeae2c345e bdf 41 1 0 cu None
+MAP 3 x4819c7s3b0n0 lr 3 mask None cvd None idx 3 cnt 4 NVIDIA GH200 120GB uuid cb509cc8-c4d8-cded-cc77-c945bd14b8ff bdf 57 1 0 cu None
+MAP 4 x4819c7s3b1n0 lr 0 mask None cvd None idx 0 cnt 4 NVIDIA GH200 120GB uuid 67f1537f-7a1d-433d-1517-671a42ad9e88 bdf 9 1 0 cu None
+MAP 5 x4819c7s3b1n0 lr 1 mask None cvd None idx 1 cnt 4 NVIDIA GH200 120GB uuid 56ceeece-e15b-9162-1ee0-9a3fe196b4ca bdf 25 1 0 cu None
+MAP 6 x4819c7s3b1n0 lr 2 mask None cvd None idx 2 cnt 4 NVIDIA GH200 120GB uuid 93718800-6775-16a6-26ad-75f7facb85d8 bdf 41 1 0 cu None
+MAP 7 x4819c7s3b1n0 lr 3 mask None cvd None idx 3 cnt 4 NVIDIA GH200 120GB uuid c1f9c8b6-b67b-fb23-038b-29eb5c8a0181 bdf 57 1 0 cu None
+repeat3 gate_rc=0
+PHASE MATRIX_REPEAT3 utc=2026-12-07T20:28:25Z
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:28:33.866332806 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:28:33.349342122 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration tp8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  TP: critical-rank mean 1.481 ms (min 1.464, max 1.500) | algorithm 11.329 GB/s | normalized bus 19.825 GB/s
+  whole_step: critical-rank mean 2.073 ms (min 2.044, max 2.152)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat3/tp8/results_summary.csv; metadata.json; raw_rank*.jsonl
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:28:46.773747310 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:28:46.260624956 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration sp8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  SP: critical-rank mean 1.586 ms (min 1.543, max 1.718) | algorithm 21.159 GB/s | normalized bus 18.514 GB/s
+  whole_step: critical-rank mean 2.227 ms (min 2.171, max 2.393)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat3/sp8/results_summary.csv; metadata.json; raw_rank*.jsonl
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:28:58.670791208 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:28:58.148434799 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration ulysses8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  Ulysses_SP: critical-rank mean 0.662 ms (min 0.576, max 1.342) | algorithm 3.167 GB/s | normalized bus 2.771 GB/s
+  whole_step: critical-rank mean 1.392 ms (min 1.311, max 2.056)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat3/ulysses8/results_summary.csv; metadata.json; raw_rank*.jsonl
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:29:12.526105223 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:29:12.016207387 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration dp8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  DP_gradient_sync: critical-rank mean 7.255 ms (min 6.942, max 9.461) | algorithm 11.563 GB/s | normalized bus 20.236 GB/s
+  DP overall (proxy whole step): critical-rank mean 9.344 ms (min 9.027, max 11.535)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat3/dp8/results_summary.csv; metadata.json; raw_rank*.jsonl
+Section comparison (critical-rank mean latency; decimal GB/s):
+  TP: 1.481 ms | algorithm 11.329 | normalized bus 19.825 GB/s
+  SP: 1.586 ms | algorithm 21.159 | normalized bus 18.514 GB/s
+  Ulysses_SP: 0.662 ms | algorithm 3.167 | normalized bus 2.771 GB/s
+  DP_gradient_sync: 7.255 ms | algorithm 11.563 | normalized bus 20.236 GB/s
+  DP_overall: 9.344 ms
+repeat3 matrix_rc=0
+repeat3 stack_dumps=0
+repeat1 runtime_connect_env=40 p2p_lines=1092 cxi=40 socket=0
+repeat2 runtime_connect_env=40 p2p_lines=1092 cxi=40 socket=0
+repeat3 runtime_connect_env=40 p2p_lines=1092 cxi=40 socket=0
+PHASE POST utc=2026-12-07T20:29:18Z
+job_rc=0
+PHASE END utc=2026-12-07T20:29:18Z

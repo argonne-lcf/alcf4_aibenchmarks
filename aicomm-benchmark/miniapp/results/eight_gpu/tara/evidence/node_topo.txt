@@ -1,0 +1,50 @@
+=== x4819c7s3b0n0
+=== x4819c7s3b1n0
+GPU 0: NVIDIA GH200 120GB (UUID: GPU-c5513507-dce0-304d-a28d-e60528547f13)
+GPU 1: NVIDIA GH200 120GB (UUID: GPU-e84ecf99-e4a2-72cb-b9d4-7de969df6c32)
+GPU 2: NVIDIA GH200 120GB (UUID: GPU-cde14b89-988a-f5c5-5b6f-0fbeae2c345e)
+GPU 3: NVIDIA GH200 120GB (UUID: GPU-cb509cc8-c4d8-cded-cc77-c945bd14b8ff)
+GPU 0: NVIDIA GH200 120GB (UUID: GPU-67f1537f-7a1d-433d-1517-671a42ad9e88)
+GPU 1: NVIDIA GH200 120GB (UUID: GPU-56ceeece-e15b-9162-1ee0-9a3fe196b4ca)
+GPU 2: NVIDIA GH200 120GB (UUID: GPU-93718800-6775-16a6-26ad-75f7facb85d8)
+GPU 3: NVIDIA GH200 120GB (UUID: GPU-c1f9c8b6-b67b-fb23-038b-29eb5c8a0181)
+index, pci.bus_id, uuid, name, memory.total [MiB]
+0, 00000009:01:00.0, GPU-c5513507-dce0-304d-a28d-e60528547f13, NVIDIA GH200 120GB, 97871 MiB
+1, 00000019:01:00.0, GPU-e84ecf99-e4a2-72cb-b9d4-7de969df6c32, NVIDIA GH200 120GB, 97871 MiB
+2, 00000029:01:00.0, GPU-cde14b89-988a-f5c5-5b6f-0fbeae2c345e, NVIDIA GH200 120GB, 97871 MiB
+3, 00000039:01:00.0, GPU-cb509cc8-c4d8-cded-cc77-c945bd14b8ff, NVIDIA GH200 120GB, 97871 MiB
+index, pci.bus_id, uuid, name, memory.total [MiB]
+0, 00000009:01:00.0, GPU-67f1537f-7a1d-433d-1517-671a42ad9e88, NVIDIA GH200 120GB, 97871 MiB
+1, 00000019:01:00.0, GPU-56ceeece-e15b-9162-1ee0-9a3fe196b4ca, NVIDIA GH200 120GB, 97871 MiB
+2, 00000029:01:00.0, GPU-93718800-6775-16a6-26ad-75f7facb85d8, NVIDIA GH200 120GB, 97871 MiB
+3, 00000039:01:00.0, GPU-c1f9c8b6-b67b-fb23-038b-29eb5c8a0181, NVIDIA GH200 120GB, 97871 MiB
+	[4mGPU0	GPU1	GPU2	GPU3	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+	[4mGPU0	GPU1	GPU2	GPU3	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV6	NV6	NV6	0-71	0		4
+GPU1	NV6	 X 	NV6	NV6	72-143	1		12
+GPU2	NV6	NV6	 X 	NV6	144-215	2		20
+GPU3	NV6	NV6	NV6	 X 	216-287	3		28
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+GPU0	 X 	NV6	NV6	NV6	0-71	0		4
+GPU1	NV6	 X 	NV6	NV6	72-143	1		12
+GPU2	NV6	NV6	 X 	NV6	144-215	2		20
+GPU3	NV6	NV6	NV6	 X 	216-287	3		28
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks

@@ -1,7 +1,0 @@
-README.md: OK
-REQUEST.md: OK
-metrics.py: OK
-miniapp_tp_sp_dp_comm_benchmark.py: OK
-run_matrix.sh: OK
-test_metrics.py: OK
-test_workload.py: OK

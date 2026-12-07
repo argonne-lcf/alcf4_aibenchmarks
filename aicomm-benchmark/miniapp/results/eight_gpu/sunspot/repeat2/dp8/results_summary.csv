@@ -1,0 +1,3 @@
+configuration,section,samples,ranks,operations_per_rank_iteration,latency_mean_ms,latency_min_ms,latency_max_ms,algorithm_bytes_per_iteration,algorithm_GB_s,bus_GB_s
+dp8,DP_gradient_sync,20,8,20,60.69708,59.769502,61.655161,83886080.0,1.3820447375722194,2.418578290751384
+dp8,whole_step,20,8,1,63.63112635,62.65708,64.54652,,,

@@ -1,3 +1,0 @@
-configuration,section,samples,ranks,operations_per_rank_iteration,latency_mean_ms,latency_min_ms,latency_max_ms,algorithm_bytes_per_iteration,algorithm_GB_s,bus_GB_s
-tp2,TP,20,2,4,1.81539705,1.769982,1.880793,16777216.0,9.241623478456132,9.241623478456132
-tp2,whole_step,20,2,1,2.7698471000000002,2.728217,2.833653,,,

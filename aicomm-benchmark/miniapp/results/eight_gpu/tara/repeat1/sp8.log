@@ -1,0 +1,8 @@
+/home/kaushikvelusamy/node_health_20261026/venv_tc/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+[rank0]:[W1207 20:26:37.048896626 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+[rank4]:[W1207 20:26:37.530262880 ProcessGroupNCCL.cpp:5324] Guessing device ID based on global rank. This can cause a hang if rank to GPU mapping is heterogeneous. You can specify device_id in init_process_group()
+Configuration sp8: float32 S=1024 H=1024 M=1 layers=2; warmup=5, timed=20; verified
+  SP: critical-rank mean 1.669 ms (min 1.525, max 2.777) | algorithm 20.105 GB/s | normalized bus 17.592 GB/s
+  whole_step: critical-rank mean 2.328 ms (min 2.174, max 3.493)
+Results: /home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat1/sp8/results_summary.csv; metadata.json; raw_rank*.jsonl

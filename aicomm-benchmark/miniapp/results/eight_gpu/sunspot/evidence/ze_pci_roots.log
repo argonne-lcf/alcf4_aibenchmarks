@@ -1,0 +1,13 @@
+ZEPCI UNSUPPORTED_OR_ERROR []
+ZEPCI_MAP 0 x1921c3s0b0n0 lr 0 mask None bdf 0000:18:00.0 uuid 607f2835-982b-28c2-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 0 x1921c3s0b0n0 lr 0 mask None bdf 0000:42:00.0 uuid 43560c7e-f17f-f6a8-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 0 x1921c3s0b0n0 lr 0 mask None bdf 0000:6c:00.0 uuid 2a247df1-13ca-2e09-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 0 x1921c3s0b0n0 lr 0 mask None bdf 0001:18:00.0 uuid d271848c-3135-43b2-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 0 x1921c3s0b0n0 lr 0 mask None bdf 0001:42:00.0 uuid b23671de-ee55-9ae9-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 0 x1921c3s0b0n0 lr 0 mask None bdf 0001:6c:00.0 uuid d0f39c70-f2f7-02fc-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 1 x1921c3s4b0n0 lr 0 mask None bdf 0000:18:00.0 uuid be8aba35-f4c4-c168-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 1 x1921c3s4b0n0 lr 0 mask None bdf 0000:42:00.0 uuid 788cf31f-976d-aabc-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 1 x1921c3s4b0n0 lr 0 mask None bdf 0000:6c:00.0 uuid 64f2dfbb-c49f-3abf-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 1 x1921c3s4b0n0 lr 0 mask None bdf 0001:18:00.0 uuid 482df07e-96ff-30f8-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 1 x1921c3s4b0n0 lr 0 mask None bdf 0001:42:00.0 uuid d9e33a30-88fa-c571-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550
+ZEPCI_MAP 1 x1921c3s4b0n0 lr 0 mask None bdf 0001:6c:00.0 uuid c52769dd-8a36-e5bc-0000-000000000000 sub False 0 slices 2 Intel(R) Data Center GPU Max 1550

@@ -1,2 +1,2 @@
-# Preserve byte-for-byte measured evidence, including original CSV CRLF.
-results/section_metrics/** -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol
+# Preserve exact raw measurement bytes and original line endings.
+results/** -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol

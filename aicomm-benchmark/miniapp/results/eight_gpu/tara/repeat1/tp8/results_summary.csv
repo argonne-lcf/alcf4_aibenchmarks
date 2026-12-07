@@ -1,0 +1,3 @@
+configuration,section,samples,ranks,operations_per_rank_iteration,latency_mean_ms,latency_min_ms,latency_max_ms,algorithm_bytes_per_iteration,algorithm_GB_s,bus_GB_s
+tp8,TP,20,8,4,1.5099345,1.436562,2.358067,16777216.0,11.111221049654803,19.444636836895906
+tp8,whole_step,20,8,1,2.0935319,2.02787,2.958627,,,

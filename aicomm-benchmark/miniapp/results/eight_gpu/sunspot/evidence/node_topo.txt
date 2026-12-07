@@ -1,0 +1,28 @@
+=== x1921c3s0b0n0
+total 0
+lrwxrwxrwx 1 root root  8 Dec  6 04:42 pci-0000:18:00.0-card -> ../card0
+lrwxrwxrwx 1 root root 13 Dec  6 04:42 pci-0000:18:00.0-render -> ../renderD128
+lrwxrwxrwx 1 root root  8 Dec  6 04:42 pci-0000:42:00.0-card -> ../card1
+lrwxrwxrwx 1 root root 13 Dec  6 04:42 pci-0000:42:00.0-render -> ../renderD129
+lrwxrwxrwx 1 root root  8 Dec  6 04:42 pci-0000:6c:00.0-card -> ../card2
+lrwxrwxrwx 1 root root 13 Dec  6 04:42 pci-0000:6c:00.0-render -> ../renderD130
+lrwxrwxrwx 1 root root  8 Dec  6 04:42 pci-0001:18:00.0-card -> ../card3
+lrwxrwxrwx 1 root root 13 Dec  6 04:42 pci-0001:18:00.0-render -> ../renderD131
+lrwxrwxrwx 1 root root  8 Dec  6 04:42 pci-0001:42:00.0-card -> ../card4
+lrwxrwxrwx 1 root root 13 Dec  6 04:42 pci-0001:42:00.0-render -> ../renderD132
+lrwxrwxrwx 1 root root  8 Dec  6 04:42 pci-0001:6c:00.0-card -> ../card5
+lrwxrwxrwx 1 root root 13 Dec  6 04:42 pci-0001:6c:00.0-render -> ../renderD133
+=== x1921c3s4b0n0
+total 0
+lrwxrwxrwx 1 root root  8 Nov 18 22:13 pci-0000:18:00.0-card -> ../card0
+lrwxrwxrwx 1 root root 13 Nov 18 22:13 pci-0000:18:00.0-render -> ../renderD128
+lrwxrwxrwx 1 root root  8 Nov 18 22:13 pci-0000:42:00.0-card -> ../card1
+lrwxrwxrwx 1 root root 13 Nov 18 22:13 pci-0000:42:00.0-render -> ../renderD129
+lrwxrwxrwx 1 root root  8 Nov 18 22:13 pci-0000:6c:00.0-card -> ../card2
+lrwxrwxrwx 1 root root 13 Nov 18 22:13 pci-0000:6c:00.0-render -> ../renderD130
+lrwxrwxrwx 1 root root  8 Nov 18 22:13 pci-0001:18:00.0-card -> ../card3
+lrwxrwxrwx 1 root root 13 Nov 18 22:13 pci-0001:18:00.0-render -> ../renderD131
+lrwxrwxrwx 1 root root  8 Nov 18 22:13 pci-0001:42:00.0-card -> ../card4
+lrwxrwxrwx 1 root root 13 Nov 18 22:13 pci-0001:42:00.0-render -> ../renderD132
+lrwxrwxrwx 1 root root  8 Nov 18 22:13 pci-0001:6c:00.0-card -> ../card5
+lrwxrwxrwx 1 root root 13 Nov 18 22:13 pci-0001:6c:00.0-render -> ../renderD133

@@ -1,0 +1,9 @@
+GATE PASS []
+MAP 0 x4819c7s3b0n0 lr 0 mask None cvd None idx 0 cnt 4 NVIDIA GH200 120GB uuid c5513507-dce0-304d-a28d-e60528547f13 bdf 9 1 0 cu None
+MAP 1 x4819c7s3b0n0 lr 1 mask None cvd None idx 1 cnt 4 NVIDIA GH200 120GB uuid e84ecf99-e4a2-72cb-b9d4-7de969df6c32 bdf 25 1 0 cu None
+MAP 2 x4819c7s3b0n0 lr 2 mask None cvd None idx 2 cnt 4 NVIDIA GH200 120GB uuid cde14b89-988a-f5c5-5b6f-0fbeae2c345e bdf 41 1 0 cu None
+MAP 3 x4819c7s3b0n0 lr 3 mask None cvd None idx 3 cnt 4 NVIDIA GH200 120GB uuid cb509cc8-c4d8-cded-cc77-c945bd14b8ff bdf 57 1 0 cu None
+MAP 4 x4819c7s3b1n0 lr 0 mask None cvd None idx 0 cnt 4 NVIDIA GH200 120GB uuid 67f1537f-7a1d-433d-1517-671a42ad9e88 bdf 9 1 0 cu None
+MAP 5 x4819c7s3b1n0 lr 1 mask None cvd None idx 1 cnt 4 NVIDIA GH200 120GB uuid 56ceeece-e15b-9162-1ee0-9a3fe196b4ca bdf 25 1 0 cu None
+MAP 6 x4819c7s3b1n0 lr 2 mask None cvd None idx 2 cnt 4 NVIDIA GH200 120GB uuid 93718800-6775-16a6-26ad-75f7facb85d8 bdf 41 1 0 cu None
+MAP 7 x4819c7s3b1n0 lr 3 mask None cvd None idx 3 cnt 4 NVIDIA GH200 120GB uuid c1f9c8b6-b67b-fb23-038b-29eb5c8a0181 bdf 57 1 0 cu None
