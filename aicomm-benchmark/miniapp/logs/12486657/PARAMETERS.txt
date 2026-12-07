@@ -1,1 +1,0 @@
-Two nodes, one XPU rank/node, TP=2, sequence=128 hidden=256 float32 layers=1 iterations=3 warmup=1 bucket=65536; legacy miniapp native XCCL plumbing; no numerical correctness claim.

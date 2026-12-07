@@ -1,0 +1,59 @@
+#!/bin/bash -l
+#PBS -N miniapp_metrics_sunspot3
+#PBS -A datascience
+#PBS -q workq
+#PBS -l select=2
+#PBS -l filesystems=home:tegu
+#PBS -l walltime=00:50:00
+#PBS -j oe
+B=/home/kaushikvelusamy/miniapp_metrics_20261207T190148Z-e9c839
+SRC=$B/src
+RUN=$B/runs/${PBS_JOBID%%.*}
+mkdir -p "$RUN/evidence"; E=$RUN/evidence
+exec > >(tee "$E/job_console.log") 2>&1
+ph(){ echo "PHASE $1 utc=$(date -u +%FT%TZ)"; }
+ph START; echo "jobid=$PBS_JOBID"
+
+module load frameworks/2026.1.0 || exit 94
+F=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib
+export LD_PRELOAD=$F/libcrypto.so.3:$F/libssl.so.3
+export ZE_FLAT_DEVICE_HIERARCHY=FLAT ZE_AFFINITY_MASK=0 OMP_NUM_THREADS=1
+export CCL_PROCESS_LAUNCHER=pmix CCL_ATL_TRANSPORT=mpi CCL_KVS_MODE=mpi FI_PROVIDER=cxi
+DEVICE=xpu
+unset TORCH_DISTRIBUTED_DEBUG TORCH_CPP_LOG_LEVEL
+set -u
+HOSTS=$(sort -u "$PBS_NODEFILE" | paste -sd, -); echo "$HOSTS" | tr , '\n' > "$E/nodes.txt"; echo "hosts=$HOSTS"
+cd "$SRC" || exit 90
+ph VERIFY
+test -f READY || { echo READY_MISSING; exit 91; }
+sha256sum MANIFEST.tsv | tee "$E/manifest_sha256_before.txt" | grep -q ea6e7ffc79825009ea4d40a8fe407309f9faa62ce4084fb991014e7f4cc90711 || { echo MANIFEST_HASH_MISMATCH; exit 92; }
+sha256sum -c SHA256SUMS > "$E/source_hashes_before.txt" 2>&1 || { echo SOURCE_HASH_FAIL; exit 93; }
+cat "$E/source_hashes_before.txt"
+echo "python=$(command -v python)"
+env | sort | grep -E '^(PATH|PYTHONPATH|LD_LIBRARY_PATH|LD_PRELOAD|NCCL_|FI_|CCL_|ZE_|CUDA_|MPIR_|OMP_|TORCH_|PYTHONNOUSERSITE)=' > "$E/effective_env.txt"
+module -t list > "$E/modules.txt" 2>&1
+L=(timeout -k 15 300 mpiexec --hosts "$HOSTS" -n 2 -ppn 1 --cpu-bind none)
+ph DIAG1_HOSTNAME; timeout -k 5 60 mpiexec --hosts "$HOSTS" -n 2 -ppn 1 --cpu-bind none hostname > "$E/diag1_hostname.log" 2>&1; D1=$?; cat "$E/diag1_hostname.log"; echo "diag1_rc=$D1"
+ph DIAG2_IMPORT; timeout -k 10 120 mpiexec --hosts "$HOSTS" -n 2 -ppn 1 --cpu-bind none python -u $B/diag_launch.py $DEVICE > "$E/diag2_import.log" 2>&1; D2=$?; cat "$E/diag2_import.log"; echo "diag2_rc=$D2"
+D3=skip
+if [ $D2 -eq 0 ]; then ph DIAG3_INIT; timeout -k 10 180 mpiexec --hosts "$HOSTS" -n 2 -ppn 1 --cpu-bind none python -u $B/diag_launch.py $DEVICE init > "$E/diag3_init.log" 2>&1; D3=$?; cat "$E/diag3_init.log"; echo "diag3_rc=$D3"; fi
+echo "diag1=$D1 diag2=$D2 diag3=$D3" > "$E/diag_rc.txt"
+if [ "$D1" != 0 ] || [ "$D2" != 0 ] || [ "$D3" != 0 ]; then echo "DIAG_FAILED; matrix not run"; RC=95
+else
+  if python -c "import pytest" 2>/dev/null; then ph PYTEST; (cd "$SRC" && timeout 300 python -m pytest -q -p no:cacheprovider test_metrics.py test_workload.py) > "$E/pytest.log" 2>&1; echo "pytest_rc=$?" | tee -a "$E/pytest.log"; else echo pytest_absent_in_selected_env | tee "$E/pytest.log"; fi
+  JOBRUN=$RUN; RC=0; export DEVICE
+  for REP in 1 2 3; do
+    RUN=$JOBRUN/repeat$REP; export RUN; mkdir -p "$RUN"
+    [ "$DEVICE" = cuda ] && export NCCL_DEBUG_FILE=$RUN/nccl.%h.%p.log
+    env | sort | grep -E '^(NCCL_|FI_|CCL_|ZE_|CUDA_|TORCH_|LD_PRELOAD|OMP_)' > "$RUN/effective_env_matrix.txt"
+    ph MATRIX_REPEAT$REP
+    bash "$SRC/run_matrix.sh" "${L[@]}"; R=$?
+    echo "repeat$REP rc=$R" | tee -a "$E/repeat_rc.txt"; [ $R -ne 0 ] && RC=$R
+  done
+  RUN=$JOBRUN
+fi
+ph POST; echo "run_matrix_rc=$RC" | tee "$E/run_matrix_rc.txt"
+cd "$SRC"; sha256sum -c SHA256SUMS > "$E/source_hashes_after.txt" 2>&1; echo "source_after_rc=$?" >> "$E/source_hashes_after.txt"
+cp -p "$SRC/READY" "$E/READY"
+(cd "$RUN" && find . -type f ! -name RUN_SHA256SUMS ! -path ./evidence/job_console.log -print0 | sort -z | xargs -0 sha256sum > RUN_SHA256SUMS)
+ph END; exit $RC
