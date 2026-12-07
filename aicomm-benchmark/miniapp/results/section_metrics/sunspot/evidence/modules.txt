@@ -1,0 +1,13 @@
+gcc/14.3.0
+oneapi/release/2026.1.0
+mpich/prd/5.0.0.aurora_test.87e2045
+libfabric/2.3.1
+cray-pals/1.9.2
+cray-libpals/1.9.2
+intel_gpu_umd_aicoe/2026.06.19
+gcc-runtime/14.3.0-pzdp6un <H>
+intel-oneapi-runtime/2026.1.0-sesoxjw <H>
+hdf5/1.14.6
+pti-gpu/0.17.0
+miniforge3/25.11.0-1
+frameworks/2026.1.0

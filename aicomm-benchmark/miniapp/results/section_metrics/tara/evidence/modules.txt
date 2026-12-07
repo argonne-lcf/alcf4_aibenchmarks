@@ -1,0 +1,12 @@
+craype-arm-grace
+libfabric/2.3.1
+craype-network-ofi
+perftools-base/26.03.0
+craype/2.7.36
+cray-pals/1.8.0
+cray-libpals/1.8.0
+PrgEnv-gnu/8.7.0
+gcc-native/14
+cray-libsci/26.03.0
+cray-mpich/9.1.0
+cuda/13.0

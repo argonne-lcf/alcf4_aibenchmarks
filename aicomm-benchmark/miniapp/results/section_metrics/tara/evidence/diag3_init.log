@@ -1,0 +1,18 @@
+[diag x4819c7s1b1n0 t=0.0s] python /home/kaushikvelusamy/node_health_20261026/venv_tc/bin/python 3.12.12
+[diag x4819c7s1b0n0 t=0.0s] python /home/kaushikvelusamy/node_health_20261026/venv_tc/bin/python 3.12.12
+[diag x4819c7s1b1n0 t=0.9s] mpi rank 1 of [diag x4819c7s1b0n0 t=0.9s] mpi rank 0 of 2 lib MPI VERSION    : CRAY MPICH version 9.1.0.794 (ANL base 4.3.0a1)
+2 lib MPI VERSION    : CRAY MPICH version 9.1.0.794 (ANL base 4.3.0a1)
+[diag x4819c7s1b1n0 t=2.7s] torch 2.12.0+cu130 cuda_build 13.0 avail True count 1
+[diag x4819c7s1b1n0 t=2.7s] nccl (2, 29, 7) devname NVIDIA GH200 120GB
+[diag x4819c7s1b0n0 t=2.8s] torch 2.12.0+cu130 cuda_build 13.0 avail True count 1
+[diag x4819c7s1b0n0 t=2.8s] nccl (2, 29, 7) devname NVIDIA GH200 120GB
+[diag x4819c7s1b0n0 t=2.8s] hosts ['x4819c7s1b0n0', 'x4819c7s1b1n0']
+[diag x4819c7s1b1n0 t=2.8s] hosts ['x4819c7s1b0n0', 'x4819c7s1b1n0']
+[diag x4819c7s1b0n0 t=2.9s] init_process_group start nccl x4819c7s1b0n0 41939
+[diag x4819c7s1b1n0 t=2.9s] init_process_group start nccl x4819c7s1b0n0 41939
+[diag x4819c7s1b1n0 t=3.1s] init_process_group done
+[diag x4819c7s1b0n0 t=3.1s] init_process_group done
+[diag x4819c7s1b0n0 t=4.7s] allreduce_check PASS
+[diag x4819c7s1b1n0 t=4.7s] allreduce_check PASS
+[diag x4819c7s1b0n0 t=5.1s] DIAG_OK
+[diag x4819c7s1b1n0 t=5.1s] DIAG_OK
