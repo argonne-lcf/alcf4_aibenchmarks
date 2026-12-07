@@ -1,3 +1,0 @@
-configuration,section,samples,ranks,operations_per_rank_iteration,latency_mean_ms,latency_min_ms,latency_max_ms,algorithm_bytes_per_iteration,algorithm_GB_s,bus_GB_s
-ulysses2,Ulysses_SP,20,2,4,0.63400305,0.595466,0.683365,8388608.0,13.231179250636098,6.615589625318049
-ulysses2,whole_step,20,2,1,1.72910875,1.696895,1.782588,,,

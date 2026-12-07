@@ -1,0 +1,57 @@
+#!/bin/bash -l
+#PBS -N miniapp8_tara
+#PBS -A tara_deployment
+#PBS -q workq
+#PBS -l select=2:ngpus=4
+#PBS -l walltime=00:45:00
+#PBS -j oe
+B=/home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de
+SRC=$B/src
+JOBRUN=$B/runs/${PBS_JOBID%%.*}
+mkdir -p "$JOBRUN/evidence"; E=$JOBRUN/evidence
+exec > >(tee "$E/job_console.log") 2>&1
+ph(){ echo "PHASE $1 utc=$(date -u +%FT%TZ)"; }
+ph START; echo "jobid=$PBS_JOBID"
+module load PrgEnv-gnu gcc-native/14 cray-mpich cuda/13.0
+V=/home/kaushikvelusamy/node_health_20261026/venv_tc; PLUG=/home/kaushikvelusamy/node_health_20261026/plugin/lib
+export PATH=$V/bin:$PATH PYTHONPATH=/home/kaushikvelusamy/dlcomm-alltest-20261024/mpi4py_only PYTHONNOUSERSITE=1 OMP_NUM_THREADS=1
+export LD_LIBRARY_PATH=$V/lib/python3.12/site-packages/nvidia/nccl/lib:$PLUG:/opt/cray/libfabric/2.3.1/lib64:/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/lib64:${LD_LIBRARY_PATH:-}
+export FI_PROVIDER=cxi NCCL_PROTO=Simple NCCL_SOCKET_IFNAME=hsn NCCL_DEBUG=INFO NCCL_DEBUG_SUBSYS=INIT,NET NCCL_NET_PLUGIN=$PLUG/libnccl-net.so NCCL_DEBUG_FILE=$E/nccl.%h.%p.log
+unset CUDA_VISIBLE_DEVICES
+DEVICE=cuda
+unset TORCH_DISTRIBUTED_DEBUG TORCH_CPP_LOG_LEVEL
+set -u
+HOSTS=$(sort -u "$PBS_NODEFILE" | paste -sd, -); echo "$HOSTS" | tr , '\n' > "$E/nodes.txt"; echo "hosts=$HOSTS"
+(cd $B && sha256sum *.pbs *.py *.sh 2>/dev/null) > "$E/wrapper_hashes.txt"; cat "$E/wrapper_hashes.txt"
+cd "$SRC" || exit 90
+ph VERIFY
+grep -qx complete READY || { echo READY_BAD; exit 91; }
+sha256sum MANIFEST.tsv | tee "$E/manifest_sha256_before.txt" | grep -q dabadb6d5f53e7974c38f9b128d570241d4885c0166e00882b2643e66ba8d551 || { echo MANIFEST_HASH_MISMATCH; exit 92; }
+sha256sum -c SHA256SUMS > "$E/source_hashes_before.txt" 2>&1 || { echo SOURCE_HASH_FAIL; exit 93; }
+cat "$E/source_hashes_before.txt"
+echo "python=$(command -v python)"
+env | sort | grep -E '^(PATH|PYTHONPATH|LD_LIBRARY_PATH|LD_PRELOAD|NCCL_|FI_|CCL_|ZE_|CUDA_|MPIR_|OMP_|TORCH_|PYTHONNOUSERSITE)=' > "$E/effective_env.txt"
+module -t list > "$E/modules.txt" 2>&1
+ph NODE_TOPO
+timeout -k 5 60 mpiexec --hosts "$HOSTS" -n 2 -ppn 1 bash -c 'echo "=== $(hostname)"; nvidia-smi -L; nvidia-smi --query-gpu=index,pci.bus_id,uuid,name,memory.total --format=csv; nvidia-smi topo -m' > "$E/node_topo.txt" 2>&1; echo topo_rc=$?
+
+if python -c "import pytest" 2>/dev/null; then ph PYTEST; (cd "$SRC" && timeout 300 python -m pytest -q -p no:cacheprovider test_metrics.py test_workload.py) > "$E/pytest.log" 2>&1; echo "pytest_rc=$?" | tee -a "$E/pytest.log"; else echo pytest_absent_in_selected_env | tee "$E/pytest.log"; fi
+L=(timeout -k 15 600 mpiexec --hosts "$HOSTS" -n 8 -ppn 4 --cpu-bind none)
+RC=0; export DEVICE
+for REP in 1 2 3; do
+  RUN=$JOBRUN/repeat$REP; export RUN; mkdir -p "$RUN"
+  [ "$DEVICE" = cuda ] && export NCCL_DEBUG_FILE=$RUN/nccl.%h.%p.log
+  ph PROBE_GATE_REPEAT$REP
+  timeout -k 10 180 mpiexec --hosts "$HOSTS" -n 8 -ppn 4 --cpu-bind none python -u $B/probe_8rank.py $DEVICE "$RUN/mapping.json" > "$RUN/probe_gate.log" 2>&1; G=$?
+  grep -E 'GATE|MAP' "$RUN/probe_gate.log"; echo "repeat$REP gate_rc=$G" | tee -a "$E/repeat_rc.txt"
+  if [ $G -ne 0 ]; then RC=96; echo "GATE FAILED repeat$REP; matrix skipped"; continue; fi
+  env | sort | grep -E '^(NCCL_|FI_|CCL_|ZE_|CUDA_|TORCH_|LD_PRELOAD|OMP_)' > "$RUN/effective_env_matrix.txt"
+  ph MATRIX_REPEAT$REP
+  bash "$SRC/run_matrix.sh" "${L[@]}"; R=$?
+  echo "repeat$REP matrix_rc=$R" | tee -a "$E/repeat_rc.txt"; [ $R -ne 0 ] && RC=$R
+done
+ph POST; echo "job_rc=$RC" | tee "$E/run_matrix_rc.txt"
+cd "$SRC"; sha256sum -c SHA256SUMS > "$E/source_hashes_after.txt" 2>&1; echo "source_after_rc=$?" >> "$E/source_hashes_after.txt"
+cp -p "$SRC/READY" "$E/READY"
+(cd "$JOBRUN" && find . -type f ! -name RUN_SHA256SUMS ! -path ./evidence/job_console.log -print0 | sort -z | xargs -0 sha256sum > RUN_SHA256SUMS)
+ph END; exit $RC

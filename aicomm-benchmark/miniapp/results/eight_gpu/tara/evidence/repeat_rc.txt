@@ -1,0 +1,9 @@
+repeat1 gate_rc=0
+repeat1 matrix_rc=0
+repeat1 stack_dumps=0
+repeat2 gate_rc=0
+repeat2 matrix_rc=0
+repeat2 stack_dumps=0
+repeat3 gate_rc=0
+repeat3 matrix_rc=0
+repeat3 stack_dumps=0

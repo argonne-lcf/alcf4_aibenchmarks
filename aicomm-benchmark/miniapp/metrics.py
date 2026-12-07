@@ -68,7 +68,7 @@ def compact_matrix(directory):
     import csv
     from pathlib import Path
     rows = []
-    for config, section in [('tp2', 'TP'), ('sp2', 'SP'), ('ulysses2', 'Ulysses_SP'), ('dp2', 'DP_gradient_sync')]:
+    for config, section in [('tp8', 'TP'), ('sp8', 'SP'), ('ulysses8', 'Ulysses_SP'), ('dp8', 'DP_gradient_sync')]:
         if (Path(directory) / config / 'RUNNING').exists():
             raise ValueError(f'incomplete run: {config}')
         with (Path(directory) / config / 'results_summary.csv').open() as f:
@@ -77,7 +77,7 @@ def compact_matrix(directory):
         if len(matches) != 1:
             raise ValueError(f'expected exactly one {section} summary')
         rows.extend(matches)
-        if config == 'dp2':
+        if config == 'dp8':
             whole = [r for r in records if r['section'] == 'whole_step']
             if len(whole) != 1:
                 raise ValueError('missing DP whole step summary')

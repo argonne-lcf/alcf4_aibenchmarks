@@ -1,6 +1,0 @@
-{
-  "clean_evidence": "/mnt/shared/executions/miniapp-metrics-clean-evidence-20261207T192106Z",
-  "manifest_sha256": "c1c8f48c465e6ded2358f16bdfba2c4ed63ef5c289fba4481d5e1a62f7af72b4",
-  "aggregation": "latency mean of three repeat means; sample SD of three repeat means; bandwidth pooled equal-iteration total algorithm bytes / total critical section time (not arithmetic mean of rates)",
-  "superseded_debug_evidence": "/mnt/shared/executions/miniapp-metrics-evidence-20261207T191641Z"
-}

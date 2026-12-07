@@ -1,3 +1,0 @@
-repeat1 rc=0
-repeat2 rc=0
-repeat3 rc=0

@@ -51,7 +51,7 @@ def test_matched_matrix_compacts_to_exactly_five_rows(tmp_path):
     metrics = load_metrics()
     assert hasattr(metrics, 'compact_matrix'), 'five-section matrix summary missing'
     import csv
-    for config, section in [('tp2', 'TP'), ('sp2', 'SP'), ('ulysses2', 'Ulysses_SP'), ('dp2', 'DP_gradient_sync')]:
+    for config, section in [('tp8', 'TP'), ('sp8', 'SP'), ('ulysses8', 'Ulysses_SP'), ('dp8', 'DP_gradient_sync')]:
         directory = tmp_path / config
         directory.mkdir()
         with (directory / 'results_summary.csv').open('w', newline='') as f:
@@ -61,11 +61,11 @@ def test_matched_matrix_compacts_to_exactly_five_rows(tmp_path):
                              dict(configuration=config, section='whole_step', latency_mean_ms=2)])
     rows = metrics.compact_matrix(tmp_path)
     assert [r['section'] for r in rows] == ['TP', 'SP', 'Ulysses_SP', 'DP_gradient_sync', 'DP_overall']
-    (tmp_path / 'sp2' / 'RUNNING').write_text('incomplete')
+    (tmp_path / 'sp8' / 'RUNNING').write_text('incomplete')
     with pytest.raises(ValueError, match='incomplete'):
         metrics.compact_matrix(tmp_path)
-    (tmp_path / 'sp2' / 'RUNNING').unlink()
-    (tmp_path / 'sp2' / 'results_summary.csv').unlink()
+    (tmp_path / 'sp8' / 'RUNNING').unlink()
+    (tmp_path / 'sp8' / 'results_summary.csv').unlink()
     with pytest.raises(FileNotFoundError):
         metrics.compact_matrix(tmp_path)
 
@@ -100,7 +100,7 @@ def test_summary_max_of_rank_sums_not_sum_of_operation_maxima():
                                                     [0, 1], [8], [8], 4, elapsed))
         records.append(dict(kind='step', section='whole_step', rank=rank, iteration=0,
                             elapsed_ns=1000 + rank * 100))
-    summary = metrics.summarize(records, 2, 1, {'TP': 2}, 'tp2')
+    summary = metrics.summarize(records, 2, 1, {'TP': 2}, 'tp8')
     assert len(summary) == 2
     tp, step = summary
     assert tp['section'] == 'TP'
@@ -110,11 +110,11 @@ def test_summary_max_of_rank_sums_not_sum_of_operation_maxima():
     assert step['latency_mean_ms'] == .0011
     assert step['algorithm_GB_s'] is None
     with pytest.raises(ValueError, match='samples'):
-        metrics.summarize(records[:-1], 2, 1, {'TP': 2}, 'tp2')
+        metrics.summarize(records[:-1], 2, 1, {'TP': 2}, 'tp8')
     with pytest.raises(ValueError, match='positive'):
         broken = [dict(r) for r in records]
         broken[-1]['elapsed_ns'] = float('nan')
-        metrics.summarize(broken, 2, 1, {'TP': 2}, 'tp2')
+        metrics.summarize(broken, 2, 1, {'TP': 2}, 'tp8')
 
 
 

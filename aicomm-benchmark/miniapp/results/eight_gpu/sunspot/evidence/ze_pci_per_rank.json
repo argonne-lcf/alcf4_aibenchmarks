@@ -1,0 +1,198 @@
+{
+ "status": "PASS",
+ "fails": [],
+ "ranks": [
+  {
+   "rank": 0,
+   "host": "x1921c3s0b0n0",
+   "local_rank": "0",
+   "ZE_AFFINITY_MASK": "0.0",
+   "ZE_FLAT_DEVICE_HIERARCHY": "COMPOSITE",
+   "devices": [
+    {
+     "props_rc": 0,
+     "pci_rc": 0,
+     "name": "Intel(R) Data Center GPU Max 1550",
+     "deviceId": "0xbd6",
+     "flags": 0,
+     "is_subdevice": false,
+     "subdeviceId": 0,
+     "numSlices": 1,
+     "uuid": "607f2835-982b-28c2-0000-000000000001",
+     "bdf": "0000:18:00.0",
+     "pcie_gen": 5,
+     "pcie_width": 16,
+     "num_subdevices": 0
+    }
+   ]
+  },
+  {
+   "rank": 1,
+   "host": "x1921c3s0b0n0",
+   "local_rank": "1",
+   "ZE_AFFINITY_MASK": "1.0",
+   "ZE_FLAT_DEVICE_HIERARCHY": "COMPOSITE",
+   "devices": [
+    {
+     "props_rc": 0,
+     "pci_rc": 0,
+     "name": "Intel(R) Data Center GPU Max 1550",
+     "deviceId": "0xbd6",
+     "flags": 0,
+     "is_subdevice": false,
+     "subdeviceId": 0,
+     "numSlices": 1,
+     "uuid": "43560c7e-f17f-f6a8-0000-000000000001",
+     "bdf": "0000:42:00.0",
+     "pcie_gen": 5,
+     "pcie_width": 16,
+     "num_subdevices": 0
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "host": "x1921c3s0b0n0",
+   "local_rank": "2",
+   "ZE_AFFINITY_MASK": "2.0",
+   "ZE_FLAT_DEVICE_HIERARCHY": "COMPOSITE",
+   "devices": [
+    {
+     "props_rc": 0,
+     "pci_rc": 0,
+     "name": "Intel(R) Data Center GPU Max 1550",
+     "deviceId": "0xbd6",
+     "flags": 0,
+     "is_subdevice": false,
+     "subdeviceId": 0,
+     "numSlices": 1,
+     "uuid": "2a247df1-13ca-2e09-0000-000000000001",
+     "bdf": "0000:6c:00.0",
+     "pcie_gen": 5,
+     "pcie_width": 16,
+     "num_subdevices": 0
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "host": "x1921c3s0b0n0",
+   "local_rank": "3",
+   "ZE_AFFINITY_MASK": "3.0",
+   "ZE_FLAT_DEVICE_HIERARCHY": "COMPOSITE",
+   "devices": [
+    {
+     "props_rc": 0,
+     "pci_rc": 0,
+     "name": "Intel(R) Data Center GPU Max 1550",
+     "deviceId": "0xbd6",
+     "flags": 0,
+     "is_subdevice": false,
+     "subdeviceId": 0,
+     "numSlices": 1,
+     "uuid": "d271848c-3135-43b2-0000-000000000001",
+     "bdf": "0001:18:00.0",
+     "pcie_gen": 5,
+     "pcie_width": 16,
+     "num_subdevices": 0
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "host": "x1921c3s4b0n0",
+   "local_rank": "0",
+   "ZE_AFFINITY_MASK": "0.0",
+   "ZE_FLAT_DEVICE_HIERARCHY": "COMPOSITE",
+   "devices": [
+    {
+     "props_rc": 0,
+     "pci_rc": 0,
+     "name": "Intel(R) Data Center GPU Max 1550",
+     "deviceId": "0xbd6",
+     "flags": 0,
+     "is_subdevice": false,
+     "subdeviceId": 0,
+     "numSlices": 1,
+     "uuid": "be8aba35-f4c4-c168-0000-000000000001",
+     "bdf": "0000:18:00.0",
+     "pcie_gen": 5,
+     "pcie_width": 16,
+     "num_subdevices": 0
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "host": "x1921c3s4b0n0",
+   "local_rank": "1",
+   "ZE_AFFINITY_MASK": "1.0",
+   "ZE_FLAT_DEVICE_HIERARCHY": "COMPOSITE",
+   "devices": [
+    {
+     "props_rc": 0,
+     "pci_rc": 0,
+     "name": "Intel(R) Data Center GPU Max 1550",
+     "deviceId": "0xbd6",
+     "flags": 0,
+     "is_subdevice": false,
+     "subdeviceId": 0,
+     "numSlices": 1,
+     "uuid": "788cf31f-976d-aabc-0000-000000000001",
+     "bdf": "0000:42:00.0",
+     "pcie_gen": 5,
+     "pcie_width": 16,
+     "num_subdevices": 0
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "host": "x1921c3s4b0n0",
+   "local_rank": "2",
+   "ZE_AFFINITY_MASK": "2.0",
+   "ZE_FLAT_DEVICE_HIERARCHY": "COMPOSITE",
+   "devices": [
+    {
+     "props_rc": 0,
+     "pci_rc": 0,
+     "name": "Intel(R) Data Center GPU Max 1550",
+     "deviceId": "0xbd6",
+     "flags": 0,
+     "is_subdevice": false,
+     "subdeviceId": 0,
+     "numSlices": 1,
+     "uuid": "64f2dfbb-c49f-3abf-0000-000000000001",
+     "bdf": "0000:6c:00.0",
+     "pcie_gen": 5,
+     "pcie_width": 16,
+     "num_subdevices": 0
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "host": "x1921c3s4b0n0",
+   "local_rank": "3",
+   "ZE_AFFINITY_MASK": "3.0",
+   "ZE_FLAT_DEVICE_HIERARCHY": "COMPOSITE",
+   "devices": [
+    {
+     "props_rc": 0,
+     "pci_rc": 0,
+     "name": "Intel(R) Data Center GPU Max 1550",
+     "deviceId": "0xbd6",
+     "flags": 0,
+     "is_subdevice": false,
+     "subdeviceId": 0,
+     "numSlices": 1,
+     "uuid": "482df07e-96ff-30f8-0000-000000000001",
+     "bdf": "0001:18:00.0",
+     "pcie_gen": 5,
+     "pcie_width": 16,
+     "num_subdevices": 0
+    }
+   ]
+  }
+ ]
+}
