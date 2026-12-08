@@ -1,0 +1,105 @@
+PHASE START utc=2026-12-07T23:18:56Z
+jobid=12486976.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov
+PHASE VERIFY_BEFORE utc=2026-12-07T23:18:57Z
+REQUEST.md: OK
+transfer_expanded.py: OK
+python=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/bin/python
+/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/library.py:505: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::topk(Tensor self, SymInt k, int dim=-1, bool largest=True, bool sorted=True) -> (Tensor values, Tensor indices)
+    registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: XPU
+  previous kernel: registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterCPU_1.cpp:9289
+       new kernel: registered at /opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/__init__.py:3095 (Triggered internally at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+torch 2.13.0a0+gitcf30153 mpi4py 4.1.2
+node0=x1922c6s3b0n0-hsn0.hsn.cm.sunspot.alcf.anl.gov node1=x1922c6s5b0n0-hsn0.hsn.cm.sunspot.alcf.anl.gov
+PHASE TOPOLOGY utc=2026-12-07T23:18:59Z
+topo_rc=0
+NODEPROBE x1922c6s3b0n0 gpu0 82a1756cfd7433170000000000000001 0000:18:00.0 numa 0 cpu 1
+NODEPROBE x1922c6s5b0n0 gpu0 87c45371d93b479c0000000000000001 0000:18:00.0 numa 0 cpu 1
+short node0=x1922c6s3b0n0 node1=x1922c6s5b0n0
+LOCAL_D2D src node0 idx0 uuid=82a1756cfd7433170000000000000001 bdf=0000:18:00.0 | dst node0 idx2 uuid=92ceda6bf32a2ad30000000000000001 bdf=0000:42:00.0
+NETWORK src x1922c6s3b0n0 GPU0 uuid=82a1756cfd7433170000000000000001 bdf=0000:18:00.0 numa=0 cpu=1 | dst x1922c6s5b0n0 GPU0 uuid=87c45371d93b479c0000000000000001 bdf=0000:18:00.0 numa=0 cpu=1
+TOPOLOGY_GATE PASS
+CPU0=1 CPU1=1
+PHASE RUN network_d2d_staged_unidirectional r1 utc=2026-12-07T23:19:02Z
+network_d2d_staged_unidirectional r1 rc=0 results_json=yes
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | median | 182.969 ms | 5.87 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=XPU-pinned | median | 19.957 ms | 53.80 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=XPU-pinned | median | 222.871 ms | 4.82 GB/s
+PHASE RUN network_d2d_staged_unidirectional r2 utc=2026-12-07T23:19:10Z
+network_d2d_staged_unidirectional r2 rc=0 results_json=yes
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | median | 182.403 ms | 5.89 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=XPU-pinned | median | 19.937 ms | 53.86 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=XPU-pinned | median | 222.324 ms | 4.83 GB/s
+PHASE RUN network_d2d_staged_unidirectional r3 utc=2026-12-07T23:19:19Z
+network_d2d_staged_unidirectional r3 rc=0 results_json=yes
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | median | 182.116 ms | 5.90 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=XPU-pinned | median | 19.952 ms | 53.82 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=XPU-pinned | median | 222.055 ms | 4.84 GB/s
+PHASE RUN network_h2h_unidirectional r1 utc=2026-12-07T23:19:28Z
+network_h2h_unidirectional r1 rc=0 results_json=yes
+MEDIANS: five measured iterations; two warmups excluded
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | median | 181.904 ms | 5.90 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=XPU-pinned | median | 181.908 ms | 5.90 GB/s
+PHASE RUN network_h2h_unidirectional r2 utc=2026-12-07T23:19:40Z
+network_h2h_unidirectional r2 rc=0 results_json=yes
+MEDIANS: five measured iterations; two warmups excluded
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | median | 182.064 ms | 5.90 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=XPU-pinned | median | 182.068 ms | 5.90 GB/s
+PHASE RUN network_h2h_unidirectional r3 utc=2026-12-07T23:19:53Z
+network_h2h_unidirectional r3 rc=0 results_json=yes
+MEDIANS: five measured iterations; two warmups excluded
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=XPU-pinned | median | 182.576 ms | 5.88 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=XPU-pinned | median | 182.580 ms | 5.88 GB/s
+PHASE RUN local0_h2d_unidirectional r1 utc=2026-12-07T23:20:05Z
+local0_h2d_unidirectional r1 rc=0 results_json=yes
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> xpu:0 | host=XPU-pinned | timed iteration=24 | 19.765 ms | 54.33 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> xpu:0 | host=XPU-pinned | median | 19.761 ms | 54.34 GB/s
+Median: 19.761 ms | 54.34 GB/s | verified
+PHASE RUN local0_h2d_unidirectional r2 utc=2026-12-07T23:20:09Z
+local0_h2d_unidirectional r2 rc=0 results_json=yes
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> xpu:0 | host=XPU-pinned | timed iteration=24 | 19.735 ms | 54.41 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> xpu:0 | host=XPU-pinned | median | 19.760 ms | 54.34 GB/s
+Median: 19.760 ms | 54.34 GB/s | verified
+PHASE RUN local0_h2d_unidirectional r3 utc=2026-12-07T23:20:14Z
+local0_h2d_unidirectional r3 rc=0 results_json=yes
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> xpu:0 | host=XPU-pinned | timed iteration=24 | 19.763 ms | 54.33 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> xpu:0 | host=XPU-pinned | median | 19.761 ms | 54.34 GB/s
+Median: 19.761 ms | 54.34 GB/s | verified
+PHASE RUN local0_d2h_unidirectional r1 utc=2026-12-07T23:20:19Z
+local0_d2h_unidirectional r1 rc=0 results_json=yes
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=24 | 19.834 ms | 54.14 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | median | 19.845 ms | 54.11 GB/s
+Median: 19.845 ms | 54.11 GB/s | verified
+PHASE RUN local0_d2h_unidirectional r2 utc=2026-12-07T23:20:23Z
+local0_d2h_unidirectional r2 rc=0 results_json=yes
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=24 | 19.811 ms | 54.20 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | median | 19.828 ms | 54.15 GB/s
+Median: 19.828 ms | 54.15 GB/s | verified
+PHASE RUN local0_d2h_unidirectional r3 utc=2026-12-07T23:20:28Z
+local0_d2h_unidirectional r3 rc=0 results_json=yes
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=24 | 19.879 ms | 54.01 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | median | 19.835 ms | 54.13 GB/s
+Median: 19.835 ms | 54.13 GB/s | verified
+PHASE RUN local0_d2d_peer01_unidirectional r1 utc=2026-12-07T23:20:33Z
+local0_d2d_peer01_unidirectional r1 rc=0 results_json=yes
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:2 | host=XPU-pinned | timed iteration=24 | 56.165 ms | 19.12 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:2 | host=XPU-pinned | median | 56.167 ms | 19.12 GB/s
+Median: 56.167 ms | 19.12 GB/s | verified
+PHASE RUN local0_d2d_peer01_unidirectional r2 utc=2026-12-07T23:20:38Z
+local0_d2d_peer01_unidirectional r2 rc=0 results_json=yes
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:2 | host=XPU-pinned | timed iteration=24 | 56.166 ms | 19.12 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:2 | host=XPU-pinned | median | 56.166 ms | 19.12 GB/s
+Median: 56.166 ms | 19.12 GB/s | verified
+PHASE RUN local0_d2d_peer01_unidirectional r3 utc=2026-12-07T23:20:43Z
+local0_d2d_peer01_unidirectional r3 rc=0 results_json=yes
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:2 | host=XPU-pinned | timed iteration=24 | 56.166 ms | 19.12 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> xpu:2 | host=XPU-pinned | median | 56.166 ms | 19.12 GB/s
+Median: 56.166 ms | 19.12 GB/s | verified
+PHASE VERIFY_AFTER utc=2026-12-07T23:20:49Z
+30fed3c7e6b67ca43380c826bc6d0413b2d82c8dd779f0b8cea20b2b323ebc5f  MANIFEST.tsv
+REQUEST.md: OK
+transfer_expanded.py: OK
+PHASE END utc=2026-12-07T23:20:49Z

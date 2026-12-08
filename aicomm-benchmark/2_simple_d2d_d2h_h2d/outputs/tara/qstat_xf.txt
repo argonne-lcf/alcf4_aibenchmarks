@@ -1,0 +1,196 @@
+Job Id: 12043.tara-north-pbs-01.lab.alcf.anl.gov
+    Job_Name = five_tara
+    Job_Owner = kaushikvelusamy@north-asn-01.head.north.tara.alcf.anl.gov
+    resources_used.cpupercent = 23
+    resources_used.cput = 00:00:46
+    resources_used.mem = 2761984kb
+    resources_used.ncpus = 576
+    resources_used.ngpus = 8
+    resources_used.vmem = 119168kb
+    resources_used.walltime = 00:02:15
+    job_state = F
+    queue = workq
+    server = tara-north-pbs-01.lab.alcf.anl.gov
+    Account_Name = tara_deployment
+    Checkpoint = u
+    ctime = Mon Dec  7 23:17:58 2026
+    Error_Path = north-asn-01.head.north.tara.alcf.anl.gov:/home/kaushikvelusam
+	y/five-transfers-20261207T231418Z-9d8d52/five_tara.e12043
+    exec_host = x4818c7s0b0n0/0*288+x4818c7s0b1n0/0*288
+    exec_vnode = (x4818c7s0b0n0:ngpus=4:ncpus=288:mem=872415232kb)+(x4818c7s0b1
+	n0:ngpus=4:ncpus=288:mem=872415232kb)
+    Hold_Types = n
+    Join_Path = oe
+    Keep_Files = doe
+    Mail_Points = a
+    Mail_Users = kvelusamy@anl.gov
+    mtime = Mon Dec  7 23:20:20 2026
+    Output_Path = north-asn-01.head.north.tara.alcf.anl.gov:/home/kaushikvelusa
+	my/five-transfers-20261207T231418Z-9d8d52/five_tara.o12043
+    Priority = 0
+    qtime = Mon Dec  7 23:17:58 2026
+    Rerunable = False
+    Resource_List.backfill_factor = 84600
+    Resource_List.backfill_max = 50
+    Resource_List.base_score = 0
+    Resource_List.enable_backfill = 0
+    Resource_List.enable_fifo = 1
+    Resource_List.enable_wfp = 0
+    Resource_List.fifo_factor = 1800
+    Resource_List.mem = 1664gb
+    Resource_List.ncpus = 576
+    Resource_List.ngpus = 8
+    Resource_List.nodect = 2
+    Resource_List.place = scatter:excl
+    Resource_List.project_priority = 1
+    Resource_List.queue_tags = prod
+    Resource_List.score_boost = 0
+    Resource_List.select = 2:ngpus=4:ncpus=288:mem=832gb
+    Resource_List.total_cpus = 192
+    Resource_List.walltime = 00:20:00
+    Resource_List.wfp_eligible_time_exp = 2
+    Resource_List.wfp_factor = 100000
+    Resource_List.wfp_req_walltime_exp = 3
+    Resource_List.wfp_system_ratio_factor = 1
+    stime = Mon Dec  7 23:18:00 2026
+    obittime = Mon Dec  7 23:20:20 2026
+    session_id = 3928184
+    jobdir = /home/kaushikvelusamy
+    substate = 92
+    Variable_List = PBS_O_HOME=/home/kaushikvelusamy,PBS_O_LANG=en_US.UTF-8,
+	PBS_O_LOGNAME=kaushikvelusamy,
+	PBS_O_PATH=/home/kaushikvelusamy/.local/bin:/home/kaushikvelusamy/bin:
+	/opt/cray/pals/1.8/bin:/opt/cray/pe/mpich/9.1.0/ofi/nvidia/23.3/bin:/op
+	t/cray/pe/mpich/9.1.0/bin:/opt/cray/pe/craype/2.7.36/bin:/opt/nvidia/hp
+	c_sdk/Linux_aarch64/25.9/compilers/extras/qd/bin:/opt/nvidia/hpc_sdk/Li
+	nux_aarch64/25.9/compilers/bin:/opt/cray/pe/perftools/26.03.0/bin:/opt/
+	cray/pe/papi/7.3.0.1/bin:/opt/cray/libfabric/2.3.1/bin:/opt/clmgr/sbin:
+	/opt/clmgr/bin:/opt/sgi/sbin:/opt/sgi/bin:/home/kaushikvelusamy/.local/
+	bin:/usr/local/bin:/usr/bin:/bin:/opt/c3/bin:/usr/lib/mit/bin:/usr/lib/
+	mit/sbin:/opt/pbs/bin:/usr/diags/scripts:/usr/diags/bin/non-mpi:/usr/di
+	ags/bin/nvidia:/opt/cray/pe/bin,
+	PBS_O_MAIL=/var/spool/mail/kaushikvelusamy,PBS_O_SHELL=/bin/bash,
+	PBS_O_INTERACTIVE_AUTH_METHOD=resvport,
+	PBS_O_HOST=north-asn-01.head.north.tara.alcf.anl.gov,
+	PBS_O_WORKDIR=/home/kaushikvelusamy/five-transfers-20261207T231418Z-9d
+	8d52,PBS_O_SYSTEM=Linux,PBS_O_QUEUE=workq,
+	PBS_HOOK_RESOURCES=eJxdUO1uwyAMfCWSpikD8SwIqBOxkUDBUdO3n6FDlcYvfGfdh61
+	xP4sPQS/GYcyKTzNj0nZ0M6e61rmALi5mUEzCbmwA3Xc+yOKXqIY+PZdEVMW69sBJeoNNDf
+	M8rVbuLh1FXW+z3Nf643KPd3CoRpmCcaCKM4iQBZwuyJTjN5E6ZR+zxxc5PQ44QKNZiyL2L
+	ltCbWMsSNYFQhMTb/VJvP1GzkUNwS8jZcCIJuhGDF+jfJoQ0G9Uk4mRCcpLNTQEv/raqVIa
+	zkQJK957sfoakuGhu0ZbvDS4vArCprNB/7nGX/x/JX4B/nqRlA==
+    euser = kaushikvelusamy
+    egroup = users
+    comment = Job run at Mon Dec 07 at 23:18 on (x4818c7s0b0n0:ngpus=4:ncpus=28
+	8:mem=872415232kb)+(x4818c7s0b1n0:ngpus=4:ncpus=288:mem=872415232kb) an
+	d finished
+    etime = Mon Dec  7 23:17:58 2026
+    umask = 22
+    run_count = 1
+    eligible_time = 00:00:05
+    Stageout_status = 1
+    Exit_status = 0
+    Submit_arguments = job_tara.pbs
+    history_timestamp = 1796685620
+    project = _pbs_project_default
+    Submit_Host = north-asn-01.head.north.tara.alcf.anl.gov
+
+Job Id: 12042.tara-north-pbs-01.lab.alcf.anl.gov
+    Job_Name = five_tara
+    Job_Owner = kaushikvelusamy@north-asn-01.head.north.tara.alcf.anl.gov
+    resources_used.cpupercent = 10
+    resources_used.cput = 00:00:01
+    resources_used.mem = 516096kb
+    resources_used.ncpus = 576
+    resources_used.ngpus = 8
+    resources_used.vmem = 119168kb
+    resources_used.walltime = 00:00:50
+    job_state = F
+    queue = workq
+    server = tara-north-pbs-01.lab.alcf.anl.gov
+    Account_Name = tara_deployment
+    Checkpoint = u
+    ctime = Mon Dec  7 23:16:10 2026
+    Error_Path = north-asn-01.head.north.tara.alcf.anl.gov:/home/kaushikvelusam
+	y/five-transfers-20261207T231418Z-9d8d52/five_tara.e12042
+    exec_host = x4818c7s0b0n0/0*288+x4818c7s0b1n0/0*288
+    exec_vnode = (x4818c7s0b0n0:ngpus=4:ncpus=288:mem=872415232kb)+(x4818c7s0b1
+	n0:ngpus=4:ncpus=288:mem=872415232kb)
+    Hold_Types = n
+    Join_Path = oe
+    Keep_Files = doe
+    Mail_Points = a
+    Mail_Users = kvelusamy@anl.gov
+    mtime = Mon Dec  7 23:17:07 2026
+    Output_Path = north-asn-01.head.north.tara.alcf.anl.gov:/home/kaushikvelusa
+	my/five-transfers-20261207T231418Z-9d8d52/five_tara.o12042
+    Priority = 0
+    qtime = Mon Dec  7 23:16:10 2026
+    Rerunable = False
+    Resource_List.backfill_factor = 84600
+    Resource_List.backfill_max = 50
+    Resource_List.base_score = 0
+    Resource_List.enable_backfill = 0
+    Resource_List.enable_fifo = 1
+    Resource_List.enable_wfp = 0
+    Resource_List.fifo_factor = 1800
+    Resource_List.mem = 1664gb
+    Resource_List.ncpus = 576
+    Resource_List.ngpus = 8
+    Resource_List.nodect = 2
+    Resource_List.place = scatter:excl
+    Resource_List.project_priority = 1
+    Resource_List.queue_tags = prod
+    Resource_List.score_boost = 0
+    Resource_List.select = 2:ngpus=4:ncpus=288:mem=832gb
+    Resource_List.total_cpus = 192
+    Resource_List.walltime = 00:20:00
+    Resource_List.wfp_eligible_time_exp = 2
+    Resource_List.wfp_factor = 100000
+    Resource_List.wfp_req_walltime_exp = 3
+    Resource_List.wfp_system_ratio_factor = 1
+    stime = Mon Dec  7 23:16:10 2026
+    obittime = Mon Dec  7 23:17:07 2026
+    session_id = 3927138
+    jobdir = /home/kaushikvelusamy
+    substate = 93
+    Variable_List = PBS_O_HOME=/home/kaushikvelusamy,PBS_O_LANG=en_US.UTF-8,
+	PBS_O_LOGNAME=kaushikvelusamy,
+	PBS_O_PATH=/home/kaushikvelusamy/.local/bin:/home/kaushikvelusamy/bin:
+	/opt/cray/pals/1.8/bin:/opt/cray/pe/mpich/9.1.0/ofi/nvidia/23.3/bin:/op
+	t/cray/pe/mpich/9.1.0/bin:/opt/cray/pe/craype/2.7.36/bin:/opt/nvidia/hp
+	c_sdk/Linux_aarch64/25.9/compilers/extras/qd/bin:/opt/nvidia/hpc_sdk/Li
+	nux_aarch64/25.9/compilers/bin:/opt/cray/pe/perftools/26.03.0/bin:/opt/
+	cray/pe/papi/7.3.0.1/bin:/opt/cray/libfabric/2.3.1/bin:/opt/clmgr/sbin:
+	/opt/clmgr/bin:/opt/sgi/sbin:/opt/sgi/bin:/home/kaushikvelusamy/.local/
+	bin:/usr/local/bin:/usr/bin:/bin:/opt/c3/bin:/usr/lib/mit/bin:/usr/lib/
+	mit/sbin:/opt/pbs/bin:/usr/diags/scripts:/usr/diags/bin/non-mpi:/usr/di
+	ags/bin/nvidia:/opt/cray/pe/bin,
+	PBS_O_MAIL=/var/spool/mail/kaushikvelusamy,PBS_O_SHELL=/bin/bash,
+	PBS_O_INTERACTIVE_AUTH_METHOD=resvport,
+	PBS_O_HOST=north-asn-01.head.north.tara.alcf.anl.gov,
+	PBS_O_WORKDIR=/home/kaushikvelusamy/five-transfers-20261207T231418Z-9d
+	8d52,PBS_O_SYSTEM=Linux,PBS_O_QUEUE=workq,
+	PBS_HOOK_RESOURCES=eJxdUO1uwyAMfCWSpikD8SwIqBOxkUDBUdO3n6FDlcYvfGfdh61
+	xP4sPQS/GYcyKTzNj0nZ0M6e61rmALi5mUEzCbmwA3Xc+yOKXqIY+PZdEVMW69sBJeoNNDf
+	M8rVbuLh1FXW+z3Nf643KPd3CoRpmCcaCKM4iQBZwuyJTjN5E6ZR+zxxc5PQ44QKNZiyL2L
+	ltCbWMsSNYFQhMTb/VJvP1GzkUNwS8jZcCIJuhGDF+jfJoQ0G9Uk4mRCcpLNTQEv/raqVIa
+	zkQJK957sfoakuGhu0ZbvDS4vArCprNB/7nGX/x/JX4B/nqRlA==,
+	PBS_NODEFILE=/var/spool/pbs/aux/12042.tara-north-pbs-01.lab.alcf.anl.g
+	ov
+    euser = kaushikvelusamy
+    egroup = users
+    comment = Job run at Mon Dec 07 at 23:16 on (x4818c7s0b0n0:ngpus=4:ncpus=28
+	8:mem=872415232kb)+(x4818c7s0b1n0:ngpus=4:ncpus=288:mem=872415232kb) an
+	d failed
+    etime = Mon Dec  7 23:16:10 2026
+    umask = 22
+    run_count = 1
+    eligible_time = 00:00:04
+    Stageout_status = 1
+    Exit_status = 97
+    Submit_arguments = job_tara.pbs
+    history_timestamp = 1796685427
+    project = _pbs_project_default
+    Submit_Host = north-asn-01.head.north.tara.alcf.anl.gov
+

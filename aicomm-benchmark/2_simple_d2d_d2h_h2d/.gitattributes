@@ -1,0 +1,2 @@
+# Raw evidence preserves original line endings and whitespace.
+outputs/** -text -whitespace

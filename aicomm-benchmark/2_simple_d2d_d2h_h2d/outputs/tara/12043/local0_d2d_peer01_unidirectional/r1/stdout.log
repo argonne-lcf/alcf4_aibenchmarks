@@ -1,0 +1,33 @@
+x4818c7s0b0n0:cuda:0 -> x4818c7s0b0n0:cuda:1 | 1 GiB
+CPU affinity: source [1], destination [1]
+RUN CONFIG: {"accelerator_backend": "cuda", "source_host_id": 0, "source_host_name": "x4818c7s0b0n0", "source_cpu_id": 1, "source_cpu_affinity": [1], "source_gpu_id": 0, "destination_host_id": 0, "destination_host_name": "x4818c7s0b0n0", "destination_cpu_id": null, "destination_cpu_affinity": [1], "destination_gpu_id": 1, "source_device": "x4818c7s0b0n0:cuda:0", "destination_device": "x4818c7s0b0n0:cuda:1", "direction": "unidirectional", "host_memory": "pinned", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "physical link unknown", "overlap_verified": false}
+
+=== Host memory: pinned ===
+Iteration   Copy (ms)   Bandwidth (GB/s)
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=0 | 258.225 ms | 4.16 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=1 | 8.154 ms | 131.68 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=2 | 8.106 ms | 132.47 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=3 | 8.099 ms | 132.58 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=4 | 8.109 ms | 132.41 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=5 | 8.100 ms | 132.56 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=6 | 8.099 ms | 132.58 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=7 | 8.098 ms | 132.60 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=8 | 8.101 ms | 132.54 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=9 | 8.095 ms | 132.64 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=10 | 8.097 ms | 132.61 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=11 | 8.096 ms | 132.63 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=12 | 8.102 ms | 132.53 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=13 | 8.099 ms | 132.59 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=14 | 8.102 ms | 132.52 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=15 | 8.100 ms | 132.57 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=16 | 8.100 ms | 132.57 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=17 | 8.099 ms | 132.58 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=18 | 8.093 ms | 132.67 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=19 | 8.100 ms | 132.57 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=20 | 8.100 ms | 132.56 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=21 | 8.098 ms | 132.59 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=22 | 8.097 ms | 132.60 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=23 | 8.094 ms | 132.66 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=24 | 8.099 ms | 132.57 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | median | 8.099 ms | 132.58 GB/s
+Median: 8.099 ms | 132.58 GB/s | verified

@@ -1,0 +1,43 @@
+{
+ "host": "x4818c7s0b0n0",
+ "backend": "cuda",
+ "allowed_cpus_count": 288,
+ "gpus": [
+  {
+   "index": 0,
+   "uuid": "GPU-3cece172-833e-b97d-7b3b-62f90a0a68e0",
+   "bdf": "0009:01:00.0",
+   "serial": "1654125043016",
+   "numa_node": 0,
+   "local_cpulist": "0-71"
+  },
+  {
+   "index": 1,
+   "uuid": "GPU-17318d02-52b5-1fcb-2de6-ccf7d5a76932",
+   "bdf": "0019:01:00.0",
+   "serial": "1654125042772",
+   "numa_node": 1,
+   "local_cpulist": "72-143"
+  },
+  {
+   "index": 2,
+   "uuid": "GPU-6b8af93f-1d18-3f31-c3d4-b57e9561d06a",
+   "bdf": "0029:01:00.0",
+   "serial": "1654025124051",
+   "numa_node": 2,
+   "local_cpulist": "144-215"
+  },
+  {
+   "index": 3,
+   "uuid": "GPU-31b46bac-22db-9bf2-e33a-5bccfc4970f7",
+   "bdf": "0039:01:00.0",
+   "serial": "1654025124095",
+   "numa_node": 3,
+   "local_cpulist": "216-287"
+  }
+ ],
+ "gpu0_numa": 0,
+ "gpu0_local_cpulist": "0-71",
+ "chosen_cpu": 1,
+ "choice_rule": "lowest CPU in GPU0 PCI local_cpulist that is in process affinity, excluding CPU0"
+}

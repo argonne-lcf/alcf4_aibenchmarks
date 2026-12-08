@@ -1,0 +1,41 @@
+/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/library.py:505: UserWarning: Warning only once for all operators,  other operators may also be overridden.
+  Overriding a previously registered kernel for the same operator and the same dispatch key
+  operator: aten::topk(Tensor self, SymInt k, int dim=-1, bool largest=True, bool sorted=True) -> (Tensor values, Tensor indices)
+    registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterSchema.cpp:6
+  dispatch key: XPU
+  previous kernel: registered at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/build/aten/src/ATen/RegisterCPU_1.cpp:9289
+       new kernel: registered at /opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib/python3.12/site-packages/torch/__init__.py:3095 (Triggered internally at /lus/tegu/projects/datasets/software/26.181.0/wheelforge/repositories/pytorch_2.13.0_patched_08_02_2026/pytorch/aten/src/ATen/core/dispatch/OperatorEntry.cpp:208.)
+  self.m.impl(
+x1922c6s3b0n0:xpu:0 -> x1922c6s3b0n0:cpu | 1 GiB
+CPU affinity: source [1], destination [1]
+RUN CONFIG: {"accelerator_backend": "xpu", "source_host_id": 0, "source_host_name": "x1922c6s3b0n0", "source_cpu_id": 1, "source_cpu_affinity": [1], "source_gpu_id": 0, "destination_host_id": 0, "destination_host_name": "x1922c6s3b0n0", "destination_cpu_id": null, "destination_cpu_affinity": [1], "destination_gpu_id": null, "source_device": "x1922c6s3b0n0:xpu:0", "destination_device": "x1922c6s3b0n0:cpu", "direction": "unidirectional", "host_memory": "pinned", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "physical link unknown", "overlap_verified": false}
+
+=== Host memory: pinned ===
+Iteration   Copy (ms)   Bandwidth (GB/s)
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=0 | 20.233 ms | 53.07 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=1 | 19.905 ms | 53.94 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=2 | 19.861 ms | 54.06 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=3 | 19.841 ms | 54.12 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=4 | 19.848 ms | 54.10 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=5 | 19.838 ms | 54.12 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=6 | 19.827 ms | 54.16 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=7 | 19.848 ms | 54.10 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=8 | 19.823 ms | 54.17 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=9 | 19.857 ms | 54.07 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=10 | 19.827 ms | 54.16 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=11 | 19.857 ms | 54.07 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=12 | 19.835 ms | 54.13 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=13 | 19.830 ms | 54.15 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=14 | 19.862 ms | 54.06 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=15 | 19.859 ms | 54.07 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=16 | 19.829 ms | 54.15 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=17 | 19.868 ms | 54.04 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=18 | 19.847 ms | 54.10 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=19 | 19.834 ms | 54.14 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=20 | 19.835 ms | 54.13 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=21 | 19.814 ms | 54.19 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=22 | 19.825 ms | 54.16 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=23 | 19.817 ms | 54.18 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | timed iteration=24 | 19.879 ms | 54.01 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | xpu:0 -> cpu | host=XPU-pinned | median | 19.835 ms | 54.13 GB/s
+Median: 19.835 ms | 54.13 GB/s | verified

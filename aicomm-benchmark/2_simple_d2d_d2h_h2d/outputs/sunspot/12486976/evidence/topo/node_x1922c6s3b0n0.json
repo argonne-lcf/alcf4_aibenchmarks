@@ -1,0 +1,119 @@
+{
+ "host": "x1922c6s3b0n0",
+ "backend": "xpu",
+ "allowed_cpus_count": 204,
+ "gpus": [
+  {
+   "index": 0,
+   "uuid": "82a1756cfd7433170000000000000001",
+   "bdf": "0000:18:00.0",
+   "tile": 0,
+   "card_uuid_prefix": "82a1756cfd743317",
+   "numa_node": 0,
+   "local_cpulist": "0-51,104-155"
+  },
+  {
+   "index": 1,
+   "uuid": "82a1756cfd7433170000000000000002",
+   "bdf": "0000:18:00.0",
+   "tile": 1,
+   "card_uuid_prefix": "82a1756cfd743317",
+   "numa_node": 0,
+   "local_cpulist": "0-51,104-155"
+  },
+  {
+   "index": 2,
+   "uuid": "92ceda6bf32a2ad30000000000000001",
+   "bdf": "0000:42:00.0",
+   "tile": 0,
+   "card_uuid_prefix": "92ceda6bf32a2ad3",
+   "numa_node": 0,
+   "local_cpulist": "0-51,104-155"
+  },
+  {
+   "index": 3,
+   "uuid": "92ceda6bf32a2ad30000000000000002",
+   "bdf": "0000:42:00.0",
+   "tile": 1,
+   "card_uuid_prefix": "92ceda6bf32a2ad3",
+   "numa_node": 0,
+   "local_cpulist": "0-51,104-155"
+  },
+  {
+   "index": 4,
+   "uuid": "597b0daaa24e7f270000000000000001",
+   "bdf": "0000:6c:00.0",
+   "tile": 0,
+   "card_uuid_prefix": "597b0daaa24e7f27",
+   "numa_node": 0,
+   "local_cpulist": "0-51,104-155"
+  },
+  {
+   "index": 5,
+   "uuid": "597b0daaa24e7f270000000000000002",
+   "bdf": "0000:6c:00.0",
+   "tile": 1,
+   "card_uuid_prefix": "597b0daaa24e7f27",
+   "numa_node": 0,
+   "local_cpulist": "0-51,104-155"
+  },
+  {
+   "index": 6,
+   "uuid": "d70ea8c11684b3e60000000000000001",
+   "bdf": "0001:18:00.0",
+   "tile": 0,
+   "card_uuid_prefix": "d70ea8c11684b3e6",
+   "numa_node": 1,
+   "local_cpulist": "52-103,156-207"
+  },
+  {
+   "index": 7,
+   "uuid": "d70ea8c11684b3e60000000000000002",
+   "bdf": "0001:18:00.0",
+   "tile": 1,
+   "card_uuid_prefix": "d70ea8c11684b3e6",
+   "numa_node": 1,
+   "local_cpulist": "52-103,156-207"
+  },
+  {
+   "index": 8,
+   "uuid": "4c874607ea0e47740000000000000001",
+   "bdf": "0001:42:00.0",
+   "tile": 0,
+   "card_uuid_prefix": "4c874607ea0e4774",
+   "numa_node": 1,
+   "local_cpulist": "52-103,156-207"
+  },
+  {
+   "index": 9,
+   "uuid": "4c874607ea0e47740000000000000002",
+   "bdf": "0001:42:00.0",
+   "tile": 1,
+   "card_uuid_prefix": "4c874607ea0e4774",
+   "numa_node": 1,
+   "local_cpulist": "52-103,156-207"
+  },
+  {
+   "index": 10,
+   "uuid": "dd87b9e954f620040000000000000001",
+   "bdf": "0001:6c:00.0",
+   "tile": 0,
+   "card_uuid_prefix": "dd87b9e954f62004",
+   "numa_node": 1,
+   "local_cpulist": "52-103,156-207"
+  },
+  {
+   "index": 11,
+   "uuid": "dd87b9e954f620040000000000000002",
+   "bdf": "0001:6c:00.0",
+   "tile": 1,
+   "card_uuid_prefix": "dd87b9e954f62004",
+   "numa_node": 1,
+   "local_cpulist": "52-103,156-207"
+  }
+ ],
+ "gpu0_numa": 0,
+ "gpu0_local_cpulist": "0-51,104-155",
+ "chosen_cpu": 1,
+ "choice_rule": "lowest CPU in GPU0 PCI local_cpulist that is in process affinity, excluding CPU0"
+}

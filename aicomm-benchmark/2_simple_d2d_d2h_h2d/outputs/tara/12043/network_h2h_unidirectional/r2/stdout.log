@@ -1,0 +1,85 @@
+x4818c7s0b0n0:cpu -> x4818c7s0b1n0:cpu | 1 GiB
+CPU affinity: source [1], destination [1]
+RUN CONFIG: {"accelerator_backend": "cuda", "source_host_id": 0, "source_host_name": "x4818c7s0b0n0", "source_cpu_id": 1, "source_cpu_affinity": [1], "source_gpu_id": null, "destination_host_id": 1, "destination_host_name": "x4818c7s0b1n0", "destination_cpu_id": 1, "destination_cpu_affinity": [1], "destination_gpu_id": null, "source_device": "x4818c7s0b0n0:cpu", "destination_device": "x4818c7s0b1n0:cpu", "direction": "unidirectional", "host_memory": "pinned", "payload_bytes_per_direction": 1073741824, "dtype": "int32", "apis": "PyTorch copy_ + synchronize; mpi4py for cross-node", "route": "network with host staging", "overlap_verified": false}
+
+=== Host memory: pinned ===
+Iteration   Phase   h2h_s   destination_pipeline_s (ms)
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | warmup iteration=0 | 48.769 ms | 22.02 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | warmup iteration=0 | 48.777 ms | 22.01 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | warmup iteration=1 | 44.229 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | warmup iteration=1 | 44.235 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | warmup iteration=2 | 44.228 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | warmup iteration=2 | 44.233 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | warmup iteration=3 | 44.231 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | warmup iteration=3 | 44.239 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | warmup iteration=4 | 44.228 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | warmup iteration=4 | 44.235 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=5 | 44.230 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=5 | 44.236 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=6 | 44.228 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=6 | 44.237 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=7 | 44.229 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=7 | 44.236 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=8 | 44.228 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=8 | 44.232 ms | 24.28 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=9 | 44.228 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=9 | 44.234 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=10 | 44.228 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=10 | 44.236 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=11 | 44.231 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=11 | 44.237 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=12 | 44.228 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=12 | 44.233 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=13 | 44.231 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=13 | 44.238 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=14 | 44.230 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=14 | 44.236 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=15 | 44.228 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=15 | 44.235 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=16 | 44.229 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=16 | 44.235 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=17 | 44.232 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=17 | 44.237 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=18 | 44.235 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=18 | 44.242 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=19 | 44.232 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=19 | 44.238 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=20 | 44.236 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=20 | 44.242 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=21 | 44.236 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=21 | 44.243 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=22 | 44.233 ms | 24.27 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=22 | 44.238 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=23 | 44.232 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=23 | 44.237 ms | 24.27 GB/s
+Full destination buffer verified
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | timed iteration=24 | 44.232 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | timed iteration=24 | 44.238 ms | 24.27 GB/s
+Full destination buffer verified
+
+MEDIANS: five measured iterations; two warmups excluded
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | median | 44.231 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | median | 44.237 ms | 24.27 GB/s

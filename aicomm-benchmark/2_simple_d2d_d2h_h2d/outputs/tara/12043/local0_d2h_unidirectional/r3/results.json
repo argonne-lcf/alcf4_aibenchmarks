@@ -1,0 +1,58 @@
+{
+  "accelerator_backend": "cuda",
+  "source_host_id": 0,
+  "source_host_name": "x4818c7s0b0n0",
+  "source_cpu_id": 1,
+  "source_cpu_affinity": [
+    1
+  ],
+  "source_gpu_id": 0,
+  "destination_host_id": 0,
+  "destination_host_name": "x4818c7s0b0n0",
+  "destination_cpu_id": null,
+  "destination_cpu_affinity": [
+    1
+  ],
+  "destination_gpu_id": null,
+  "source_device": "x4818c7s0b0n0:cuda:0",
+  "destination_device": "x4818c7s0b0n0:cpu",
+  "hosts": [
+    "x4818c7s0b0n0"
+  ],
+  "host_memory": "pinned",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "measurements": [
+    {
+      "direction": "d2h",
+      "bytes": 1073741824,
+      "times_s": [
+        0.006328194867819548,
+        0.006332002114504576,
+        0.0063300831243395805,
+        0.006328450981527567,
+        0.006328387185931206,
+        0.006326146423816681,
+        0.006328674964606762,
+        0.006329155061393976,
+        0.006328066810965538,
+        0.006328418850898743,
+        0.006331074051558971,
+        0.006330658216029406,
+        0.006327874958515167,
+        0.006327139213681221,
+        0.006328194867819548,
+        0.006327138748019934,
+        0.006327490787953138,
+        0.006330370903015137,
+        0.006329890340566635,
+        0.006326946895569563
+      ],
+      "best_s": 0.006326146423816681,
+      "best_GBps": 169.73078902467003,
+      "median_s": 0.006328403018414974,
+      "median_GBps": 169.67026608064097,
+      "verified": true
+    }
+  ]
+}

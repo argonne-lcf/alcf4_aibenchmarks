@@ -1,0 +1,6 @@
+scenario,scope,Latency - Tara_pinned_median_ms,Latency - Aurora_pinned_median_ms,Bandwidth - Tara_pinned_per_direction_GBps,Bandwidth - Aurora_pinned_per_direction_GBps
+network_d2d_staged_unidirectional,network,53.203029092,222.404167987,20.181967875,4.827885348
+network_h2h_unidirectional,network,44.237181079,182.121463353,24.272383498,5.895745643
+local0_h2d_unidirectional,local,2.579062013,19.760620547,416.330362979,54.337454708
+local0_d2h_unidirectional,local,6.328690331,19.836780499,169.662563306,54.128835275
+local0_d2d_peer01_unidirectional,local,8.099284954,56.166494382,132.572422140,19.117123755

@@ -73,6 +73,17 @@ For each direction, run on both nodes: local H2H, H2D, D2H, same-XPU D2D, peer 0
 
 Unified-source validation: Tara job12000 (CUDA) and Sunspot job12486664 (XPU) each passed all 32 launches/64 cases, producing 88 verified metric rows and 520 samples. Both archived `transfer_expanded.py` files are byte-identical to the canonical source. Sunspot job12486663 exposed a PBS spool-directory lookup failure before the matrix; the runner now honors `PBS_O_WORKDIR`/`AICOMM_EXPERIMENT_DIR`. Tara rejected an explicit unavailable XPU backend (exit2, no results file). Five local backend regression tests pass.
 
-Current committed transfer outputs are limited to `outputs/sunspot/` and `outputs/tara/` in the transfer subfolder. Each retains the selected 10 scenarios / 20 pinned-pageable cases from its latest unified-source full run, with 40 metric rows and 158 timing samples. These are curated subsets, not newly executed 10-launch jobs. See each output folder’s README for all 10 exact launch commands. Previous full-matrix validation counts describe the original run; unselected transfer outputs are no longer committed.
+## Current committed rerun evidence
 
-Current curated transfer reports retain only the five key unidirectional scenarios per machine: staged network D2D, network H2H, local H2D, local D2H and local peer D2D (GPU0→1). This supersedes previous ten-scenario report descriptions. In each transfer output folder, `results_summary.csv` now has five scenario rows with pinned/pageable side-by-side; `backup_detailed_results_summary.csv` has 18 stage metrics, and `backup_detailed_results_samples.csv` has 88 samples. No transfer `status.csv` remains. `summarize_results.py` generates all three new files; the system-wide combined status tables have 64 rows (2 Allreduce, 18 transfer metrics, 44 miniapp). Historical full-run validation remains unchanged.
+Old curated outputs have been replaced by fresh five-scenario pinned-memory runs: Tara job **12043** and Sunspot job **12486976**. Each system contains three independent runs per scenario, five warmups and twenty timed iterations (60 timed samples per scenario). These are the single-flow reruns, not the separate concurrent-transfer study.
+
+- `outputs/comparison.csv`: five-row Tara/Sunspot comparison; the requested `Aurora` header denotes **Sunspot**, not production Aurora.
+- `outputs/tara/12043/` and `outputs/sunspot/12486976/`: exact commands, stdout logs, raw JSON, environment and topology evidence; each system also retains `qstat_xf.txt`.
+- `outputs/five_transfers_30configs.csv`: all thirty individual configuration summaries.
+- `outputs/wrappers/`: executed PBS wrappers and probes.
+- `outputs/measured_transfer_expanded.py`: immutable measured source; timings differ from the historical canonical runner described above. Use this snapshot to reproduce the published reruns.
+- `outputs/SHA256SUMS`: hashes of the committed rerun artifacts. Verify from `outputs/` with `sha256sum -c SHA256SUMS`.
+
+All payloads are 1 GiB int32. Bandwidth is decimal per-direction GB/s, computed from the pooled median of sixty completed-copy timings. Network D2D includes D2H/MPI/H2D staging. Local D2D retains the legacy `local0_d2d_peer01_unidirectional` name but uses **Tara CUDA 0→1** and **Sunspot FLAT XPU 0→2**, verified distinct physical cards. Commands and raw JSON record the actual endpoints.
+
+The frozen source prints some historical warmup labels incorrectly; raw JSON contains the correct twenty timed samples with five warmups excluded. Full-buffer verification passed. These measurements do not establish direct GPU-aware networking or an independently counter-verified fabric route.

@@ -1,0 +1,58 @@
+{
+  "accelerator_backend": "xpu",
+  "source_host_id": 0,
+  "source_host_name": "x1922c6s3b0n0",
+  "source_cpu_id": 1,
+  "source_cpu_affinity": [
+    1
+  ],
+  "source_gpu_id": 0,
+  "destination_host_id": 0,
+  "destination_host_name": "x1922c6s3b0n0",
+  "destination_cpu_id": null,
+  "destination_cpu_affinity": [
+    1
+  ],
+  "destination_gpu_id": null,
+  "source_device": "x1922c6s3b0n0:xpu:0",
+  "destination_device": "x1922c6s3b0n0:cpu",
+  "hosts": [
+    "x1922c6s3b0n0"
+  ],
+  "host_memory": "pinned",
+  "direction": "unidirectional",
+  "overlap_verified": false,
+  "measurements": [
+    {
+      "direction": "d2h",
+      "bytes": 1073741824,
+      "times_s": [
+        0.019832699093967676,
+        0.01986564788967371,
+        0.019829848781228065,
+        0.019833547994494438,
+        0.019853457808494568,
+        0.019879522966220975,
+        0.01986918691545725,
+        0.019857349107041955,
+        0.01984469103626907,
+        0.019860704895108938,
+        0.019847625168040395,
+        0.01984624215401709,
+        0.019832544960081577,
+        0.019853293895721436,
+        0.019843746908009052,
+        0.019844460068270564,
+        0.019861531909555197,
+        0.019806715892627835,
+        0.01981265819631517,
+        0.01983398594893515
+      ],
+      "best_s": 0.019806715892627835,
+      "best_GBps": 54.21099741222886,
+      "median_s": 0.01984546659514308,
+      "median_GBps": 54.10514380462006,
+      "verified": true
+    }
+  ]
+}
