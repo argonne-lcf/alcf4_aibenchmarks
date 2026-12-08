@@ -1,3 +1,0 @@
-torch 2.12.0+cu130 cuda 13.0 cuda_avail True xpu_attr True xpu_avail False
-mpi4py 4.1.2
-aicomm-benchmark 0.5.1

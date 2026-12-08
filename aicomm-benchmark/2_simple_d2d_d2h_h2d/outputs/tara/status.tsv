@@ -1,6 +1,0 @@
-case	exit_code
-network_d2d_staged_unidirectional	0
-network_h2h_unidirectional	0
-local0_h2d_unidirectional	0
-local0_d2h_unidirectional	0
-local0_d2d_peer01_unidirectional	0

@@ -1,0 +1,47 @@
+{
+ "backend": "cuda",
+ "torch": "2.12.0+cu130",
+ "count": 4,
+ "devices": [
+  {
+   "index": 0,
+   "str": "_CudaDeviceProperties(name='NVIDIA GH200 120GB', major=9, minor=0, total_memory=97280MB, multi_processor_count=132, uuid=3cece172-833e-b97d-7b3b-62f90a0a68e0, pci_bus_id=1, pci_device_id=0, pci_domain_id=9, L2_cache_size=60MB)",
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "3cece172-833e-b97d-7b3b-62f90a0a68e0",
+   "pci_bus_id": "1",
+   "pci_device_id": "0",
+   "pci_domain_id": "9",
+   "total_memory": "102005473280"
+  },
+  {
+   "index": 1,
+   "str": "_CudaDeviceProperties(name='NVIDIA GH200 120GB', major=9, minor=0, total_memory=97280MB, multi_processor_count=132, uuid=17318d02-52b5-1fcb-2de6-ccf7d5a76932, pci_bus_id=1, pci_device_id=0, pci_domain_id=25, L2_cache_size=60MB)",
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "17318d02-52b5-1fcb-2de6-ccf7d5a76932",
+   "pci_bus_id": "1",
+   "pci_device_id": "0",
+   "pci_domain_id": "25",
+   "total_memory": "102005473280"
+  },
+  {
+   "index": 2,
+   "str": "_CudaDeviceProperties(name='NVIDIA GH200 120GB', major=9, minor=0, total_memory=97280MB, multi_processor_count=132, uuid=6b8af93f-1d18-3f31-c3d4-b57e9561d06a, pci_bus_id=1, pci_device_id=0, pci_domain_id=41, L2_cache_size=60MB)",
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "6b8af93f-1d18-3f31-c3d4-b57e9561d06a",
+   "pci_bus_id": "1",
+   "pci_device_id": "0",
+   "pci_domain_id": "41",
+   "total_memory": "102005473280"
+  },
+  {
+   "index": 3,
+   "str": "_CudaDeviceProperties(name='NVIDIA GH200 120GB', major=9, minor=0, total_memory=97280MB, multi_processor_count=132, uuid=31b46bac-22db-9bf2-e33a-5bccfc4970f7, pci_bus_id=1, pci_device_id=0, pci_domain_id=57, L2_cache_size=60MB)",
+   "name": "NVIDIA GH200 120GB",
+   "uuid": "31b46bac-22db-9bf2-e33a-5bccfc4970f7",
+   "pci_bus_id": "1",
+   "pci_device_id": "0",
+   "pci_domain_id": "57",
+   "total_memory": "102005473280"
+  }
+ ]
+}

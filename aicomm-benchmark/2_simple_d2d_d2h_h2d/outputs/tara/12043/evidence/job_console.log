@@ -1,0 +1,107 @@
+PHASE START utc=2026-12-07T23:18:02Z
+jobid=12043.tara-north-pbs-01.lab.alcf.anl.gov
+
+Lmod is automatically replacing "nvidia/25.9" with "gcc-native/14".
+
+
+Lmod is automatically replacing "PrgEnv-nvidia/8.7.0" with "PrgEnv-gnu/8.7.0".
+
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) cray-libsci/26.03.0     2) cray-mpich/9.1.0
+
+PHASE VERIFY_BEFORE utc=2026-12-07T23:18:02Z
+REQUEST.md: OK
+transfer_expanded.py: OK
+python=/home/kaushikvelusamy/node_health_20261026/venv_tc/bin/python
+torch 2.12.0+cu130 mpi4py 4.1.2
+node0=x4818c7s0b0n0.hsn4818.north.tara.alcf.anl.gov node1=x4818c7s0b1n0.hsn4818.north.tara.alcf.anl.gov
+PHASE TOPOLOGY utc=2026-12-07T23:18:04Z
+topo_rc=0
+NODEPROBE x4818c7s0b0n0 gpu0 GPU-3cece172-833e-b97d-7b3b-62f90a0a68e0 0009:01:00.0 numa 0 cpu 1
+NODEPROBE x4818c7s0b1n0 gpu0 GPU-003ddc6e-39cd-6861-a8b4-52f2b4ef54a1 0009:01:00.0 numa 0 cpu 1
+short node0=x4818c7s0b0n0 node1=x4818c7s0b1n0
+LOCAL_D2D src node0 idx0 uuid=GPU-3cece172-833e-b97d-7b3b-62f90a0a68e0 bdf=0009:01:00.0 | dst node0 idx1 uuid=GPU-17318d02-52b5-1fcb-2de6-ccf7d5a76932 bdf=0019:01:00.0
+NETWORK src x4818c7s0b0n0 GPU0 uuid=GPU-3cece172-833e-b97d-7b3b-62f90a0a68e0 bdf=0009:01:00.0 numa=0 cpu=1 | dst x4818c7s0b1n0 GPU0 uuid=GPU-003ddc6e-39cd-6861-a8b4-52f2b4ef54a1 bdf=0009:01:00.0 numa=0 cpu=1
+TOPOLOGY_GATE PASS
+CPU0=1 CPU1=1
+PHASE RUN network_d2d_staged_unidirectional r1 utc=2026-12-07T23:18:37Z
+network_d2d_staged_unidirectional r1 rc=0 results_json=yes
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | median | 44.225 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | median | 2.627 ms | 408.68 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | median | 53.211 ms | 20.18 GB/s
+PHASE RUN network_d2d_staged_unidirectional r2 utc=2026-12-07T23:18:45Z
+network_d2d_staged_unidirectional r2 rc=0 results_json=yes
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | median | 44.228 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | median | 2.622 ms | 409.46 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | median | 53.200 ms | 20.18 GB/s
+PHASE RUN network_d2d_staged_unidirectional r3 utc=2026-12-07T23:18:51Z
+network_d2d_staged_unidirectional r3 rc=0 results_json=yes
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | median | 44.226 ms | 24.28 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | destination host memory -> destination GPU memory | host=CUDA-pinned | median | 2.627 ms | 408.79 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source GPU memory -> destination GPU memory | host=CUDA-pinned | median | 53.207 ms | 20.18 GB/s
+PHASE RUN network_h2h_unidirectional r1 utc=2026-12-07T23:18:58Z
+network_h2h_unidirectional r1 rc=0 results_json=yes
+MEDIANS: five measured iterations; two warmups excluded
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | median | 44.227 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | median | 44.234 ms | 24.27 GB/s
+PHASE RUN network_h2h_unidirectional r2 utc=2026-12-07T23:19:08Z
+network_h2h_unidirectional r2 rc=0 results_json=yes
+MEDIANS: five measured iterations; two warmups excluded
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | median | 44.231 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | median | 44.237 ms | 24.27 GB/s
+PHASE RUN network_h2h_unidirectional r3 utc=2026-12-07T23:19:18Z
+network_h2h_unidirectional r3 rc=0 results_json=yes
+MEDIANS: five measured iterations; two warmups excluded
+H2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory (MPI) | host=CUDA-pinned | median | 44.232 ms | 24.28 GB/s
+DESTINATION_PIPELINE | buffer=1 GiB (1,073,741,824 bytes), int32 | source host memory -> destination host memory | host=CUDA-pinned | median | 44.239 ms | 24.27 GB/s
+PHASE RUN local0_h2d_unidirectional r1 utc=2026-12-07T23:19:28Z
+local0_h2d_unidirectional r1 rc=0 results_json=yes
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=24 | 2.581 ms | 416.00 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | median | 2.579 ms | 416.32 GB/s
+Median: 2.579 ms | 416.32 GB/s | verified
+PHASE RUN local0_h2d_unidirectional r2 utc=2026-12-07T23:19:33Z
+local0_h2d_unidirectional r2 rc=0 results_json=yes
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=24 | 2.579 ms | 416.35 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | median | 2.581 ms | 416.04 GB/s
+Median: 2.581 ms | 416.04 GB/s | verified
+PHASE RUN local0_h2d_unidirectional r3 utc=2026-12-07T23:19:38Z
+local0_h2d_unidirectional r3 rc=0 results_json=yes
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | timed iteration=24 | 2.574 ms | 417.20 GB/s
+H2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cpu -> cuda:0 | host=CUDA-pinned | median | 2.577 ms | 416.74 GB/s
+Median: 2.577 ms | 416.74 GB/s | verified
+PHASE RUN local0_d2h_unidirectional r1 utc=2026-12-07T23:19:43Z
+local0_d2h_unidirectional r1 rc=0 results_json=yes
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cpu | host=CUDA-pinned | timed iteration=24 | 6.328 ms | 169.69 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cpu | host=CUDA-pinned | median | 6.328 ms | 169.69 GB/s
+Median: 6.328 ms | 169.69 GB/s | verified
+PHASE RUN local0_d2h_unidirectional r2 utc=2026-12-07T23:19:49Z
+local0_d2h_unidirectional r2 rc=0 results_json=yes
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cpu | host=CUDA-pinned | timed iteration=24 | 6.329 ms | 169.65 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cpu | host=CUDA-pinned | median | 6.330 ms | 169.63 GB/s
+Median: 6.330 ms | 169.63 GB/s | verified
+PHASE RUN local0_d2h_unidirectional r3 utc=2026-12-07T23:19:54Z
+local0_d2h_unidirectional r3 rc=0 results_json=yes
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cpu | host=CUDA-pinned | timed iteration=24 | 6.327 ms | 169.71 GB/s
+D2H        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cpu | host=CUDA-pinned | median | 6.328 ms | 169.67 GB/s
+Median: 6.328 ms | 169.67 GB/s | verified
+PHASE RUN local0_d2d_peer01_unidirectional r1 utc=2026-12-07T23:19:59Z
+local0_d2d_peer01_unidirectional r1 rc=0 results_json=yes
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=24 | 8.099 ms | 132.57 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | median | 8.099 ms | 132.58 GB/s
+Median: 8.099 ms | 132.58 GB/s | verified
+PHASE RUN local0_d2d_peer01_unidirectional r2 utc=2026-12-07T23:20:05Z
+local0_d2d_peer01_unidirectional r2 rc=0 results_json=yes
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=24 | 8.105 ms | 132.48 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | median | 8.099 ms | 132.57 GB/s
+Median: 8.099 ms | 132.57 GB/s | verified
+PHASE RUN local0_d2d_peer01_unidirectional r3 utc=2026-12-07T23:20:11Z
+local0_d2d_peer01_unidirectional r3 rc=0 results_json=yes
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | timed iteration=24 | 8.101 ms | 132.55 GB/s
+D2D        | buffer=1 GiB (1,073,741,824 bytes), int32 | cuda:0 -> cuda:1 | host=CUDA-pinned | median | 8.100 ms | 132.56 GB/s
+Median: 8.100 ms | 132.56 GB/s | verified
+PHASE VERIFY_AFTER utc=2026-12-07T23:20:16Z
+30fed3c7e6b67ca43380c826bc6d0413b2d82c8dd779f0b8cea20b2b323ebc5f  MANIFEST.tsv
+REQUEST.md: OK
+transfer_expanded.py: OK
+PHASE END utc=2026-12-07T23:20:16Z
