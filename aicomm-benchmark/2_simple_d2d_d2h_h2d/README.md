@@ -87,3 +87,61 @@ Old curated outputs have been replaced by fresh five-scenario pinned-memory runs
 All payloads are 1 GiB int32. Bandwidth is decimal per-direction GB/s, computed from the pooled median of sixty completed-copy timings. Network D2D includes D2H/MPI/H2D staging. Local D2D retains the legacy `local0_d2d_peer01_unidirectional` name but uses **Tara CUDA 0→1** and **Sunspot FLAT XPU 0→2**, verified distinct physical cards. Commands and raw JSON record the actual endpoints.
 
 The frozen source prints some historical warmup labels incorrectly; raw JSON contains the correct twenty timed samples with five warmups excluded. Full-buffer verification passed. These measurements do not establish direct GPU-aware networking or an independently counter-verified fabric route.
+
+## Scale-up and scale-out (Tara, experimental)
+
+The original `transfer_expanded.py` interface is unchanged. New tools live in
+`scaling/`; they integrate the separately tested experiment harnesses.
+
+Requirements: four Hopper GPUs per Tara node; CUDA PyTorch, mpi4py built for
+Cray MPI, CUDA 13 nvcc, libnuma development headers. If mpi4py is installed separately, set `SCALING_MPI4PY_PATH` and include it
+in `qsub -v`; otherwise it must be importable in SCALING_PYTHON. Use existing site modules
+and your isolated Python; no shared environment changes or sudo are needed.
+
+```bash
+cd aicomm-benchmark/2_simple_d2d_d2h_h2d/scaling
+bash build.sh
+export SCALING_ROOT="$PWD"
+export SCALING_PYTHON=/absolute/path/to/cuda-python
+qsub -A YOUR_ACCOUNT -q workq -l select=1 -v SCALING_ROOT,SCALING_PYTHON tara.pbs
+qsub -A YOUR_ACCOUNT -q workq -l select=2 -v SCALING_ROOT,SCALING_PYTHON tara.pbs
+qsub -A YOUR_ACCOUNT -q workq -l select=4 -v SCALING_ROOT,SCALING_PYTHON tara.pbs
+```
+
+Run a smoke gate first: add `SMOKE=1` to `qsub -v`. One-node jobs run local
+D2D GPU0→1/2/3 and all-four-GPU/all-four-intended-Grace-domain D2H/H2D.
+They use 48 GiB total: 3×16 GiB D2D or 16×3 GiB D2H/H2D, five warmups and
+20 timed batches. No one-node H2H is claimed.
+
+Two/four-node jobs enumerate every directed logical pair and one all-to-all
+case per transfer kind. D2D/H2H exclude self-pairs; D2H/H2D include them.
+Defaults: 256 MiB isolated edges (2 warmup, 5 timed), approximately 48 GiB
+all-to-all (5 warmup, 20 timed). Each PBS submission runs one fresh process
+repeat; submit `REPEAT=0`, `REPEAT=1`, `REPEAT=2` separately for three repeats.
+Split long jobs by adding `KIND=d2d` and `SUITE=alltoall` or `SUITE=isolated`
+to `qsub -v`. Do not shrink timeouts to force an entire matrix into an allocation.
+
+Direct MPI usage permits explicit payloads:
+```bash
+mpiexec -n 8 --ppn 4 --cpu-bind none "$SCALING_PYTHON" scaleout.py \
+  --kind d2d --suite alltoall --total-bytes 51539607552 \
+  --output d2d.jsonl
+python summarize.py d2d.jsonl --expected-timed 20 --output d2d.csv
+```
+Use 16 ranks for four nodes. Use `--isolated-bytes` for isolated tests.
+The reducer rejects failed correctness, missing/duplicate epochs and wrong
+timed sample counts; For a mixed isolated/all-to-all file, add `--isolated-timed 5`. Full pair coverage must also be checked against the run configuration.
+
+**Interpretation:** cross-node GPU paths are host-staged MPI, not direct GPU
+RDMA. Global endpoint i maps to node i//4 and GPU/host lane i%4. CPU affinity
+is hard-coded to 1,73,145,217; confirm topology before using this Tara-specific
+harness elsewhere. Actual pinned-page NUMA placement is unverified. In the
+scale-out harness local H2H destinations are source-rank allocated: those
+cells are not a certified Grace-to-Grace matrix. Local H2H copies execute
+sequentially within a rank. GPU staging waits and MPI ordering limit overlap.
+Do not interpret these tools as an optimized all-physical-link saturation test.
+Bandwidth is logical bytes divided by the global release/completion envelope.
+
+The corrected PDF in `scaling/reports/` explains mappings and all existing
+plots; it contains no command appendix. Figure 8 uses explicitly labeled
+2-node and 4-node bars: four-node H2H is faster, not slower.
