@@ -1,0 +1,123 @@
+#!/bin/bash
+#PBS -l select=2
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=flare:home
+#PBS -q debug
+#PBS -A AuroraGPT
+#PBS -N ezpz-fsdp-tp-agpt2b
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# Aurora 2-node smoke: ezpz fsdp_tp on the agpt-2b preset (2048 dim, 12L,
+# 16H/4KV, vocab 256128, seq 8192). 12 XPU per node => --nproc 24 --ppn 12.
+#
+# Recommended: submit with the allocation put explicitly on the CLI so the
+# same script works if the account/queue changes:
+#   qsub -A AuroraGPT -q debug -l filesystems=flare:home \
+#       LLM/training/ezpz/pre/scripts/aurora_fsdp_tp_agpt2b.pbs
+#
+# Requires logs/ to exist (PBS does not create it):
+#   mkdir -p logs
+#
+# Environment knobs (all optional, override with `qsub -v VAR=value ...`):
+#   EZPZ_REPO    Path to an ezpz checkout on a SHARED filesystem. If set,
+#                its src/ is prepended to PYTHONPATH (matches the Aurora
+#                job pattern in ezpz/experiments/aurora/lora_239_xpu.sh).
+#                If unset, the environment from `ezpz_setup_env` (or an
+#                already-active venv with ezpz installed) is used as-is.
+#   NODES        Must match the PBS select count. Default: 2.
+#   MODEL        Preset name. Default: agpt-2b.
+#   SEQ_LEN      Default: 8192 (preset default).
+#   TRAIN_ITERS  Stop after N optimizer steps. Default: 20 (smoke).
+#   BATCH_SIZE   Per-DP-rank micro-batch. Default: 1.
+#   TP           Tensor-parallel degree. Default: 1.
+#   LOSS_IMPL    --loss-impl value. Default: compiled (torchtitan's approach;
+#                needs working torch.compile on the node).
+#   AC           --activation-checkpoint value: none|block|full|selective.
+#                Default: block (matches torchtitan's agpt-2b default).
+#   DATASET      Default: random (synthetic tokens, no IO). Set to an HF
+#                dataset id (e.g. eliplutchok/fineweb-small-sample) for a
+#                real-data run.
+#   EZPZ_LAUNCH  "1" (default): wrap the command in `ezpz launch` inside the
+#                job script. Set to 0 if submitting via `ezpz submit` with
+#                its default launch wrapping (would double-wrap).
+#
+# NOTE: not yet run on Aurora. Untested; treat the first run as bring-up.
+
+set -o pipefail
+# `set -u` stays OFF: /etc/profile and Lmod's init/bash are not set -u clean
+# (see ezpz/experiments/aurora/lora_239_xpu.sh).
+
+# PBS runs under a NON-login shell where `module` does not exist yet.
+# Source the login profile so MODULEPATH is populated, then init Lmod.
+source /etc/profile 2>/dev/null || true
+if ! command -v module >/dev/null 2>&1; then
+    # shellcheck disable=SC1091
+    source "${MODULESHOME:-/usr/share/lmod/lmod}/init/bash" 2>/dev/null \
+        || { echo "FATAL: cannot initialise Lmod"; exit 1; }
+fi
+command -v module >/dev/null 2>&1 || { echo "FATAL: module still missing"; exit 1; }
+[ -n "${MODULEPATH:-}" ] || { echo "FATAL: MODULEPATH is empty; module loads would silently no-op"; exit 1; }
+
+cd "${PBS_O_WORKDIR}" || { echo "FATAL: PBS_O_WORKDIR unset"; exit 1; }
+
+# Compute nodes have no outbound internet; source the repo's utils.sh if we
+# can, else fall back to the curl-bootstrapped copy.
+if [[ -n "${EZPZ_REPO:-}" && -f "${EZPZ_REPO}/src/ezpz/bin/utils.sh" ]]; then
+    # shellcheck disable=SC1091
+    source "${EZPZ_REPO}/src/ezpz/bin/utils.sh" || { echo "FATAL: cannot source ${EZPZ_REPO}/src/ezpz/bin/utils.sh"; exit 1; }
+else
+    # shellcheck disable=SC1090
+    source <(curl -fsSL https://ezpz.cool/utils.sh) || { echo "FATAL: cannot fetch utils.sh"; exit 1; }
+fi
+ezpz_setup_env || { echo "FATAL: ezpz_setup_env failed"; exit 1; }
+
+# If we have a checkout, prefer it over any ezpz installed in the env.
+if [[ -n "${EZPZ_REPO:-}" ]]; then
+    export PYTHONPATH="${EZPZ_REPO}/src${PYTHONPATH:+:${PYTHONPATH}}"
+fi
+
+export PYTHONUNBUFFERED=1
+# Synthetic-data smoke: never touch the network for HF.
+export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
+
+NODES="${NODES:-2}"
+MODEL="${MODEL:-agpt-2b}"
+SEQ_LEN="${SEQ_LEN:-8192}"
+TRAIN_ITERS="${TRAIN_ITERS:-20}"
+BATCH_SIZE="${BATCH_SIZE:-1}"
+TP="${TP:-1}"
+LOSS_IMPL="${LOSS_IMPL:-compiled}"
+AC="${AC:-block}"
+DATASET="${DATASET:-random}"
+EZPZ_LAUNCH="${EZPZ_LAUNCH:-1}"
+NGPU_PER_NODE=12
+NPROC=$((NODES * NGPU_PER_NODE))
+OUTDIR="outputs/ezpz-pre-${MODEL//\//_}-${PBS_JOBID%%.*}"
+mkdir -p "${OUTDIR}"
+
+echo "=== host: $(hostname) ==="
+echo "=== PBS_JOBID=${PBS_JOBID} NODES=${NODES} NPROC=${NPROC} ==="
+python3 -c 'import ezpz, torch; print("ezpz", getattr(ezpz, "__version__", "unknown"), "torch", torch.__version__)'
+
+CMD=(python3 -m ezpz.examples.fsdp_tp
+    --model "${MODEL}"
+    --seq-len "${SEQ_LEN}"
+    --dataset "${DATASET}"
+    --train-iters "${TRAIN_ITERS}"
+    --batch-size "${BATCH_SIZE}"
+    --tp "${TP}"
+    --loss-impl "${LOSS_IMPL}"
+    --activation-checkpoint "${AC}"
+    --outdir "${OUTDIR}")
+
+if [[ "${EZPZ_LAUNCH}" == "1" ]]; then
+    CMD=(ezpz launch --nproc "${NPROC}" --ppn "${NGPU_PER_NODE}" -- "${CMD[@]}")
+fi
+
+echo "=== cmd: ${CMD[*]} ==="
+"${CMD[@]}"
+rc=$?
+echo "=== exit=${rc} outdir=${OUTDIR} ==="
+exit ${rc}

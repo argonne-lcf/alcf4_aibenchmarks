@@ -1,13 +1,51 @@
 # Post-training Benchmarks (TorchTitan)
 
-Status: **scaffold** — no runs recorded yet.
+Status: **scaffold + one untested smoke script** — nothing in this directory
+has been executed on hardware yet. Treat the first submission of any script
+here as bring-up, not as a benchmark.
 
-Post-training = SFT, RL (GRPO), and DPO (planned). Metrics differ from
-pre-training: report **optimizer-step tokens/s**, plus RL-specific
-**rollout tokens/s**, **time per RL iteration**, and learning-curve behavior,
-not just MFU.
+Paths into post-training from the torchtitan side: the upstream-style RL
+stack (`torchtitan.rl` — Monarch actors + TorchStore policy sync + vLLM or
+HF-generate; trainer + generator are separate process groups), the recipe
+registry in `torchtitan_recipes/` (SFT, decision FT, RL), and the XPU-validated
+AuroraGPT fork overlay under `torchtitan/experiments/ezpz/` (SFT via
+`train_sft.py`, GRPO via `rl/`).
 
-## SFT (supervised fine-tuning)
+## Runnable scripts
+
+| Script | Status | What it is |
+|---|---|---|
+| `scripts/rl_grpo_qwen3_0_6b_aurora.pbs` | **UNTESTED** | Single-node GRPO smoke: upstream recipe `rl_grpo_qwen3_0_6b_varlen` (alphabet-sort task), self-launching `torchtitan.rl.train`. Aurora `debug` queue, 1 node. |
+
+```bash
+qsub -v FORK=/path/to/torchtitan,VENV=/path/to/venv,\
+HF_ASSETS=/path/to/Qwen3-0.6B \
+  /abs/path/to/alcf4_aibenchmarks/LLM/training/torchtitan/post/scripts/rl_grpo_qwen3_0_6b_aurora.pbs
+```
+
+The recipe defaults to `./assets/hf/Qwen3-0.6B` relative to the fork root; the
+script symlinks `$HF_ASSETS` there if you pass it. `torchtitan.rl.train`
+self-launches via Monarch — do **not** wrap it in torchrun/srun. The loader
+accepts only `--module/--config/--override/--comm-backend/--output-dir/
+--resume-step/--print-config`; there is no `--hf-assets-path` flag. Use
+`EXTRA=--print-config` to dump the resolved config before burning a
+node-hour. Success criterion: `Train | Step` lines in the log and reward
+rising above a flat-zero baseline.
+
+Prerequisites (not handled by the script):
+
+- Fork checkout at `FORK` with `torchtitan` + `torchtitan_recipes` importable
+  (or pass `VENV=`).
+- HF snapshot of `Qwen/Qwen3-0.6B` (tokenizer + safetensors).
+- A generator backend the recipe expects. The default `rl_grpo_qwen3_0_6b_varlen`
+  uses the in-tree generator path; the Aurora/Sunspot-validated production
+  stack (monarch + TorchStore + **vLLM built for XPU**) is what
+  `torchtitan/experiments/ezpz/rl/multihost_train_upstream.py` uses. If the
+  default recipe fails on XPU, fall back to the validated 2-host path in
+  `../../ezpz/post/scripts/grpo_agpt2b_sunspot.pbs` (AuroraGPT-2B, not Qwen3).
+- 6 XPU tiles (TP=4 generator + TP=2 trainer) fit on one Aurora node.
+
+## SFT
 
 | Model | Recipe config | Module | Notes |
 |---|---|---|---|
@@ -29,7 +67,7 @@ under `torchtitan/experiments/ezpz/rl/`.
 
 | Model | Recipe config | Module | Notes |
 |---|---|---|---|
-| Qwen3-0.6B | `rl_grpo_qwen3_0_6b_varlen`, `..._no_compile`, `..._flex`, `..._batch_invariant`, `..._sglang` | `torchtitan_recipes.rl.alphabet_sort` | Smallest GRPO smoke/bench target; alphabet-sort task |
+| Qwen3-0.6B | `rl_grpo_qwen3_0_6b_varlen`, `..._no_compile`, `..._flex`, `..._batch_invariant`, `..._sglang` | `torchtitan_recipes.rl.alphabet_sort` | Smallest GRPO smoke/bench target; alphabet-sort task; **scripted, untested — see above** |
 | Qwen3-1.7B | `rl_grpo_qwen3_1_7b`, `rl_grpo_qwen3_1_7b_search_r1` | `torchtitan_recipes.rl.alphabet_sort`, `...rl.search_r1` | Search-R1 retrieval task |
 | Qwen3-4B | `rl_dapo_qwen3_4b_math_8k`, `rl_dapo_qwen3_4b_verifiers_8k` | `torchtitan_recipes.rl.dapo_math`, `...verifiers_dapo_math` | DAPO math, 8K/32K context |
 | Qwen3-5.9B / 9B | `rl_grpo_qwen3_5_9b_varlen`, `rl_grpo_qwen3_5_9b_geometry3k`, `rl_grpo_qwen35_9b_terminal_bench` | `rl.alphabet_sort`, `rl.geometry3k`, `rl.verifiers_terminal_bench` | Qwen3.5 9B line |
@@ -76,3 +114,12 @@ Per run: hardware, nodes, parallelism, recipe config name, resolved config
 (`--print-config`), git SHA, dataset, wall time per phase
 (rollout/train/checkpoint), tokens/s, peak memory, and a learning-curve plot
 (reward or eval accuracy vs step) to prove the run was healthy.
+
+## Open items
+
+- [ ] Run `rl_grpo_qwen3_0_6b_aurora.pbs` on Aurora `debug`; record reward curve and step time.
+- [ ] Verify the default generator path under XPU; fall back to the validated 2-host Monarch+TorchStore+vLLM path if the single-node recipe does not come up.
+- [ ] Muse Spark SFT/RL: confirm checkpoint access (`meta-models/Muse-Spark-Open-816B-A42B`) and stage under `assets/hf/` before any run.
+- [ ] Muse Spark SFT/RL configs are GB300/GB200-class; no ALCF allocation target chosen yet.
+- [ ] Qwen3 14B SFT: no dedicated recipe; decide between reusing `models/qwen3.py` + an SFT data path vs. upstreaming a recipe.
+- [ ] DPO: blocked on upstream recipe or `ezpz.tinker` loss implementation.

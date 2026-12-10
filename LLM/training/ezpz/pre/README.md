@@ -1,6 +1,6 @@
 # Pre-training Benchmarks (ezpz)
 
-Status: **scaffold** — no runs recorded yet.
+Status: **scaffold + untested run scripts** — nothing has been executed on hardware yet; treat first submission as bring-up.
 
 ## Goal
 
@@ -44,6 +44,28 @@ and Llama-3.1-70B-class (multi-node `xxl` scaled out, or explicit dims).
 | Sunspot | 12 XPU | 2-node validation before Aurora scale-out |
 | Polaris | 4× A100 | CUDA reference; `agpt-2b` at 1–8 nodes |
 | Sirius | 8× H100 | CUDA at scale; `agpt-2b`/`agpt-20b`; compare vs Polaris |
+
+## Runnable scripts (untested on hardware)
+
+All in `scripts/`. Every script is parameterized via `qsub -v`; none has been executed yet.
+
+| Script | Machine | Invocation |
+|---|---|---|
+| `aurora_fsdp_tp_agpt2b.pbs` | Aurora (12 XPU/node) | `mkdir -p logs && qsub -A AuroraGPT -q debug LLM/training/ezpz/pre/scripts/aurora_fsdp_tp_agpt2b.pbs` |
+| `sunspot_fsdp_tp_agpt2b.pbs` | Sunspot (12 XPU/node) | `qsub -A datascience -q workq LLM/training/ezpz/pre/scripts/sunspot_fsdp_tp_agpt2b.pbs` |
+| `polaris_fsdp_tp_agpt2b.pbs` | Polaris (4× A100) | `qsub -A <account> -q debug LLM/training/ezpz/pre/scripts/polaris_fsdp_tp_agpt2b.pbs` |
+| `sirius_fsdp_tp_agpt2b.pbs` | Sirius (8× H100) | bring-up only: PBS header (queue/account/fs) is unverified — read the header notes before submitting |
+| `run_ezpz_benchmark.sh` | any (inside allocation) | regression gate wrapping `ezpz benchmark --examples fsdp_tp --model agpt-2b` |
+
+Common knobs: `NODES`, `MODEL`, `SEQ_LEN`, `TRAIN_ITERS`, `BATCH_SIZE`, `TP`, `LOSS_IMPL`, `AC`, `DATASET` (default `random` = synthetic tokens). See each script header for the full list.
+
+Verified against the ezpz source: `--model` presets (`agpt-2b`/`agpt-20b`), `--train-iters`, `--seq-len`, `--dataset` (`random` = synthetic), `--loss-impl`, `--activation-checkpoint`, `--outdir`, `ezpz launch --nproc/--ppn`. `ezpz benchmark` flags per `docs/cli/benchmark.md`; the code path for `--examples` is signed off by reading `ezpz/examples/run_all.py`.
+
+Open items specific to these scripts:
+
+- [ ] Sirius PBS directives (queue/account/`filesystems`) — confirm on the machine before first submit.
+- [ ] Polaris: conda modulefiles are broken site-wide for the shipped stack; use a prebuilt venv via `VENV=...` (see script header).
+- [ ] `ezpz benchmark` path uses `stanfordnlp/imdb` and no `--train-iters` cap — treat as a gate, not a benchmark. Use the `.pbs` scripts for numbers.
 
 ## Sweep
 
