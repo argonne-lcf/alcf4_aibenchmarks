@@ -3,7 +3,7 @@
 	url = https://github.com/Eugene29/Megatron-DeepSpeed_ViT.git
 	branch = main
 [submodule "LLM/Training/Megatron-DeepSpeed"]
-	path = LLM/Training/Megatron-DeepSpeed
+	path = LLM/2025/Training/Megatron-DeepSpeed
 	url = https://github.com/argonne-lcf/Megatron-DeepSpeed.git
 [submodule "DLIO/dlio_benchmark"]
 	path = DLIO/dlio_benchmark
