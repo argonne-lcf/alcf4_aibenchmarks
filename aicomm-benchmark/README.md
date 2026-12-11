@@ -50,7 +50,7 @@ python -m pip install --target "$AICOMM_INSTALL" --no-deps 'aicomm-benchmark==0.
 python -m pip install --target "$AICOMM_INSTALL" 'hydra-core==1.3.8' 'omegaconf<2.4' 'antlr4-python3-runtime==4.9.3' pytz
 ```
 
-Run `bash 00RunMe` from `1_simple_all_reduce/` or `2_simple_d2d_d2h_h2d/` with `AICOMM_INSTALL` exported. Both launchers forward it to PBS. Python imports use `aicomm_benchmark`. The original mini-app and its README are retained in [miniapp/](miniapp/).
+Run `bash 00RunMe` from `1_simple_all_reduce/` or `2_simple_d2d_d2h_h2d/` with `AICOMM_INSTALL` exported. Both launchers forward it to PBS. Python imports use `aicomm_benchmark`. The original mini-app and its README are retained in [3_miniapp/](3_miniapp/).
 
 Sunspot verification with PyPI 0.5.1: two-node/12-rank Allreduce passed 120 checks; the transfer matrix passed 32 launches/64 cases. The scale template's nine payload collectives passed reduced-size tests, but standalone barrier timed out; full-system validation is not claimed.
 

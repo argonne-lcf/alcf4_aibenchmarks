@@ -1,0 +1,21 @@
+#!/bin/bash -l
+#PBS -N five_tara
+#PBS -A tara_deployment
+#PBS -q workq
+#PBS -l select=2:ngpus=4
+#PBS -l walltime=00:20:00
+#PBS -j oe
+B=$HOME/five-transfers-20261207T231418Z-9d8d52; SRC=$B/src
+J=$B/runs/${PBS_JOBID%%.*}; E=$J/evidence; mkdir -p $E/topo
+exec > >(tee $E/job_console.log) 2>&1
+ph(){ echo "PHASE $1 utc=$(date -u +%FT%TZ)"; }
+ph START; echo jobid=$PBS_JOBID
+module load PrgEnv-gnu gcc-native/14 cray-mpich cuda/13.0
+V=$HOME/node_health_20261026/venv_tc
+export PATH=$V/bin:$PATH PYTHONPATH=$HOME/dlcomm-alltest-20261024/mpi4py_only PYTHONNOUSERSITE=1 OMP_NUM_THREADS=1 FI_PROVIDER=cxi
+export LD_LIBRARY_PATH=/opt/cray/libfabric/2.3.1/lib64:/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/lib64:${LD_LIBRARY_PATH:-}
+unset CUDA_VISIBLE_DEVICES
+BE=cuda; PEER=1
+EXTRA_TOPO='nvidia-smi topo -m > '$E'/topo/topo_m_$(hostname).txt; nvidia-smi -q > '$E'/topo/nvidia_smi_q_$(hostname).txt; numactl -H > '$E'/topo/numactl_$(hostname).txt'
+(cd $B && sha256sum job_tara.pbs common_body.sh node_probe.py torch_map.py) > $E/wrapper_hashes.txt
+. $B/common_body.sh

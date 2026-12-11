@@ -1,0 +1,6 @@
+# Preserve exact original raw measurement bytes and line endings.
+results/** -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol
+tara/outputs/** -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol
+tara/logs/** -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol
+sunspot/outputs/** -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol
+sunspot/logs/** -text whitespace=-blank-at-eof,-blank-at-eol,cr-at-eol

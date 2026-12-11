@@ -73,6 +73,75 @@ For each direction, run on both nodes: local H2H, H2D, D2H, same-XPU D2D, peer 0
 
 Unified-source validation: Tara job12000 (CUDA) and Sunspot job12486664 (XPU) each passed all 32 launches/64 cases, producing 88 verified metric rows and 520 samples. Both archived `transfer_expanded.py` files are byte-identical to the canonical source. Sunspot job12486663 exposed a PBS spool-directory lookup failure before the matrix; the runner now honors `PBS_O_WORKDIR`/`AICOMM_EXPERIMENT_DIR`. Tara rejected an explicit unavailable XPU backend (exit2, no results file). Five local backend regression tests pass.
 
-Current committed transfer outputs are limited to `outputs/sunspot/` and `outputs/tara/` in the transfer subfolder. Each retains the selected 10 scenarios / 20 pinned-pageable cases from its latest unified-source full run, with 40 metric rows and 158 timing samples. These are curated subsets, not newly executed 10-launch jobs. See each output folder’s README for all 10 exact launch commands. Previous full-matrix validation counts describe the original run; unselected transfer outputs are no longer committed.
+## Current committed rerun evidence
 
-Current curated transfer reports retain only the five key unidirectional scenarios per machine: staged network D2D, network H2H, local H2D, local D2H and local peer D2D (GPU0→1). This supersedes previous ten-scenario report descriptions. In each transfer output folder, `results_summary.csv` now has five scenario rows with pinned/pageable side-by-side; `backup_detailed_results_summary.csv` has 18 stage metrics, and `backup_detailed_results_samples.csv` has 88 samples. No transfer `status.csv` remains. `summarize_results.py` generates all three new files; the system-wide combined status tables have 64 rows (2 Allreduce, 18 transfer metrics, 44 miniapp). Historical full-run validation remains unchanged.
+Old curated outputs have been replaced by fresh five-scenario pinned-memory runs: Tara job **12043** and Sunspot job **12486976**. Each system contains three independent runs per scenario, five warmups and twenty timed iterations (60 timed samples per scenario). These are the single-flow reruns, not the separate concurrent-transfer study.
+
+- `outputs/comparison.csv`: five-row Tara/Sunspot comparison; the requested `Aurora` header denotes **Sunspot**, not production Aurora.
+- `outputs/tara/12043/` and `outputs/sunspot/12486976/`: exact commands, stdout logs, raw JSON, environment and topology evidence; each system also retains `qstat_xf.txt`.
+- `outputs/five_transfers_30configs.csv`: all thirty individual configuration summaries.
+- `outputs/wrappers/`: executed PBS wrappers and probes.
+- `outputs/measured_transfer_expanded.py`: immutable measured source; timings differ from the historical canonical runner described above. Use this snapshot to reproduce the published reruns.
+- `outputs/SHA256SUMS`: hashes of the committed rerun artifacts. Verify from `outputs/` with `sha256sum -c SHA256SUMS`.
+
+All payloads are 1 GiB int32. Bandwidth is decimal per-direction GB/s, computed from the pooled median of sixty completed-copy timings. Network D2D includes D2H/MPI/H2D staging. Local D2D retains the legacy `local0_d2d_peer01_unidirectional` name but uses **Tara CUDA 0→1** and **Sunspot FLAT XPU 0→2**, verified distinct physical cards. Commands and raw JSON record the actual endpoints.
+
+The frozen source prints some historical warmup labels incorrectly; raw JSON contains the correct twenty timed samples with five warmups excluded. Full-buffer verification passed. These measurements do not establish direct GPU-aware networking or an independently counter-verified fabric route.
+
+## Scale-up and scale-out (Tara, experimental)
+
+The original `transfer_expanded.py` interface is unchanged. New tools live in
+`scaling/`; they integrate the separately tested experiment harnesses.
+
+Requirements: four Hopper GPUs per Tara node; CUDA PyTorch, mpi4py built for
+Cray MPI, CUDA 13 nvcc, libnuma development headers. If mpi4py is installed separately, set `SCALING_MPI4PY_PATH` and include it
+in `qsub -v`; otherwise it must be importable in SCALING_PYTHON. Use existing site modules
+and your isolated Python; no shared environment changes or sudo are needed.
+
+```bash
+cd aicomm-benchmark/2_simple_d2d_d2h_h2d/scaling
+bash build.sh
+export SCALING_ROOT="$PWD"
+export SCALING_PYTHON=/absolute/path/to/cuda-python
+qsub -A YOUR_ACCOUNT -q workq -l select=1 -v SCALING_ROOT,SCALING_PYTHON tara.pbs
+qsub -A YOUR_ACCOUNT -q workq -l select=2 -v SCALING_ROOT,SCALING_PYTHON tara.pbs
+qsub -A YOUR_ACCOUNT -q workq -l select=4 -v SCALING_ROOT,SCALING_PYTHON tara.pbs
+```
+
+Run a smoke gate first: add `SMOKE=1` to `qsub -v`. One-node jobs run local
+D2D GPU0→1/2/3 and all-four-GPU/all-four-intended-Grace-domain D2H/H2D.
+They use 48 GiB total: 3×16 GiB D2D or 16×3 GiB D2H/H2D, five warmups and
+20 timed batches. No one-node H2H is claimed.
+
+Two/four-node jobs enumerate every directed logical pair and one all-to-all
+case per transfer kind. D2D/H2H exclude self-pairs; D2H/H2D include them.
+Defaults: 256 MiB isolated edges (2 warmup, 5 timed), approximately 48 GiB
+all-to-all (5 warmup, 20 timed). Each PBS submission runs one fresh process
+repeat; submit `REPEAT=0`, `REPEAT=1`, `REPEAT=2` separately for three repeats.
+Split long jobs by adding `KIND=d2d` and `SUITE=alltoall` or `SUITE=isolated`
+to `qsub -v`. Do not shrink timeouts to force an entire matrix into an allocation.
+
+Direct MPI usage permits explicit payloads:
+```bash
+mpiexec -n 8 --ppn 4 --cpu-bind none "$SCALING_PYTHON" scaleout.py \
+  --kind d2d --suite alltoall --total-bytes 51539607552 \
+  --output d2d.jsonl
+python summarize.py d2d.jsonl --expected-timed 20 --output d2d.csv
+```
+Use 16 ranks for four nodes. Use `--isolated-bytes` for isolated tests.
+The reducer rejects failed correctness, missing/duplicate epochs and wrong
+timed sample counts; For a mixed isolated/all-to-all file, add `--isolated-timed 5`. Full pair coverage must also be checked against the run configuration.
+
+**Interpretation:** cross-node GPU paths are host-staged MPI, not direct GPU
+RDMA. Global endpoint i maps to node i//4 and GPU/host lane i%4. CPU affinity
+is hard-coded to 1,73,145,217; confirm topology before using this Tara-specific
+harness elsewhere. Actual pinned-page NUMA placement is unverified. In the
+scale-out harness local H2H destinations are source-rank allocated: those
+cells are not a certified Grace-to-Grace matrix. Local H2H copies execute
+sequentially within a rank. GPU staging waits and MPI ordering limit overlap.
+Do not interpret these tools as an optimized all-physical-link saturation test.
+Bandwidth is logical bytes divided by the global release/completion envelope.
+
+The corrected PDF in `scaling/reports/` explains mappings and all existing
+plots; it contains no command appendix. Figure 8 uses explicitly labeled
+2-node and 4-node bars: four-node H2H is faster, not slower.

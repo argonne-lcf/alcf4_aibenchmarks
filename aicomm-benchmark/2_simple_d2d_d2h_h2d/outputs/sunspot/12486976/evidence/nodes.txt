@@ -1,0 +1,2 @@
+node0=x1922c6s3b0n0-hsn0.hsn.cm.sunspot.alcf.anl.gov node1=x1922c6s5b0n0-hsn0.hsn.cm.sunspot.alcf.anl.gov
+short node0=x1922c6s3b0n0 node1=x1922c6s5b0n0

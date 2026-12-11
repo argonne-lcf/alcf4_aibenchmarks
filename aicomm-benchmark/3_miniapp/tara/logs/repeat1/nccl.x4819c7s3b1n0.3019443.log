@@ -1,0 +1,236 @@
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO cudaDriverVersion 13000
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Stack size limit (unlimited) is unsafe; will use 8192KB for newly launched threads
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to hsn
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NCCL_SOCKET_IFNAME set to hsn
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NCCL version 2.29.7+cuda13.2
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NCCL git version stable b81d6a5a3
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Comm config Blocking set to 1
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NCCL_NET_PLUGIN set by environment to /home/kaushikvelusamy/node_health_20261026/plugin/lib/libnccl-net.so
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/Plugin: Loaded net plugin AWS Libfabric (v8)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Successfully loaded external network plugin /home/kaushikvelusamy/node_health_20261026/plugin/lib/libnccl-net.so
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Initializing aws-ofi-nccl 1.9.2-aws
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Initializing aws-ofi-nccl 1.9.2-aws
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Using Libfabric version 2.3
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Using CUDA driver version 13000
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Using transport protocol SENDRECV
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Selected Provider is cxi (found 4 nics)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Initialized NET plugin AWS Libfabric
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Assigned NET plugin AWS Libfabric to comm
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Successfully loaded external gin plugin /home/kaushikvelusamy/node_health_20261026/plugin/lib/libnccl-net.so
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to hsn
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/IB : No device found.
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/IB : Using [RO]; OOB hsn0:10.124.163.165<0>
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Failed to initialize any GIN plugin
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Using network AWS Libfabric
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO DMA-BUF is available on GPU device 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO [Rank 4] ncclCommInitRankConfig comm 0x1cb22ce0 rank 4 nranks 8 cudaDev 0 nvmlDev 0 busId 901000 commId 0x18b5c0cae725f6aa - Init START
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/AWS Libfabric : GPU Direct RDMA Enabled for HCA 0 'cxi0'
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/AWS Libfabric : GPU Direct RDMA Enabled for HCA 1 'cxi1'
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/AWS Libfabric : GPU Direct RDMA Enabled for HCA 2 'cxi2'
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/AWS Libfabric : GPU Direct RDMA Enabled for HCA 3 'cxi3'
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-0 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-26218496 (rank 5) - NET/0-0 ( using PXN via GPU/0-9441280, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-42995712 (rank 6) - NET/0-0 ( using PXN via GPU/0-9441280, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-59772928 (rank 7) - NET/0-0 ( using PXN via GPU/0-9441280, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-1 ( using PXN via GPU/0-26218496, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-26218496 (rank 5) - NET/0-1 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-42995712 (rank 6) - NET/0-1 ( using PXN via GPU/0-26218496, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-59772928 (rank 7) - NET/0-1 ( using PXN via GPU/0-26218496, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-2 ( using PXN via GPU/0-42995712, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-26218496 (rank 5) - NET/0-2 ( using PXN via GPU/0-42995712, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-42995712 (rank 6) - NET/0-2 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-59772928 (rank 7) - NET/0-2 ( using PXN via GPU/0-42995712, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-3 ( using PXN via GPU/0-59772928, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-26218496 (rank 5) - NET/0-3 ( using PXN via GPU/0-59772928, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-42995712 (rank 6) - NET/0-3 ( using PXN via GPU/0-59772928, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-59772928 (rank 7) - NET/0-3 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-0 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-26218496 (rank 5) - NET/0-0 ( using PXN via GPU/0-9441280, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-42995712 (rank 6) - NET/0-0 ( using PXN via GPU/0-9441280, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-59772928 (rank 7) - NET/0-0 ( using PXN via GPU/0-9441280, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-1 ( using PXN via GPU/0-26218496, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-26218496 (rank 5) - NET/0-1 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-42995712 (rank 6) - NET/0-1 ( using PXN via GPU/0-26218496, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-59772928 (rank 7) - NET/0-1 ( using PXN via GPU/0-26218496, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-2 ( using PXN via GPU/0-42995712, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-26218496 (rank 5) - NET/0-2 ( using PXN via GPU/0-42995712, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-42995712 (rank 6) - NET/0-2 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-59772928 (rank 7) - NET/0-2 ( using PXN via GPU/0-42995712, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-3 ( using PXN via GPU/0-59772928, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-26218496 (rank 5) - NET/0-3 ( using PXN via GPU/0-59772928, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-42995712 (rank 6) - NET/0-3 ( using PXN via GPU/0-59772928, distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-59772928 (rank 7) - NET/0-3 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is 0-71. (GPU affinity = 0-71 ; CPU affinity = 0-287).
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NVLS multicast support is not available on dev 0 (NVLS_NCHANNELS 0)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO comm 0x1cb22ce0 rank 4 nRanks 8 nNodes 2 localRanks 4 localRank 0 MNNVL 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Trees [0] 5/-1/-1->4->0 [1] -1/-1/-1->4->7 [2] 5/-1/-1->4->6 [3] 6/-1/-1->4->7 [4] 5/0/-1->4->-1 [5] -1/-1/-1->4->7 [6] 5/-1/-1->4->6 [7] 6/-1/-1->4->7
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO P2P Chunksize set to 131072
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NCCL_RUNTIME_CONNECT set by environment to 0.
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO [Proxy Service] Device 0 CPU core 3
+x4819c7s3b1n0:3019443:3019499 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 4
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-0 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 0 from local rank 0, transport 2
+x4819c7s3b1n0:3019443:3019503 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 5
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4004d60
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 1 from local rank 3, transport 2
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 00/0 : 3[3] -> 4[0] [receive] via NET/AWS Libfabric/0/GDRDMA
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-0 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 2 from local rank 3, transport 2
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 3 from local rank 0, transport 2
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4004ef8
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 04/0 : 3[3] -> 4[0] [receive] via NET/AWS Libfabric/0/GDRDMA
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 00/0 : 4[0] -> 5[1] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 4 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4004f80
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 04/0 : 4[0] -> 5[1] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 5 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005008
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 01/0 : 4[0] -> 7[3] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 6 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005090
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 02/0 : 4[0] -> 7[3] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 7 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005118
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 05/0 : 4[0] -> 7[3] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 8 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e40051a0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 06/0 : 4[0] -> 7[3] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 9 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005228
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 10 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e40052b0
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 11 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005338
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 12 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e40053c0
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 13 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005448
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 14 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e40054d0
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 15 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005558
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-3 ( using PXN via GPU/0-59772928, distance 6 <= 6, read 1, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 3 -> connection 0x400398005118
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 03/0 : 4[0] -> 3[3] [send] via NET/AWS Libfabric/3(7)/GDRDMA
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-3 ( using PXN via GPU/0-59772928, distance 6 <= 6, read 1, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 3 -> connection 0x400398005228
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 07/0 : 4[0] -> 3[3] [send] via NET/AWS Libfabric/3(7)/GDRDMA
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x4003e80056f0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 3 -> connection 0x400398005558
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 16 from local rank 1, transport 0
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 17 from local rank 3, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected all rings, use ring PXN 1 GDR 1
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 02/0 : 4[0] -> 5[1] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 18 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e40056f0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 06/0 : 4[0] -> 5[1] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 19 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005778
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 02/0 : 4[0] -> 6[2] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 20 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005800
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 03/0 : 4[0] -> 6[2] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 21 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005888
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 06/0 : 4[0] -> 6[2] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 22 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005910
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 07/0 : 4[0] -> 6[2] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 23 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005998
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 03/0 : 4[0] -> 7[3] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 24 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005a20
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 07/0 : 4[0] -> 7[3] via P2P/CUMEM
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 25 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005aa8
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-0 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 26 from local rank 0, transport 2
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005b30
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 00/0 : 0[0] -> 4[0] [receive] via NET/AWS Libfabric/0/GDRDMA
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-0 (distance 6 <= 6, read 0, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 27 from local rank 0, transport 2
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005bb8
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 04/0 : 0[0] -> 4[0] [receive] via NET/AWS Libfabric/0/GDRDMA
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-0 (distance 6 <= 6, read 1, mode Default)
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 28 from local rank 0, transport 2
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005c40
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 00/0 : 4[0] -> 0[0] [send] via NET/AWS Libfabric/0/GDRDMA
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-0 (distance 6 <= 6, read 1, mode Default)
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 29 from local rank 0, transport 2
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005cc8
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO NET/OFI Libfabric provider associates MRs with endpoints
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Channel 04/0 : 4[0] -> 0[0] [send] via NET/AWS Libfabric/0/GDRDMA
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 30 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005d50
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 31 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005dd8
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 32 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005e60
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 33 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005ee8
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 34 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005f70
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 35 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4005ff8
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 36 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4006080
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 37 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4006108
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 38 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4006190
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy recv connection 39 from local rank 0, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4006218
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 2 -> connection 0x4003c40063b0
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 40 from local rank 2, transport 0
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected all trees
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 41 from local rank 0, transport 2
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 0 -> connection 0x4003e4006328
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-1 ( using PXN via GPU/0-26218496, distance 6 <= 6, read 1, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-2 ( using PXN via GPU/0-42995712, distance 6 <= 6, read 1, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-3 ( using PXN via GPU/0-59772928, distance 6 <= 6, read 1, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-1 ( using PXN via GPU/0-26218496, distance 6 <= 6, read 1, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-2 ( using PXN via GPU/0-42995712, distance 6 <= 6, read 1, mode Default)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO GPU Direct RDMA Enabled for GPU/0-9441280 (rank 4) - NET/0-3 ( using PXN via GPU/0-59772928, distance 6 <= 6, read 1, mode Default)
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 42 from local rank 3, transport 2
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 1 -> connection 0x4003e80063b0
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 43 from local rank 1, transport 2
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 2 -> connection 0x4003c40064c0
+x4819c7s3b1n0:3019443:3019497 [0] NCCL INFO New proxy send connection 44 from local rank 2, transport 2
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Connected to proxy localRank 3 -> connection 0x400398006080
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO NCCL_PROTO set by environment to Simple
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO 8 coll channels, 8 collnet channels, 0 nvls channels, 8 p2p channels, 2 p2p channels per peer
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Symmetric VA size=96GB
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, globalNicFused 0 cuMemGdrSupport 1
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO ncclCommInitRankConfig comm 0x1cb22ce0 rank 4 nranks 8 cudaDev 0 nvmlDev 0 busId 901000 commId 0x18b5c0cae725f6aa - Init COMPLETE
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 4 nranks 8 total 2.99 (kernels 0.26, alloc 1.76, bootstrap 0.00, allgathers 0.02, topo 0.06, graphs 0.03, connections 0.84, rest 0.02)
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO comm 0x1cb22ce0 rank 4 nranks 8 cudaDev 0 busId 901000 - Destroy COMPLETE
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO Unloading plugin /home/kaushikvelusamy/node_health_20261026/plugin/lib/libnccl-net.so
+x4819c7s3b1n0:3019443:3019443 [0] NCCL INFO ENV/Plugin: Closing env plugin ncclEnvDefault

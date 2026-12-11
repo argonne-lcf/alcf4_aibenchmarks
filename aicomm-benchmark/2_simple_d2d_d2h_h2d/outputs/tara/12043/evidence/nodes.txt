@@ -1,0 +1,2 @@
+node0=x4818c7s0b0n0.hsn4818.north.tara.alcf.anl.gov node1=x4818c7s0b1n0.hsn4818.north.tara.alcf.anl.gov
+short node0=x4818c7s0b0n0 node1=x4818c7s0b1n0

@@ -39,7 +39,7 @@ def report(root):
         rows = [dict(system=run.split('-')[0], run=run, benchmark='transfer', **row)
                 for row in csv.DictReader(path.open())]
         combined.setdefault(run.split('-')[0], []).extend(rows)
-    for folder in sorted((root / 'miniapp/logs').iterdir()):
+    for folder in sorted((root / '3_miniapp/logs').glob('*')):
         if not folder.is_dir():
             continue
         system = 'tara' if folder.name.startswith('tara-') else 'sunspot'
@@ -72,7 +72,7 @@ def report(root):
         write(folder / 'status.csv', rows)
         combined.setdefault(system, []).extend(rows)
     for system, rows in combined.items():
-        destination = root / 'outputs' / system
+        destination = root / 'reports' / system
         destination.mkdir(parents=True, exist_ok=True)
         write(destination / 'status.csv', rows)
         print(system, len(rows), 'result rows',

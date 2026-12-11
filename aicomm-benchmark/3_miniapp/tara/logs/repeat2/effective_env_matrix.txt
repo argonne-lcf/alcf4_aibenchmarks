@@ -1,0 +1,10 @@
+CUDA_HOME=/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0
+FI_PROVIDER=cxi
+NCCL_DEBUG_FILE=/home/kaushikvelusamy/miniapp_eight_20261207T195846Z-70d4de/runs/12036/repeat2/nccl.%h.%p.log
+NCCL_DEBUG=INFO
+NCCL_DEBUG_SUBSYS=INIT,NET,ENV
+NCCL_NET_PLUGIN=/home/kaushikvelusamy/node_health_20261026/plugin/lib/libnccl-net.so
+NCCL_PROTO=Simple
+NCCL_RUNTIME_CONNECT=0
+NCCL_SOCKET_IFNAME=hsn
+OMP_NUM_THREADS=1

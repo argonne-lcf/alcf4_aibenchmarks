@@ -1,0 +1,91 @@
+{
+ "backend": "xpu",
+ "torch": "2.13.0a0+gitcf30153",
+ "count": 12,
+ "devices": [
+  {
+   "index": 0,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=82a1756c-fd74-3317-0000-000000000001, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "82a1756c-fd74-3317-0000-000000000001",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 1,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=82a1756c-fd74-3317-0000-000000000002, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "82a1756c-fd74-3317-0000-000000000002",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 2,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=92ceda6b-f32a-2ad3-0000-000000000001, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "92ceda6b-f32a-2ad3-0000-000000000001",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 3,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=92ceda6b-f32a-2ad3-0000-000000000002, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "92ceda6b-f32a-2ad3-0000-000000000002",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 4,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=597b0daa-a24e-7f27-0000-000000000001, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "597b0daa-a24e-7f27-0000-000000000001",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 5,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=597b0daa-a24e-7f27-0000-000000000002, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "597b0daa-a24e-7f27-0000-000000000002",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 6,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=d70ea8c1-1684-b3e6-0000-000000000001, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "d70ea8c1-1684-b3e6-0000-000000000001",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 7,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=d70ea8c1-1684-b3e6-0000-000000000002, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "d70ea8c1-1684-b3e6-0000-000000000002",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 8,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=4c874607-ea0e-4774-0000-000000000001, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "4c874607-ea0e-4774-0000-000000000001",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 9,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=4c874607-ea0e-4774-0000-000000000002, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "4c874607-ea0e-4774-0000-000000000002",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 10,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=dd87b9e9-54f6-2004-0000-000000000001, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "dd87b9e9-54f6-2004-0000-000000000001",
+   "total_memory": "68702699520"
+  },
+  {
+   "index": 11,
+   "str": "_XpuDeviceProperties(name='Intel(R) Data Center GPU Max 1550', platform_name='Intel(R) oneAPI Unified Runtime over Level-Zero', type='gpu', device_id=0xBD6, uuid=dd87b9e9-54f6-2004-0000-000000000002, driver_version='1.6.33578+77', total_memory=65520MB, local_mem_size=128KB, last_level_cache_size=196608KB, max_compute_units=448, memory_clock_rate=3200MHz, memory_bus_width=64-bit, gpu_eu_count=448, gpu_subslice_count=56, max_work_group_size=1024, max_num_sub_groups=64, sub_group_sizes=[16 32], has_fp16=1, has_fp64=1, has_atomic64=1, is_integrated_gpu=0)",
+   "name": "Intel(R) Data Center GPU Max 1550",
+   "uuid": "dd87b9e9-54f6-2004-0000-000000000002",
+   "total_memory": "68702699520"
+  }
+ ]
+}

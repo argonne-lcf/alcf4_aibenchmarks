@@ -1,0 +1,30 @@
+#!/bin/bash -l
+#PBS -N transfer_scaling
+#PBS -l walltime=01:00:00
+#PBS -j oe
+set -euo pipefail
+cd "${SCALING_ROOT:?Set SCALING_ROOT to the absolute scaling directory}"
+module load PrgEnv-gnu gcc-native/14 cray-mpich cuda/13.0
+PY=${SCALING_PYTHON:?Set SCALING_PYTHON to a CUDA PyTorch and mpi4py Python}
+export PATH=$(dirname "$PY"):$PATH PYTHONNOUSERSITE=1
+export PYTHONPATH=${SCALING_MPI4PY_PATH:-${PYTHONPATH:-}}
+export LD_LIBRARY_PATH=/opt/cray/libfabric/2.3.1/lib64:/opt/nvidia/hpc_sdk/Linux_aarch64/25.9/cuda/13.0/lib64:${LD_LIBRARY_PATH:-}
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 FI_PROVIDER=cxi
+"$PY" -c 'import torch; from mpi4py import MPI; print(torch.__version__, MPI.Get_library_version())'
+unset CUDA_VISIBLE_DEVICES
+OUT=${OUTPUT_ROOT:-$PWD/results}/${PBS_JOBID%%.*};mkdir -p "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+NODES=$(sort -u "$PBS_NODEFILE" | wc -l)
+mpiexec -n "$NODES" --ppn 1 --cpu-bind none bash -c 'hostname; numactl -H; nvidia-smi --query-gpu=index,uuid,pci.bus_id --format=csv' > "$OUT/topology.txt"
+if [ "$NODES" -eq 1 ];then
+ for kind in d2d d2h h2d;do
+  bytes=3221225472;[ "$kind" != d2d ] || bytes=17179869184
+  if [ "${SMOKE:-0}" = 1 ];then bytes=1048576;fi
+  "$PWD/build/fanout" "$kind" "$bytes" "$OUT/${kind}.jsonl" "${TIMED:-20}"
+ done
+else
+ [ "$NODES" -eq 2 ] || [ "$NODES" -eq 4 ] || exit 2
+ args=();[ "${SMOKE:-0}" != 1 ] || args+=(--smoke)
+ mpiexec -n "$((NODES*4))" --ppn 4 --cpu-bind none "$PY" "$PWD/scaleout.py" --suite "${SUITE:-all}" --kind "${KIND:-all}" --repeat "${REPEAT:-0}" --output "$OUT/raw.jsonl" "${args[@]}"
+fi
+printf 'COMPLETE\n' > "$OUT/COMPLETE"

@@ -1,0 +1,1 @@
+mpiexec --hosts x1922c6s3b0n0-hsn0.hsn.cm.sunspot.alcf.anl.gov -n 1 -ppn 1 --cpu-bind none python /home/kaushikvelusamy/five-transfers-20261207T231418Z-9d8d52/src/transfer_expanded.py --device xpu --source-host-id 0 --source-cpu-id 1 --source-gpu-id 0 --destination-host-id 0 --destination-gpu-id 2 --host-memory pinned --direction unidirectional

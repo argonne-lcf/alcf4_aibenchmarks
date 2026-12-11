@@ -1,6 +1,0 @@
-scenario,metric,scope,direction,source_host_name,destination_host_name,source_gpu_id,destination_gpu_id,bytes_per_direction,pinned_median_ms,pinned_per_direction_GBps,pinned_aggregate_GBps,pinned_verified,pageable_median_ms,pageable_per_direction_GBps,pageable_aggregate_GBps,pageable_verified
-network_d2d_staged_unidirectional,destination_pipeline_s,network,unidirectional,x1921c0s0b0n0,x1921c0s3b0n0,0,6,1073741824,223.47367694601417,4.804779867918807,,True,86.34088095277548,12.436076770948027,,True
-network_h2h_unidirectional,destination_pipeline_s,network,unidirectional,x1921c0s0b0n0,x1921c0s3b0n0,,,1073741824,181.87274714000523,5.9038082444173785,,True,44.24730408936739,24.266830400137753,,True
-local0_h2d_unidirectional,h2d,local,unidirectional,x1921c0s0b0n0,x1921c0s0b0n0,,0,1073741824,19.84277495648712,54.11248307530524,,True,20.874838577583432,51.437131837419045,,True
-local0_d2h_unidirectional,d2h,local,unidirectional,x1921c0s0b0n0,x1921c0s0b0n0,0,,1073741824,19.329147064127028,55.55039859946836,,True,19.713848596438766,54.466372649020315,,True
-local0_d2d_peer01_unidirectional,d2d,local,unidirectional,x1921c0s0b0n0,x1921c0s0b0n0,0,1,1073741824,7.269638008438051,147.70224084798733,,True,7.202483946457505,149.07937761223513,,True

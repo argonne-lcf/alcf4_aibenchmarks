@@ -1,0 +1,21 @@
+#!/bin/bash -l
+#PBS -N five_sunspot
+#PBS -A datascience
+#PBS -q workq
+#PBS -l select=2
+#PBS -l filesystems=home:tegu
+#PBS -l walltime=00:20:00
+#PBS -j oe
+B=$HOME/five-transfers-20261207T231418Z-9d8d52; SRC=$B/src
+J=$B/runs/${PBS_JOBID%%.*}; E=$J/evidence; mkdir -p $E/topo
+exec > >(tee $E/job_console.log) 2>&1
+ph(){ echo "PHASE $1 utc=$(date -u +%FT%TZ)"; }
+ph START; echo jobid=$PBS_JOBID
+module load frameworks/2026.1.0 || exit 94
+F=/opt/aurora/26.181.0/frameworks/aurora_frameworks-2026.1.0/lib
+export LD_PRELOAD=$F/libcrypto.so.3:$F/libssl.so.3 OMP_NUM_THREADS=1 ZE_FLAT_DEVICE_HIERARCHY=FLAT FI_PROVIDER=cxi ZEPROBE=$B/ze_topo_probe
+unset ZE_AFFINITY_MASK ONEAPI_DEVICE_SELECTOR
+BE=xpu; PEER=2
+EXTRA_TOPO='$ZEPROBE 0 2 > '$E'/topo/ze_flat_$(hostname).json; ZE_FLAT_DEVICE_HIERARCHY=COMPOSITE $ZEPROBE 0 1 > '$E'/topo/ze_composite_$(hostname).json; ls -l /dev/dri/by-path > '$E'/topo/dri_$(hostname).txt; numactl -H > '$E'/topo/numactl_$(hostname).txt'
+(cd $B && sha256sum job_sunspot.pbs common_body.sh node_probe.py torch_map.py ze_topo_probe.c ze_topo_probe) > $E/wrapper_hashes.txt
+. $B/common_body.sh

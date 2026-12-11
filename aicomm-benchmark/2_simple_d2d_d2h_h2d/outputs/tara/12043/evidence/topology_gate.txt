@@ -1,0 +1,3 @@
+LOCAL_D2D src node0 idx0 uuid=GPU-3cece172-833e-b97d-7b3b-62f90a0a68e0 bdf=0009:01:00.0 | dst node0 idx1 uuid=GPU-17318d02-52b5-1fcb-2de6-ccf7d5a76932 bdf=0019:01:00.0
+NETWORK src x4818c7s0b0n0 GPU0 uuid=GPU-3cece172-833e-b97d-7b3b-62f90a0a68e0 bdf=0009:01:00.0 numa=0 cpu=1 | dst x4818c7s0b1n0 GPU0 uuid=GPU-003ddc6e-39cd-6861-a8b4-52f2b4ef54a1 bdf=0009:01:00.0 numa=0 cpu=1
+TOPOLOGY_GATE PASS
