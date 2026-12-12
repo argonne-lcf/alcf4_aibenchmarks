@@ -24,13 +24,26 @@ checkpointing, and failure recovery.
 
 ```bash
 # Inside a PBS/SLURM allocation
-ezpz launch --nproc 96 --ppn 12 -- python3 my_train.py
+ezpz launch --nproc 24 --ppn 12 -- python3 my_train.py
 
-# Or submit from a login node
-ezpz submit aurora -N 2 -q debug -A <project> \
-    --env /path/to/venv \
-    -- python3 -m ezpz.examples.fsdp_tp --model agpt-2b --steps 20
+# From a login node — `ezpz submit` auto-wraps the command in `ezpz launch`
+ezpz submit sunspot -N 2 -q workq -A <account> \
+    -- python3 -m ezpz.examples.fsdp_tp --model agpt-2b
 ```
+
+## Submission on ALCF systems
+
+ALCF systems (Aurora, Sunspot, Polaris, Sirius) are PBS. Submit from a login
+node with `ezpz submit <host> ...` (positional host or `--remote <host>`), and
+always pass `--dry-run` first to inspect the generated script before anything
+is queued. Things that bite:
+
+- PBS does **not** forward your local environment to the job — knobs must be
+  staged (e.g. a staged `xpu_job.env`) or passed as `ezpz submit` flags.
+- If the job script uses `#PBS -o logs/`, the `logs/` directory must exist
+  **before** submit — PBS opens the output file at submit time.
+
+For the per-machine status matrix (2026-12-12 matrix against ezpz v0.41.0 on all four machines — see [pre/results/matrix-summary-2026-12-12.md](pre/results/matrix-summary-2026-12-12.md)), both `ezpz submit` modes, and the per-machine caveats (proxy, `qstat` location, debug-queue limits), see [pre/README.md — Submission notes (ezpz submit on ALCF)](pre/README.md#submission-notes-ezpz-submit-on-alcf).
 
 `ezpz benchmark` runs a fixed set of built-in examples and emits a markdown
 report (`outputs/benchmarks/<timestamp>/report.md`) with timings, env metadata

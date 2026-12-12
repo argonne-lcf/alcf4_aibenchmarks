@@ -3,39 +3,56 @@
 #PBS -l walltime=01:00:00
 #PBS -l filesystems=eagle:home
 #PBS -q debug
-#PBS -A datascience_collab
+# Default account kept as the one the known-good Polaris verify job used
+# (2026-12-10, ezpz-verify-20261210). Override on the command line, e.g.
+#   qsub -A datascience_collab ...
+# or `ezpz submit polaris -A <acct> <script>`.
+#PBS -A AuroraGPT
 #PBS -N ezpz-fsdp-tp-agpt2b
 #PBS -k doe
 #PBS -j oe
 #PBS -o logs/
 #
 # Polaris 2-node smoke: ezpz fsdp_tp on the agpt-2b preset (2048 dim, 12L,
-# 16H/4KV, vocab 256128, seq 8192). 4x A100 per node => --nproc 8 --ppn 4.
+# 16H/4KV, vocab 256128). 4x A100 per node => --nproc 8 --ppn 4.
 #
-# Recommended: submit with the allocation put explicitly on the CLI:
-#   qsub -A <account> -q debug -l filesystems=eagle:home \
-#       LLM/training/ezpz/pre/scripts/polaris_fsdp_tp_agpt2b.pbs
+# Two submission paths:
+#   1. Direct PBS:
+#        mkdir -p logs && qsub -A AuroraGPT -q debug -l filesystems=eagle:home \
+#            LLM/training/ezpz/pre/scripts/polaris_fsdp_tp_agpt2b.pbs
+#   2. `ezpz submit` (script mode; recommended from another machine):
+#        ezpz submit polaris LLM/training/ezpz/pre/scripts/polaris_fsdp_tp_agpt2b.pbs \
+#            --workdir /lus/eagle/projects/datascience/foremans/scratch/ezpz-fsdp-tp-agpt2b
+#      In script mode the wrapper is streamed over SSH (~/.ezpz-remote-job.sh),
+#      so only files staged into the workdir are visible to the job.
 #
-# Requires logs/ to exist (PBS does not create it):
-#   mkdir -p logs
+# Requires logs/ to exist in PBS_O_WORKDIR (PBS does not create it).
 #
-# NOTE on environment: Polaris' shipped conda modulefiles hard-require
-# gcc-native/14.2 and cray-hdf5-parallel/1.14.3.5, which the site has
-# removed — `ezpz_setup_env` fails there with "CONDA_PREFIX still not
-# set" (ezpz issue context, see experiments/polaris/lora_239_a100.sh in
-# the ezpz repo). The robust path is a prebuilt uv venv on shared FS;
-# set VENV=/path/to/venv to activate it. Otherwise this falls back to
-# `ezpz_setup_env`, which may fail on Polaris — in that case build a
-# venv per the polaris-fresh-venv notes and resubmit with VENV=...
+# Environment: conda/2026-10-01 (torch 2.14.0+cu130, mpi4py 4.1.2 built
+# against cray-mpich, python 3.13) with ezpz v0.41.0 imported from a
+# source checkout via PYTHONPATH. Override the checkout with EZPZ_REPO.
+# If mpi4py is ever missing/mis-linked in that conda base, build it into a
+# private target dir (NOT the shared conda) and point PYLIBS at it:
+#   module load craype cray-mpich PrgEnv-gnu
+#   python -m pip install --target=$DIR --no-binary mpi4py --no-build-isolation mpi4py
+#   export PYLIBS=$DIR
+#
+# Optional staged files in PBS_O_WORKDIR (sourced before anything else,
+# mirroring the Sunspot wrapper):
+#   polaris_env.sh / xpu_env.sh   VENV / EZPZ_REPO / PYLIBS overrides
+#   xpu_job.env                   MODEL/SEQ_LEN/TRAIN_ITERS/... job knobs
 #
 # Environment knobs (all optional, override with `qsub -v VAR=value ...`):
 #   VENV         Path to a prebuilt venv (site-packages already has torch
-#                + ezpz). Skips ezpz_setup_env. Unset = try ezpz_setup_env.
+#                + ezpz). Activates it instead of conda base.
 #   EZPZ_REPO    Path to an ezpz checkout on shared FS; its src/ is
-#                prepended to PYTHONPATH.
+#                prepended to PYTHONPATH. Default: the v0.41.0 checkout
+#                below.
+#   PYLIBS       Extra site dir prepended to PYTHONPATH (e.g. a private
+#                mpi4py build).
 #   NODES        Must match the PBS select count. Default: 2.
 #   MODEL        Preset name. Default: agpt-2b.
-#   SEQ_LEN      Default: 8192 (preset default).
+#   SEQ_LEN      Default: 2048.
 #   TRAIN_ITERS  Stop after N optimizer steps. Default: 20 (smoke).
 #   BATCH_SIZE   Per-DP-rank micro-batch. Default: 1.
 #   TP           Tensor-parallel degree. Default: 1.
@@ -43,11 +60,10 @@
 #   AC           --activation-checkpoint value: none|block|full|selective.
 #                Default: block.
 #   DATASET      Default: random (synthetic tokens, no IO).
-#   EZPZ_LAUNCH  "1" (default) wraps the command in `ezpz launch` inside
-#                the job script. Set to 0 if submitting via `ezpz submit`
-#                with its default launch wrapping (would double-wrap).
-#
-# NOTE: not yet run on Polaris. Untested; treat the first run as bring-up.
+#   EZPZ_LAUNCH  "1" (default) wraps the command in `python3 -m
+#                ezpz.launch` inside the job script. Set to 0 if submitting
+#                via `ezpz submit` with its default launch wrapping (would
+#                double-wrap).
 
 set -o pipefail
 # `set -u` stays OFF: /etc/profile and Lmod's init/bash are not set -u clean.
@@ -56,13 +72,30 @@ set -o pipefail
 source /etc/profile 2>/dev/null || true
 if ! command -v module >/dev/null 2>&1; then
     # shellcheck disable=SC1091
-    source "${MODULESHOME:-/usr/share/lmod/lmod}/init/bash" 2>/dev/null \
+    source "${MODULESHOME:-/opt/cray/pe/lmod/lmod}/init/bash" 2>/dev/null \
         || { echo "FATAL: cannot initialise Lmod"; exit 1; }
 fi
 command -v module >/dev/null 2>&1 || { echo "FATAL: module still missing"; exit 1; }
 [ -n "${MODULEPATH:-}" ] || { echo "FATAL: MODULEPATH is empty; module loads would silently no-op"; exit 1; }
 
+# cd FIRST: anything resolved from PBS_O_WORKDIR must come after this.
 cd "${PBS_O_WORKDIR}" || { echo "FATAL: PBS_O_WORKDIR unset"; exit 1; }
+
+# Optional staged env from the workdir (see header).
+if [[ -z "${VENV:-}" && -f "${PBS_O_WORKDIR}/polaris_env.sh" ]]; then
+    # shellcheck disable=SC1091
+    source "${PBS_O_WORKDIR}/polaris_env.sh"
+fi
+if [[ -z "${VENV:-}" && -f "${PBS_O_WORKDIR}/xpu_env.sh" ]]; then
+    # shellcheck disable=SC1091
+    source "${PBS_O_WORKDIR}/xpu_env.sh"
+fi
+if [[ -f "${PBS_O_WORKDIR}/xpu_job.env" ]]; then
+    # shellcheck disable=SC1091
+    source "${PBS_O_WORKDIR}/xpu_job.env"
+fi
+
+export EZPZ_REPO="${EZPZ_REPO:-/lus/eagle/projects/datascience/foremans/ezpz-src-v0.41.0}"
 
 if [[ -n "${VENV:-}" ]]; then
     module load craype cray-mpich PrgEnv-nvidia cuda/12.9 2>/dev/null
@@ -72,26 +105,28 @@ if [[ -n "${VENV:-}" ]]; then
     # PALS stages the interpreter; the venv's site-packages must be on
     # PYTHONPATH or every rank loses it (see lora_239_a100.sh).
     _SP="$(echo "${VENV}"/lib/python3.*/site-packages)"
-    export PYTHONPATH="${EZPZ_REPO:+${EZPZ_REPO}/src:}${_SP}${PYTHONPATH:+:${PYTHONPATH}}"
+    export PYTHONPATH="${EZPZ_REPO}/src:${PYLIBS:+${PYLIBS}:}${_SP}${PYTHONPATH:+:${PYTHONPATH}}"
     # utils.sh still needed for ezpz_setup_job (hostfile/PBS discovery).
-    if [[ -n "${EZPZ_REPO:-}" && -f "${EZPZ_REPO}/src/ezpz/bin/utils.sh" ]]; then
+    if [[ -f "${EZPZ_REPO}/src/ezpz/bin/utils.sh" ]]; then
         # shellcheck disable=SC1091
         source "${EZPZ_REPO}/src/ezpz/bin/utils.sh" || { echo "FATAL: cannot source utils.sh"; exit 1; }
         ezpz_setup_job || { echo "FATAL: ezpz_setup_job failed"; exit 1; }
         [ -s "${PBS_NODEFILE:-}" ] || { echo "FATAL: PBS_NODEFILE unset/empty after ezpz_setup_job"; exit 1; }
     fi
 else
-    if [[ -n "${EZPZ_REPO:-}" && -f "${EZPZ_REPO}/src/ezpz/bin/utils.sh" ]]; then
-        # shellcheck disable=SC1091
-        source "${EZPZ_REPO}/src/ezpz/bin/utils.sh" || { echo "FATAL: cannot source ${EZPZ_REPO}/src/ezpz/bin/utils.sh"; exit 1; }
-    else
-        # shellcheck disable=SC1090
-        source <(curl -fsSL https://ezpz.cool/utils.sh) || { echo "FATAL: cannot fetch utils.sh"; exit 1; }
-    fi
-    ezpz_setup_env || { echo "FATAL: ezpz_setup_env failed (see header note on Polaris conda modules; set VENV=...)"; exit 1; }
-    if [[ -n "${EZPZ_REPO:-}" ]]; then
-        export PYTHONPATH="${EZPZ_REPO}/src${PYTHONPATH:+:${PYTHONPATH}}"
-    fi
+    # Polaris compute nodes ship a bare environment; `module` only exists
+    # after sourcing the Cray Lmod init (done above). conda/2026-10-01
+    # (verified 2026-12-10 on polaris-pbs compute nodes): torch 2.14.0+cu130,
+    # mpi4py 4.1.2 linked against /opt/cray/pe/lib64/libmpi_gnu.so.12
+    # (cray-mpich 9.1.0 via craype 2.7.36), python 3.13.
+    module use /soft/modulefiles
+    module load conda/2026-10-01 || { echo "FATAL: module load conda/2026-10-01 failed"; exit 1; }
+    # shellcheck disable=SC1091
+    source /soft/applications/conda/2026-10-01/mconda3/etc/profile.d/conda.sh || { echo "FATAL: conda.sh not found"; exit 1; }
+    conda activate base || { echo "FATAL: conda activate base failed"; exit 1; }
+    # Prepend the v0.41.0 source checkout; the conda base ships ezpz 0.27.5,
+    # which must NOT win. PYLIBS (if set) goes ahead of any inherited paths.
+    export PYTHONPATH="${EZPZ_REPO}/src:${PYLIBS:+${PYLIBS}:}${PYTHONPATH:-}"
 fi
 
 export PYTHONUNBUFFERED=1
@@ -100,7 +135,7 @@ export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
 
 NODES="${NODES:-2}"
 MODEL="${MODEL:-agpt-2b}"
-SEQ_LEN="${SEQ_LEN:-8192}"
+SEQ_LEN="${SEQ_LEN:-2048}"
 TRAIN_ITERS="${TRAIN_ITERS:-20}"
 BATCH_SIZE="${BATCH_SIZE:-1}"
 TP="${TP:-1}"
@@ -115,7 +150,10 @@ mkdir -p "${OUTDIR}"
 
 echo "=== host: $(hostname) ==="
 echo "=== PBS_JOBID=${PBS_JOBID} NODES=${NODES} NPROC=${NPROC} ==="
-python3 -c 'import ezpz, torch; print("ezpz", getattr(ezpz, "__version__", "unknown"), "torch", torch.__version__)'
+echo "=== PYTHONPATH=${PYTHONPATH} ==="
+which python3
+python3 -c 'import ezpz, torch; print("ezpz", ezpz.__version__, ezpz.__file__); print("torch", torch.__version__, "cuda", torch.cuda.is_available())'
+python3 -c 'import mpi4py; print("mpi4py", mpi4py.__version__)' || echo "WARN: mpi4py import failed"
 
 CMD=(python3 -m ezpz.examples.fsdp_tp
     --model "${MODEL}"
@@ -129,7 +167,10 @@ CMD=(python3 -m ezpz.examples.fsdp_tp
     --outdir "${OUTDIR}")
 
 if [[ "${EZPZ_LAUNCH}" == "1" ]]; then
-    CMD=(ezpz launch --nproc "${NPROC}" --ppn "${NGPU_PER_NODE}" -- "${CMD[@]}")
+    # `python3 -m ezpz.launch` (not the `ezpz` console script, which the
+    # conda base provides at v0.27.5) so the launcher is the same v0.41.0
+    # source tree as the example.
+    CMD=(python3 -m ezpz.launch --nproc "${NPROC}" --ppn "${NGPU_PER_NODE}" -- "${CMD[@]}")
 fi
 
 echo "=== cmd: ${CMD[*]} ==="

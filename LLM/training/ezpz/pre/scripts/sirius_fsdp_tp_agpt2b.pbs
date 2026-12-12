@@ -2,24 +2,36 @@
 #PBS -l select=2
 #PBS -l walltime=01:00:00
 #PBS -q workq
+#PBS -A datascience
+#PBS -l filesystems=tegu:home
 #PBS -N ezpz-fsdp-tp-agpt2b
 #PBS -k doe
 #PBS -j oe
 #PBS -o logs/
-# NOTE: filesystems directive intentionally omitted — no verified example in
-# the ezpz repo for Sirius. Add e.g. `#PBS -l filesystems=home:<fs>` once
-# confirmed (see README). Do NOT guess the filesystem list and submit blind.
 #
-# Sirius 2-node smoke: ezpz fsdp_tp on the agpt-2b preset. 8x H100 per
-# node => --nproc 16 --ppn 8.
+# VERIFIED 2026-12-12 (ezpz v0.41.0): Sirius login node is `sirius-uan-*`;
+# compute nodes are x3200c0s*b*n* (AMD EPYC 7543, 64 cores/node, SLES 15-SP7),
+# 4× NVIDIA A100-SXM4-40GB per node (NOT 8× H100 as earlier assumed).
+# Account is `datascience`; filesystem is `tegu:home`; queue `workq`
+# (no per-user queued-job limit observed; whole machine is 14 nodes / 896 cpus).
+#
+# The module stack must be initialised from /etc/bash.bashrc.local (NOT a bare
+# `module use`): it sets MODULEPATH for the Cray PE and loads PrgEnv-nvidia.
+# Then `module use /soft/modulefiles && module load conda/2026-10-09` and
+# `conda activate base` gives torch 2.14.0+cu130. Do NOT `module load conda`
+# on a plain shell — the conda module depends on PrgEnv-gnu/gcc-native/
+# cray-mpich/cray-hdf5-parallel which are only on the PE module path.
+#
+# This wrapper keeps the generic ezpz_setup_env path as a fallback; the
+# verified recipe used by the 2026-12-12 matrix is `sirius_env.sh` in
+# /lus/tegu/projects/PolarisAT/foremans/scratch-ezpz-pretrain/ which does the
+# above explicitly and is passed as `--env-setup-script` to `ezpz submit`.
+#
+# Sirius 2-node smoke: ezpz fsdp_tp on the agpt-2b preset. 4x A100 per
+# node => --nproc 8 --ppn 4.
 #
 #   mkdir -p logs
-#   qsub -A <account> -q workq -l select=2 ./sirius_fsdp_tp_agpt2b.pbs
-#
-# UNVERIFIED SHAPE: the PBS select/queue/account/filesystems lines beyond
-# "PBS Pro with 8 H100s per node" are placeholders — the ezpz repo has no
-# recorded Sirius batch examples. Treat the first submission as bring-up;
-# fix the directives above before relying on this script.
+#   qsub -A datascience -q workq -l select=2,filesystems=tegu:home ./sirius_fsdp_tp_agpt2b.pbs
 #
 # Same environment knobs as aurora_fsdp_tp_agpt2b.pbs (EZPZ_REPO, NODES,
 # MODEL, SEQ_LEN, TRAIN_ITERS, BATCH_SIZE, TP, LOSS_IMPL, AC, DATASET,
@@ -30,14 +42,18 @@
 set -o pipefail
 # `set -u` stays OFF: /etc/profile and Lmod's init/bash are not set -u clean.
 
-source /etc/profile 2>/dev/null || true
+# Sirius needs the PE environment from /etc/bash.bashrc.local (bare module load fails).
+if [ -f /etc/bash.bashrc.local ]; then
+    # shellcheck disable=SC1091
+    source /etc/bash.bashrc.local
+fi
+module use /soft/modulefiles 2>/dev/null || true
 if ! command -v module >/dev/null 2>&1; then
     # shellcheck disable=SC1091
     source "${MODULESHOME:-/usr/share/lmod/lmod}/init/bash" 2>/dev/null \
         || { echo "FATAL: cannot initialise Lmod"; exit 1; }
 fi
 command -v module >/dev/null 2>&1 || { echo "FATAL: module still missing"; exit 1; }
-[ -n "${MODULEPATH:-}" ] || { echo "FATAL: MODULEPATH is empty; module loads would silently no-op"; exit 1; }
 
 cd "${PBS_O_WORKDIR}" || { echo "FATAL: PBS_O_WORKDIR unset"; exit 1; }
 
@@ -73,7 +89,7 @@ LOSS_IMPL="${LOSS_IMPL:-compiled}"
 AC="${AC:-block}"
 DATASET="${DATASET:-random}"
 EZPZ_LAUNCH="${EZPZ_LAUNCH:-1}"
-NGPU_PER_NODE=8
+NGPU_PER_NODE="${NGPU_PER_NODE:-4}"
 NPROC=$((NODES * NGPU_PER_NODE))
 OUTDIR="outputs/ezpz-pre-${MODEL//\//_}-${PBS_JOBID%%.*}"
 mkdir -p "${OUTDIR}"
