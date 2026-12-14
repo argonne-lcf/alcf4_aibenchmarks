@@ -126,8 +126,13 @@ instance_cores(){
 }
 
 serve_role(){
-    # Runs once per instance: one vLLM server on its tiles, in the foreground
-    # so that killing the driver's mpiexec stops it.
+    # Runs once per instance: one vLLM server on its tiles. SIGTERM from the
+    # driver's mpiexec is forwarded to the server so that killing it stops all
+    # servers. This rank always exits 0: mpiexec kills every rank on every node
+    # as soon as one rank exits non-zero, so one server that fails to start
+    # (e.g. a tile with memory already in use) would otherwise take down the
+    # whole job. A failed server instead leaves a marker in $failed_dir and is
+    # left out like any other unhealthy server.
     setup_environment
     instance_env
     local log_file="$job_log_dir/vllm-serve_$inst.log"
@@ -138,22 +143,38 @@ serve_role(){
     [[ "$enforce_eager" == 1 ]] && eager_arg="--enforce-eager"
     # Record which CPUs this node's server may use (see cpu_bind below).
     echo "$(date '+%F %T') $inst port=$port ZE_AFFINITY_MASK=$ZE_AFFINITY_MASK cpu_bind=$cpu_bind affinity: $(taskset -pc $$ | sed 's/.*: //') ($(nproc) CPUs)" > $log_file
-    exec vllm serve $model_name --port $port --tensor-parallel-size $tp_size --dtype $dtype \
+    vllm serve $model_name --port $port --tensor-parallel-size $tp_size --dtype $dtype \
         --max-model-len $context_length --gpu-memory-utilization 0.9 \
-        --no-enable-prefix-caching $eager_arg &>> $log_file
+        --no-enable-prefix-caching $eager_arg &>> $log_file &
+    local vllm_pid=$!
+    stopping=0
+    trap 'stopping=1; kill $vllm_pid 2> /dev/null' TERM INT
+    wait $vllm_pid
+    local rc=$?
+    if (( stopping == 0 )); then
+        echo "$(date '+%F %T') $inst: vllm serve exited with $rc" >> $log_file
+        touch "$failed_dir/$inst"
+    fi
+    exit 0
 }
 
 wait_role(){
     # Runs once per instance, after the servers start: wait for the local
     # server and record this instance as healthy. Does not need vllm in the
-    # environment, only curl.
+    # environment, only curl. Always exits 0 (see serve_role): the driver
+    # uses the healthy markers, not the exit code.
     instance_env
     local waited=0
     until curl -sf http://localhost:$port/health > /dev/null; do
+        if [[ -e $failed_dir/$inst ]]; then
+            echo "[$inst] vLLM server exited during startup:"
+            tail -5 "$job_log_dir/vllm-serve_$inst.log"
+            exit 0
+        fi
         if (( waited >= server_timeout )); then
             echo "[$inst] vLLM server not healthy after ${server_timeout}s:"
             tail -20 "$job_log_dir/vllm-serve_$inst.log"
-            exit 1
+            exit 0
         fi
         sleep 10
         waited=$((waited + 10))
@@ -172,7 +193,8 @@ client_role(){
         echo "[$inst] vLLM server is down; skipping $run_tag"
         tail -20 "$job_log_dir/vllm-serve_$inst.log"
         touch "$ready_dir/$inst.fail"
-        exit 1
+        # Exit 0 so mpiexec does not kill the other clients (see serve_role).
+        exit 0
     fi
 
     # Barrier on the shared file system so all instances start the benchmark
@@ -206,7 +228,9 @@ client_role(){
         > "$run_dir/logs/bench_$inst.log" 2>&1
     local rc=$?
     echo "[$inst] vllm bench serve exited with $rc"
-    exit $rc
+    # Exit 0 so mpiexec does not kill the other clients; the driver finds
+    # failed clients from their logs.
+    exit 0
 }
 
 summarize(){
@@ -337,10 +361,14 @@ run_one(){
     mpiexec -n $num_instances --ppn $instances_per_node --cpu-bind $cpu_bind \
         --hostfile $healthy_hosts bash $script client
     local rc=$?
-    if (( rc != 0 )); then
-        echo "[$run_tag] WARNING: a client exited with $rc. Failed instance logs:"
+    # Clients always exit 0, so a non-zero rc means mpiexec itself failed
+    # (e.g. a node did not launch). Failed clients show up as .fail markers
+    # or as bench logs without a result.
+    local bad_logs=$(grep -L "Serving Benchmark Result" $run_dir/logs/bench_*.log 2> /dev/null)
+    if (( rc != 0 )) || compgen -G "$ready_dir/*.fail" > /dev/null || [[ -n $bad_logs ]]; then
+        echo "[$run_tag] WARNING: mpiexec exited with $rc. Failed instances:"
         for f in $ready_dir/*.fail; do [[ -e $f ]] && echo "  server down: $(basename $f .fail)"; done
-        grep -L "Serving Benchmark Result" $run_dir/logs/bench_*.log 2> /dev/null | while read f; do
+        for f in $bad_logs; do
             echo "--- $f"; tail -5 $f
         done
     fi
@@ -440,8 +468,9 @@ export num_alloc=$(sort -u $PBS_NODEFILE | wc -l)
 job_id=${PBS_JOBID%%.*}
 export job_log_dir=$base_dir/job_${job_id}
 export healthy_dir=$job_log_dir/.healthy
+export failed_dir=$job_log_dir/.serve_failed
 export healthy_hosts=$job_log_dir/healthy_hosts.txt
-mkdir -p $job_log_dir $healthy_dir
+mkdir -p $job_log_dir $healthy_dir $failed_dir
 
 setup_environment
 echo "Job $job_id, logs in $job_log_dir"
@@ -478,7 +507,7 @@ for h in $(sort -u $PBS_NODEFILE); do
 done
 export num_nodes=$(wc -l < $healthy_hosts)
 export num_instances=$(( num_nodes * instances_per_node ))
-echo "$(date '+%F %T') Healthy servers: $(ls $healthy_dir | wc -l) of $(( num_alloc * instances_per_node )), on $num_nodes of $num_alloc nodes"
+echo "$(date '+%F %T') Healthy servers: $(ls $healthy_dir | wc -l) of $(( num_alloc * instances_per_node )), on $num_nodes of $num_alloc nodes ($(ls $failed_dir | wc -l) exited during startup)"
 if (( num_nodes == 0 )); then
     echo "FAILED: no vLLM server became healthy. Server logs in $job_log_dir"
     exit 1
