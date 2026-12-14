@@ -144,10 +144,8 @@ following the existing `docs/benchmarks/` convention in the torchtitan fork
 ## Open items
 
 - [x] Run Qwen3-0.6B and Qwen3-8B smoke recipes on Sunspot with the
-      metadata-preserving XPU attention path (FSDP12).
-- [ ] Rerun Qwen3-8B TP=2 on the metadata-preserving XPU path; the initial
-      TP=2 result used the invalidated causal-only fallback.
-- [ ] Run Muse Spark debug architecture smoke on Sunspot (random-init, no
+      metadata-preserving XPU attention path (FSDP12 and TP=2).
+- [x] Run Muse Spark debug architecture smoke on Sunspot (random-init, no
       gated weights).
 - [ ] Run Qwen3-8B smoke on Aurora.
 - [ ] Stage matching Qwen3/Qwen3.5 HF tokenizer assets for all runnable
@@ -158,8 +156,8 @@ following the existing `docs/benchmarks/` convention in the torchtitan fork
 - [ ] Confirm dataset staging path on Polaris/Sirius.
 - [ ] Define pass/fail thresholds (e.g. MFU within X% of reference).
 - [ ] DeepSeek V4 Flash/Pro: add production recipes and smoke on target scale.
-- [ ] Muse Spark: run random-init/fake-backend architecture validation, then a
-      real-weight smoke if checkpoint access is granted. Weight gating does not
-      block architecture-only runs.
+- [x] Muse Spark: checkpoint-free debug architecture smoke on Sunspot.
+- [ ] Muse Spark: validate the 816B-A42B architecture on a multi-node
+      allocation; real-weight runs additionally need the gated checkpoint.
 - [ ] Inkling-2 / Ergo: implement and numerically validate model support before
       adding them to the runnable matrix.
