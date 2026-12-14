@@ -2,11 +2,13 @@
 
 Cross-system results for the ALCF-4 LLM training benchmarks. Two tracks:
 
-- [`ezpz/`](ezpz/README.md) — `ezpz.examples.fsdp_tp` (from-scratch
-  Llama-style pretraining with FSDP2/TP; `agpt-2b` / `agpt-20b` presets).
-  This is the track with completed runs.
 - [`torchtitan/`](torchtitan/README.md) — TorchTitan (+ the `ezpz` fork for
-  XPU). Same intended metrics; currently scaffold, no runs recorded.
+  XPU). The current model matrix starts with Qwen3 / Qwen3.5 and has explicit
+  gates for DeepSeek V4, Muse Spark, Inkling-2, and Ergo.
+- [`ezpz/`](ezpz/README.md) — `ezpz.examples.fsdp_tp` (from-scratch
+  Llama-style pretraining with FSDP2/TP). Its completed `agpt-2b` /
+  `agpt-20b` runs are retained as legacy launcher-regression data, not as the
+  modern model benchmark.
 
 Each track has `pre/` (pre-training) and `post/` (post-training) suites with
 their own scripts and detailed reports. **This page is the rollup; it is not
@@ -18,7 +20,7 @@ report, the report is authoritative.
 | Item | Value |
 |---|---|
 | Example | `python3 -m ezpz.examples.fsdp_tp` (wrapped by `ezpz launch` via `ezpz submit`) |
-| Model | `agpt-2b` (1.99B params; 12L/2048d/256K vocab), TP=1, AC=`block`, `--loss-impl compiled` |
+| Model | legacy launcher baseline only: `agpt-2b` (1.99B params; 12L/2048d/256K vocab), TP=1, AC=`block`, `--loss-impl compiled` |
 | Data | `--dataset random` (synthetic tokens; keeps data I/O out of the measured path) |
 | Batch | `--batch-size 1` per rank |
 | Steps | `--train-iters 16`; iterations 1–2 discarded as warmup; mean/std over 3–16 |
@@ -32,7 +34,7 @@ from `max_compute_units`, 298–341 TFLOPS). FLOP counts are identical across
 machines for the same shape, so per-device MFU differences are real
 achieved-efficiency differences, not accounting differences.
 
-## Headline throughput (agpt-2b, steady state)
+## Legacy launcher throughput (agpt-2b, steady state)
 
 `tokens/s/GPU` and `tokens/s/node` are both shown because the machines have
 different GPU counts: **Polaris and Sirius have 4 GPUs/node; Aurora and
@@ -94,6 +96,10 @@ mismatch, not by the config. One caution for future runs: concurrent
 `ezpz submit --remote` calls overwrite each other's fixed
 `~/.ezpz-remote-job.sh`; submit serially or use per-job PBS scripts.
 
+The table above measures the launcher and transport, not a modern model
+architecture. New model-level results will be reported from the Qwen3 /
+Qwen3.5 matrix in [`torchtitan/pre/README.md`](torchtitan/pre/README.md).
+
 ## What the cross-system data says
 
 1. **Per GPU, A100 is ~1.9–2.3× a PVC tile; per node, PVC wins.**
@@ -149,9 +155,9 @@ Per-machine reports: [Sunspot](ezpz/pre/results/sunspot-matrix-2026-12-12.md),
 - **New throughput/scaling point:** add the row to the per-machine table in
   `ezpz/pre/results/`, then update the headline table above. Do not maintain
   a second copy in this file.
-- **New model/preset/dataset/checkpoint work:** follow `ezpz/pre/README.md`
-  and its open items (agpt-4b/10b presets, `agpt-20b` seq len, real vs
-  synthetic data, checkpoint/restart protocol).
+- **New model/preset/dataset/checkpoint work:** start from the modern matrix
+  in `torchtitan/pre/README.md`. The `ezpz/pre/README.md` AGPT preset work is
+  launcher regression coverage only.
 - **Torchtitan comparison:** same metric definitions, same global batch and
   seq len, under `torchtitan/pre/results/`. That directory does not exist
   yet because no runs have been recorded; create it with the first run.

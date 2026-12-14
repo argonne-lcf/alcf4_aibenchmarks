@@ -60,17 +60,18 @@ reporting.
 ## Results rollup
 
 [`training/README.md`](training/README.md) is the cross-system training results
-index: metric definitions, the agpt-2b steady-state throughput table (with
-per-GPU and per-node numbers), and the smoke-matrix status. Start there for
-measured numbers; the per-machine reports live under
-`training/ezpz/pre/results/`.
+index: metric definitions, the legacy agpt-2b steady-state launcher-throughput
+table (with per-GPU and per-node numbers), and the smoke-matrix status. Start
+there for measured numbers; the per-machine reports live under
+`training/ezpz/pre/results/`. The modern model matrix lives in
+`training/torchtitan/pre/`.
 
 ## Status
 
 `training/ezpz/pre/` has completed runs: a 20-arm smoke/config-coverage matrix
 on all four machines (2026-12-12) and a steady-state throughput/MFU sweep on
 all four machines (2026-12-14), including a cross-system transport finding
-(see the rollup). `training/torchtitan/`, `training/ezpz/post/`, and
-`inference/` remain **scaffold only**: READMEs describing the intended
-benchmark matrix, models, and metrics. No torchtitan or post-training runs are
-recorded yet.
+(see the rollup). `training/torchtitan/pre/` now defines the modern model matrix and runnable
+Qwen3/Qwen3.5 smoke recipes; its hardware results are still pending.
+`training/ezpz/post/`, and `inference/` remain **scaffold only**. No torchtitan
+or post-training runs are recorded yet.

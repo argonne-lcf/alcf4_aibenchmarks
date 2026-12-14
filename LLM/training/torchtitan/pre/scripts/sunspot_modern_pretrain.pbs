@@ -1,0 +1,56 @@
+#!/bin/bash --login
+#PBS -N qwen3-modern-smoke
+#PBS -l select=1
+#PBS -l walltime=00:30:00
+#PBS -l filesystems=tegu:home
+#PBS -l place=scatter
+#PBS -A datascience
+#PBS -q workq
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# One-node modern-model torchtitan smoke on Sunspot.
+#
+#   ezpz submit sunspot --workdir /lus/tegu/projects/datascience/foremans/scratch/alcf4-bench \
+#     LLM/training/torchtitan/pre/scripts/sunspot_modern_pretrain.pbs
+#
+# Defaults run qwen3_0_6b_2k. Override for another recipe by editing CONFIG
+# below or staging $PBS_O_WORKDIR/modern_job.env with `export CONFIG=...`.
+set -eo pipefail
+
+JOB_DIR="${PBS_O_WORKDIR:-$PWD}"
+cd "${JOB_DIR}"
+mkdir -p logs
+if [[ -f "${JOB_DIR}/modern_job.env" ]]; then
+    # shellcheck disable=SC1091
+    source "${JOB_DIR}/modern_job.env"
+fi
+
+FORK="${FORK:-/lus/tegu/projects/datascience/foremans/torchtitan-par-2026-12-14}"
+MODULE="${MODULE:-torchtitan_recipes.benchmarks.modern_pretrain}"
+CONFIG="${CONFIG:-qwen3_0_6b_2k}"
+OUTDIR="${OUTDIR:-${JOB_DIR}/outputs/${CONFIG}}"
+NPROC="${NPROC:-12}"
+NGPU_PER_NODE="${NGPU_PER_NODE:-12}"
+
+# Validated XPU module/venv setup for this checkout.
+export EZPZ_REPO="${EZPZ_REPO:-/lus/tegu/projects/datascience/foremans/ezpz-src-v0.41.0}"
+export PBS_O_WORKDIR="${JOB_DIR}"
+# shellcheck disable=SC1091
+source "${JOB_DIR}/xpu_venv_setup.sh" \
+    "${VENV:-/lus/tegu/projects/datascience/foremans/venvs/xpu-torch216-sync-5a7a622f16}"
+
+cd "${FORK}"
+mkdir -p "${OUTDIR}"
+export PYTHONUNBUFFERED=1
+export HF_HUB_OFFLINE=1
+export WANDB_MODE=offline
+
+echo "=== host=$(hostname) fork=${FORK} config=${CONFIG} nproc=${NPROC} outdir=${OUTDIR} ==="
+python3 -c 'import torch; print("torch", torch.__version__, "xpu", torch.xpu.device_count())'
+exec ezpz launch --nproc "${NPROC}" --ppn "${NGPU_PER_NODE}" -- \
+    python3 -m torchtitan.experiments.ezpz.train \
+        --module "${MODULE}" \
+        --config "${CONFIG}" \
+        --dump-folder "${OUTDIR}"

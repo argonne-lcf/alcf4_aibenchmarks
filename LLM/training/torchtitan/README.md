@@ -1,8 +1,10 @@
 # TorchTitan Benchmarks
 
 Benchmarks built on [TorchTitan](https://github.com/pytorch/torchtitan) using
-the `saforem2/torchtitan` fork (XPU/Aurora support, AuroraGPT model configs,
-`torchtitan_recipes/`, `torchtitan/experiments/ezpz/`).
+the `saforem2/torchtitan` fork (XPU/Aurora support, modern Qwen/DeepSeek/Muse
+recipes, `torchtitan_recipes/`, `torchtitan/experiments/ezpz/`). The active
+pre-training matrix is Qwen3/Qwen3.5 first; AuroraGPT configs are retained as
+legacy production/regression coverage.
 
 - [`pre/`](pre/README.md) — pre-training benchmarks
 - [`post/`](post/README.md) — post-training: SFT, RL (GRPO), DPO (planned)
