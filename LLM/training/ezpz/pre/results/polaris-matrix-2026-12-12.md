@@ -31,7 +31,7 @@ Loss = train_loss trace iter1→iter3 (random data, smoke only). dt = train step
 | 13 | agpt-2b | 2048 | 2 | 2 | none | compiled | off | debug | 8055432 | 0 | ~3m | 12.90→13.37→14.02 | TP=2 no AC |
 | 14 | agpt-2b | 2048 | 2 | 4 | block | compiled | off | debug-scaling | 8055198 | 0 | ~2.2m | 12.95→13.71→12.91 | peak reserved 18.5 GiB |
 | 15 | agpt-2b | 2048 | 2 | 8 | block | compiled | off | debug-scaling | 8055278 | 0 | ~3m | 12.92→14.09→13.54 | 8-node OK |
-| 16 | agpt-2b | 2048 | 2 | 16 | block | compiled | off | prod → small | 8055893 | pending | — | — | submitted via `-q prod` (routes to `small`; qstat confirms `queue = small`); direct `small` submissions were denied (`Access to queue is denied`); while queued PBS reports `Not Running: Insufficient amount of resource: queue_tags` |
+| 16 | agpt-2b | 2048 | 2 | 16 | block | compiled | off | prod → small | 8055893 | 0 | 3m04s | 12.95→14.10→13.62 | submitted via `-q prod` (routes to `small`; direct `small` submissions were denied); queued with `queue_tags` insufficient, then ran; 64 ranks, peak reserved 18.1 GiB, MFU ~1.11, ~23.5k tok/s |
 | 17 | agpt-20b | 2048 | 1 | 2 | block | compiled | off | debug | 8055437 | 1 | 2.1m | n/a | **CUDA OOM** — `torch.OutOfMemoryError` on all 8 ranks (39.49 GiB/GPU; ~37.6 GiB allocated by PyTorch) at first fwd/bwd |
 | 18 | agpt-20b | 2048 | 2 | 2 | block | compiled | off | debug | 8055445 | 1 | ~2m | n/a | **CUDA OOM** — same, all ranks |
 | 19 | agpt-20b | 2048 | 2 | 4 | block | compiled | off | debug-scaling | 8055213 | 0 | ~3.5m | 12.96→12.96→16.09 | loss uptick on iter 3 (random data, smoke) |
@@ -66,7 +66,7 @@ ezpz fetch <jobid> --remote polaris --lines 60
 
 ## Caveats / recommendations
 
-- Arm 16 (16-node, agpt-2b tp2) is submitted as 8055893 via `-q prod`, which routes to `small`. It was still queued at submission time (`Not Running: Insufficient amount of resource: queue_tags`); re-check with `qstat -f 8055893`. If `prod`→`small` is the sanctioned path, no separate authorization is needed; direct `small` remains denied for this account.
+- **Arm 16 (16-node, agpt-2b tp2) passed** via `-q prod` → routes to `small` (job 8055893, exit 0, 3m04s, loss 12.95→14.10→13.62, ~23.5k tok/s, peak reserved 18.1 GiB). Direct `small` remains denied for this account (`Access to queue is denied`); `prod` is the sanctioned route. `prod` is also the correct path for any future >10-node Polaris arm.
 - If a 20b/2-node result is required, it needs A100-80GB nodes or `--tp 4` at 2n (untested; tp4/2n likely still OOMs at 39.5 GB).
 - `ezpz fetch` output is tail-truncated; for exact metrics read `metrics-0.jsonl` on the remote (`metrics` dict per line, keys `train/loss`, `train/dt`).
 - Arm numbering vs job IDs are recorded above; wandb runs were created under project `ezpz.examples.fsdp_tp` (not disabled).

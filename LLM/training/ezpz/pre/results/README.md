@@ -5,7 +5,7 @@
 | Machine | File | Outcome |
 |---|---|---|
 | Sunspot | `sunspot-matrix-2026-12-12.md` | 20/20 exit 0 (`workq`, acct `datascience`) |
-| Polaris | `polaris-matrix-2026-12-12.md` | 17 exit 0; arms 17/18 (agpt-20b, 2 nodes) CUDA OOM; arm 16 blocked (`small` denied, >10 nodes needs more than `debug-scaling`) |
+| Polaris | `polaris-matrix-2026-12-12.md` | 18 exit 0 (incl. arm 16 via `prod`→`small`); arms 17/18 (agpt-20b, 2 nodes) CUDA OOM |
 | Sirius  | `sirius-matrix-2026-12-12.md`  | bring-up done; 17 exit 0; arms 17/18 OOM; arm 16 infeasible (14-node machine) |
 | Aurora  | `aurora-matrix-2026-12-12.md`  | **20/20 exit 0** (debug for ≤2 nodes; `debug-scaling` for 4–16 nodes after `large` and `capacity` both failed) |
 
