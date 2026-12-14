@@ -29,7 +29,7 @@ LLM/
 | Aurora | Intel Data Center GPU Max 1550 (XPU) | PBS | Primary XPU target; AuroraGPT production runs |
 | Sunspot | Intel Data Center GPU Max 1550 (XPU) | PBS | Aurora bring-up / 2-node validation |
 | Polaris | NVIDIA A100 (CUDA) | PBS | CUDA reference / cross-check |
-| Sirius | NVIDIA H100 (CUDA) | PBS | CUDA at scale; used for AGPT-v2 4B/10B hedge runs |
+| Sirius | NVIDIA A100-SXM4-40GB (CUDA) | PBS | CUDA at scale; used for AGPT-v2 4B/10B hedge runs |
 
 Primary development forks/repos (not vendored here):
 
@@ -57,8 +57,20 @@ seq len, precision, commit SHA of the training repo, dataset, and the above
 metrics. Follow the conventions in `2025/` and `../ViT/README.md` for FOM
 reporting.
 
+## Results rollup
+
+[`training/README.md`](training/README.md) is the cross-system training results
+index: metric definitions, the agpt-2b steady-state throughput table (with
+per-GPU and per-node numbers), and the smoke-matrix status. Start there for
+measured numbers; the per-machine reports live under
+`training/ezpz/pre/results/`.
+
 ## Status
 
-Everything under `training/` and `inference/` is currently **scaffold only**:
-READMEs describing the intended benchmark matrix, models, and metrics. Nothing
-here has been run yet. See each subdirectory for details.
+`training/ezpz/pre/` has completed runs: a 20-arm smoke/config-coverage matrix
+on all four machines (2026-12-12) and a steady-state throughput/MFU sweep on
+all four machines (2026-12-14), including a cross-system transport finding
+(see the rollup). `training/torchtitan/`, `training/ezpz/post/`, and
+`inference/` remain **scaffold only**: READMEs describing the intended
+benchmark matrix, models, and metrics. No torchtitan or post-training runs are
+recorded yet.
