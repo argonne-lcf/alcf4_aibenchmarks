@@ -26,7 +26,9 @@ sequence per microbatch, the local `tests/assets/c4_test` corpus, and the
 model's real tokenizer from `assets/hf/<repo>` (tokenizer/config files only;
 no weights are loaded). The corpus and tokenizer choices are for deterministic,
 offline smoke runs only: do not report them as production data-pipeline
-throughput or convergence.
+throughput or convergence. `muse_spark_debugmodel_512` is the exception to the
+2K/tokenizer convention: it uses the 512-token debug model, test tokenizer and
+test corpus, and random initialization (no checkpoint).
 
 | Family | Recipe | Flavor | Benchmark role | Parallelism |
 |---|---|---|---|---|
@@ -37,6 +39,7 @@ throughput or convergence.
 | Qwen3 | `qwen3_30b_a3b_2k` | 30B-A3B MoE | MoE/expert-parallel bring-up | FSDP, EP sweep |
 | Qwen3.5 | `qwen35_4b_2k` | 4B text-only | newer dense architecture | FSDP |
 | Qwen3.5 | `qwen35_35b_a3b_2k` | 35B-A3B text-only MoE | newer MoE architecture | FSDP, EP sweep |
+| Muse Spark | `muse_spark_debugmodel_512` | debug architecture | checkpoint-free architecture smoke; real full/sliding attention semantics | TP=2, FSDP=2, DP-replicate=3, EP=2 |
 
 Qwen3/Qwen3.5 checkpoints are public (`Qwen/Qwen3-0.6B`, `Qwen/Qwen3-8B`,
 `Qwen/Qwen3-32B`, `Qwen/Qwen3-30B-A3B`, `Qwen/Qwen3.5-4B`,
@@ -140,7 +143,12 @@ following the existing `docs/benchmarks/` convention in the torchtitan fork
 
 ## Open items
 
-- [x] Run Qwen3-0.6B and Qwen3-8B smoke recipes on Sunspot (FSDP12 and TP=2).
+- [x] Run Qwen3-0.6B and Qwen3-8B smoke recipes on Sunspot with the
+      metadata-preserving XPU attention path (FSDP12).
+- [ ] Rerun Qwen3-8B TP=2 on the metadata-preserving XPU path; the initial
+      TP=2 result used the invalidated causal-only fallback.
+- [ ] Run Muse Spark debug architecture smoke on Sunspot (random-init, no
+      gated weights).
 - [ ] Run Qwen3-8B smoke on Aurora.
 - [ ] Stage matching Qwen3/Qwen3.5 HF tokenizer assets for all runnable
       recipes and add production-data throughput recipes.
