@@ -8,6 +8,12 @@ discarded). ezpz v0.41.0 (Sunspot v0.41.0 staged from release tag, torch
 path; this is a compute-throughput number, not an end-to-end data-pipeline
 number.
 
+MFU/TFLOPS use ezpz's `compute_mfu` with the fake-tensor FLOP count (includes
+attention and backward) and the device peak table (A100 312 TFLOPS; PVC
+computed from `max_compute_units`, 298–341 TFLOPS). FLOP counts are identical
+across machines for the same shape, so per-device MFU differences are real
+achieved-efficiency differences, not accounting differences.
+
 ## Sunspot (12 XPU/node, PVC 64 GiB, workq, acct datascience)
 
 | Seq | Compile | Nodes | dt_mean ± std (s) | tok/s/GPU | MFU (%) | TFLOPS/GPU | peak GiB |
@@ -23,31 +29,16 @@ number.
 | 8192 | off | 4 | 1.5481 ± 0.0101 | 5292 ± 34 | 19.85 | 59.20 | 38.69 |
 | 8192 | on | 4 | 1.4318 ± 0.0173 | 5722 ± 69 | 21.47 | 64.02 | 38.69 |
 
-MFU/TFLOPS use ezpz's
-`compute_mfu` with `_PEAK_FLOPS` auto-detected (PVC dynamic: 512 ops/cycle ×
-max_compute_units × 1300 MHz) and the fake-tensor FlopCounterMode count, which
-includes attention and backward.
-
 ### Sunspot findings
 
-- **Compile helps 6–7%** at 2048/1n (4738→5060 tok/s/GPU), 7–10% at
-  8192/4n (5292→5722). Consistent across node counts.
-- **2B doesn't scale for free at this batch size**: at seq 8192, per-GPU
-  throughput falls 6380 (1n) → 5912 (2n) → 5722 (4n). That's 90.5% scaling
-  efficiency 1→2n and 89.7% 1→4n. Batch=1 per rank leaves no compute to hide
-  the all-gather / reduce-scatter — real campaigns need a larger batch or
-  grad accumulation to see these numbers improve.
-- **Seq 8192 beats 2048 per-GPU** (6380 vs 5060 at 1n compiled, +26%) —
-  the fixed-per-step overhead amortizes over 4× the tokens.
-- MFU here is 15–24% (computed with exact fake-tensor FLOPs); our earlier
-  sweep report said "TFLOPs ~60 at seq 8192" — that matches the 4n number.
-  2B is small for PVC; multi-node efficiency needs larger per-rank batch.
-- Peak memory at seq 8192 is ~39 GiB of 64 GiB per tile (61%). No OOM.
-- **Caveat: batch size 1.** These scaling numbers are the worst case for
-  strong-scaling efficiency; the same 2B model at a larger global batch or
-  with gradient accumulation would hide more of the FSDP all-gather behind
-  compute. Treat the per-GPU scaling curve as a lower bound and don't
-  extrapolate it to a production batch.
+- Compile helps 6–7% at 2048/1n (4738→5060 tok/s/GPU) and ~8% at 8192/4n
+  (5292→5722).
+- 2B at batch=1 does not scale for free: at 8192/on, per-GPU throughput falls
+  6380 (1n) → 5912 (2n) → 5722 (4n), i.e. 93% / 90% scaling efficiency.
+- Seq 8192 beats 2048 per GPU by ~26% at 1n compiled; fixed per-step overhead
+  amortizes over 4× the tokens. Peak memory at 8192 is ~39 GiB of 64 GiB.
+- **Caveat: batch size 1.** Treat the scaling curve as a lower bound; larger
+  global batches would hide more FSDP all-gather behind compute.
 
 ## Polaris (4× A100-40GB/node, debug/debug-scaling, acct AuroraGPT)
 
@@ -58,40 +49,33 @@ includes attention and backward.
 | 2048 | off | 2 | 4.1409 ± 0.2031 | 496 ± 21 | 1.49 | 4.65 | 20.03 |
 | 2048 | on | 2 | 4.4864 ± 0.3405 | 459 ± 36 | 1.38 | 4.30 | 20.03 |
 | 8192 | on | 1 | 0.5665 ± 0.0010 | 14461 ± 26 | 51.85 | 161.78 | 34.12 |
-| 8192 | on | 2 | 4.6650 ± 0.0090 | 1756 ± 3 | 6.30 | 19.65 | 28.47 |
-
-(4n rows still queued behind serial per-user debug-scaling slots; 1n/2n
-complete)
+| 8192 | on | 2 | 4.6105 ± 0.1071 | 1778 ± 42 | 6.37 | 19.89 | 28.47 |
 
 ### Cross-platform finding
 
-- **Single node: A100 systems are ~1.9–2.3× a PVC tile per device, but
-  PVC wins per node.** Polaris 1n does 9234 tok/s/GPU (2048) and 14461
-  (8192) vs Aurora's 4767 and 6352; both A100 systems match each other
-  and both XPU systems match each other within ~0.5%. FLOP counts are
-  identical (1.920e13 at 2048), so the per-device gap is achieved
-  efficiency (CUDA 13/torch 2.14 vs XPU/torch 2.16), not accounting.
-  Yet a Polaris node has 4 GPUs and an Aurora/Sunspot node has 12 tiles:
-  aggregate 2048/off is **36.9k tok/s/node (Polaris) vs 57.2k
-  (Aurora/Sunspot)**. Always report per-GPU *and* per-node.
+- **Single node: A100 systems are ~1.9–2.3× a PVC tile per device, but PVC
+  wins per node.** Polaris 1n does 9234 tok/s/GPU (2048) and 14461 (8192)
+  vs Aurora's 4767 and 6352; both A100 systems match each other and both
+  XPU systems match each other within ~0.5%. FLOP counts are identical
+  (1.920e13 at 2048), so the per-device gap is achieved efficiency
+  (CUDA 13/torch 2.14 vs XPU/torch 2.16), not accounting. Yet a Polaris
+  node has 4 GPUs and an Aurora/Sunspot node has 12 tiles: aggregate
+  2048/off is **36.9k tok/s/node (Polaris) vs 57.2k (Aurora/Sunspot)**.
+  Always report per-GPU *and* per-node.
 - **Multi-node separates cleanly by platform: XPU scales, A100 does not.**
-  At 2 nodes, Aurora/Sunspot retain ~80–90% per-GPU throughput
-  (Sunspot 4738→3829 at 2048/off; 5856→5461 at 8192/off), while Polaris
-  and Sirius collapse ~19× (9234→496 and 9227→458 at 2048/off). This is
-  a network-transport failure, not model scaling: on both A100 systems
-  NCCL reports `Count not open libibverbs.so` / `NET/IB : No device
-  found.` / `Using network Socket`, so FSDP collectives fall back to TCP
-  over the management Ethernet. `[INFERENCE]` the stock
-  `conda/2026-10-01`/`conda/2026-10-09` NCCL build is not finding the
+  At 2 nodes, Sunspot keeps 93% per-GPU throughput at 8192/on (6380→5912),
+  while Polaris and Sirius collapse ~19× (9234→496 and 9227→458 at
+  2048/off). On both A100 systems NCCL logs `Count not open
+  libibverbs.so`, `NET/IB : No device found.`, and selects `Using network
+  Socket`, so FSDP collectives fall back to TCP over the management
+  Ethernet. `[INFERENCE]` The stock conda NCCL build is not finding the
   libfabric/verbs plugin path; the RDMA hardware and libibverbs are
-  present on the nodes. Workarounds tested on Sirius (forcing
-  `NCCL_IB_HCA=mlx5_0`) did not change the selected transport.
+  present on the nodes.
 - **The 3-iteration smoke matrix's "~35–44 TFLOPS/GPU on every machine"
-  was a startup artifact, not a benchmark result.** Per-step steady state
-  is 0.22 s on Polaris and 0.43 s on Aurora/Sunspot, but the 3-iter
-  average was dominated by 5–27 s init/compile iterations. For
-  throughput, ≥16 iters with warmup discarded is the minimum useful
-  measurement.
+  was a startup artifact, not a benchmark result.** Steady state is
+  0.22 s on Polaris and 0.43 s on Aurora/Sunspot, but the 3-iter average
+  was dominated by 5–27 s init/compile iterations. For throughput, ≥16
+  iters with warmup discarded is the minimum useful measurement.
 
 ## Aurora (12 XPU/node, PVC 64 GiB, debug/debug-scaling, acct AuroraGPT)
 
@@ -100,13 +84,15 @@ complete)
 | 2048 | off | 1 | 0.4296 ± 0.0018 | 4767 ± 20 | 14.99 | 44.69 | 19.68 |
 | 2048 | on | 1 | 0.4051 ± 0.0023 | 5055 ± 29 | 15.90 | 47.40 | 19.68 |
 | 2048 | off | 2 | 0.5457 ± 0.0023 | 3753 ± 16 | 11.80 | 35.19 | 19.38 |
+| 2048 | on | 2 | 0.5155 ± 0.0043 | 3973 ± 33 | 12.49 | 37.25 | 19.38 |
 | 8192 | on | 1 | 1.2897 ± 0.0119 | 6352 ± 58 | 23.83 | 71.07 | 39.22 |
 | 8192 | off | 4 | 1.5562 ± 0.0118 | 5264 ± 40 | 19.75 | 58.90 | 38.69 |
 | 8192 | on | 4 | 1.4511 ± 0.0096 | 5646 ± 37 | 21.18 | 63.16 | 38.69 |
 
-(2n compiled configs still queued; 1n/4n complete)
+(2n compiled row is present; 8192/on/2n did not run — its queue entry
+expired and the PBS id was reused by an unrelated job.)
 
-### Aurora findings so far
+### Aurora findings
 
 - **Aurora and Sunspot agree within ~0.5% at every matched point**
   (2048/off/1n 4767 vs 4738; 2048/on/1n 5055 vs 5060; 8192/on/1n 6352
@@ -158,19 +144,27 @@ changes on our side. Sweep jobs 34643–34650, IB A/B jobs 34652–34656.
   TCP over the management Ethernet. Forcing `NCCL_IB_HCA=mlx5_0` does not
   change it (A/B above); Polaris has the same `hsn0`/`ib0` interfaces and
   the same failure mode.
-- The host does have usable RDMA hardware: `ibv_devinfo` lists `mlx5_0`
-  (PORT_ACTIVE), `/usr/lib64/libibverbs.so` is installed, and
-  `/dev/infiniband/uverbs0`/`uverbs1` exist. So the hardware/driver and
-  verbs library are present; NCCL's IB/net plugin in the `conda/2026-10-09`
-  CUDA-13.3 stack is what fails to use them. `[INFERENCE]` likely a missing
-  or mismatched NCCL net/env plugin (`libnccl-net.so` / `libnccl-env.so`
-  were also absent from the plugin path) or an RDMA-namespace/permission
-  issue on compute nodes. This needs ALCF or an NCCL-aware env fix; it is
-  not something the benchmark config can route around.
-- Practical consequence: **Sirius multi-node results from the 2026-12-12
+- The host has usable RDMA hardware (`ibv_devinfo` shows `mlx5_0`
+  PORT_ACTIVE, `/usr/lib64/libibverbs.so` is installed, and
+  `/dev/infiniband/uverbs0`/`uverbs1` exist); NCCL's IB/net plugin in the
+  conda CUDA-13.3 stack is what fails to use it. `[INFERENCE]` likely a
+  missing/mismatched NCCL plugin or RDMA-namespace/permission issue; not
+  something the benchmark config can route around.
+- Practical consequence: **Sirius multi-node numbers from the 2026-12-12
   smoke matrix are not meaningful throughput numbers** — they all ran over
   the same degraded socket path (and 3-iter runs wouldn't have shown it
   clearly anyway). Single-node Sirius is fine.
+
+## Status
+
+Complete for 1-node configs on all four machines, Sunspot 2n/4n, Aurora
+2n (2048 only), Sirius 2n/4n (including the IB A/B), and Polaris 2n.
+Aurora 8192/on at 2 nodes did not run (its queue entry expired and the
+PBS id was reused by an unrelated job); Polaris 4n was cancelled because
+the socket-degraded transport makes it uninformative. The Polaris
+HSN-transport probe also never started, so no transport workaround is
+claimed. Nothing here changes the two main conclusions: A100 > PVC per
+device, and A100 multi-node is broken by NCCL falling back to sockets.
 
 ## Reproduce
 
@@ -183,5 +177,8 @@ ezpz submit --remote <host> -N <n> -q <queue> -A <acct> -t 00:25:00 \
     --dataset random --train-iters 16 --batch-size 1 --tp 1 \
     --activation-checkpoint block --loss-impl compiled [--compile] \
     --outdir outputs/<job>
-# collect: python3 /tmp/tpf_collect.py (reads metrics-0.jsonl per outdir)
+# collect (run on the login node where results live, or copy the JSONLs):
+#   python3 scripts/collect_fsdp_tp.py <outdir-base> <prefix>
+# e.g. sunspot: python3 scripts/collect_fsdp_tp.py \
+#   /lus/tegu/projects/datascience/foremans/scratch/alcf4-bench/outputs s-
 ```

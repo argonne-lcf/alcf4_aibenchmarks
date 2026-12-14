@@ -45,37 +45,37 @@ Sunspot have 12 tiles/node.** Per-node = per-GPU × GPUs/node.
 
 | Machine | GPUs/node | Seq | Compile | Nodes | step (s) | tok/s/GPU | tok/s/node | MFU (%) | peak GiB |
 |---|---:|---:|---|---:|---:|---:|---:|---:|---:|
-| Sunspot (PVC) | 12 | 2048 | off | 1 | 0.4322 | 4,738 | 56,856 | 14.90 | 19.68 |
-| Sunspot (PVC) | 12 | 2048 | on | 1 | 0.4048 | 5,060 | 60,720 | 15.91 | 19.68 |
-| Sunspot (PVC) | 12 | 2048 | off | 2 | 0.5349 | 3,829 | 45,948 | 12.04 | 19.38 |
-| Sunspot (PVC) | 12 | 2048 | on | 2 | 0.5070 | 4,040 | 48,480 | 12.70 | 19.38 |
-| Sunspot (PVC) | 12 | 8192 | off | 1 | 1.3990 | 5,856 | 70,272 | 21.97 | 39.22 |
-| Sunspot (PVC) | 12 | 8192 | on | 1 | 1.2842 | 6,380 | 76,560 | 23.94 | 39.22 |
-| Sunspot (PVC) | 12 | 8192 | off | 2 | 1.5002 | 5,461 | 65,532 | 20.49 | 38.92 |
-| Sunspot (PVC) | 12 | 8192 | on | 2 | 1.3857 | 5,912 | 70,944 | 22.18 | 38.92 |
-| Sunspot (PVC) | 12 | 8192 | off | 4 | 1.5481 | 5,292 | 63,504 | 19.85 | 38.69 |
-| Sunspot (PVC) | 12 | 8192 | on | 4 | 1.4318 | 5,722 | 68,664 | 21.47 | 38.69 |
+| Sunspot (PVC) | 12 | 2048 | off | 1 | 0.4322 | 4,738 | 56,858 | 14.90 | 19.68 |
+| Sunspot (PVC) | 12 | 2048 | on | 1 | 0.4048 | 5,060 | 60,716 | 15.91 | 19.68 |
+| Sunspot (PVC) | 12 | 2048 | off | 2 | 0.5349 | 3,829 | 45,950 | 12.04 | 19.38 |
+| Sunspot (PVC) | 12 | 2048 | on | 2 | 0.5070 | 4,040 | 48,474 | 12.70 | 19.38 |
+| Sunspot (PVC) | 12 | 8192 | off | 1 | 1.3990 | 5,856 | 70,268 | 21.97 | 39.22 |
+| Sunspot (PVC) | 12 | 8192 | on | 1 | 1.2842 | 6,380 | 76,559 | 23.94 | 39.22 |
+| Sunspot (PVC) | 12 | 8192 | off | 2 | 1.5002 | 5,461 | 65,531 | 20.49 | 38.92 |
+| Sunspot (PVC) | 12 | 8192 | on | 2 | 1.3857 | 5,912 | 70,946 | 22.18 | 38.92 |
+| Sunspot (PVC) | 12 | 8192 | off | 4 | 1.5481 | 5,292 | 63,500 | 19.85 | 38.69 |
+| Sunspot (PVC) | 12 | 8192 | on | 4 | 1.4318 | 5,722 | 68,668 | 21.47 | 38.69 |
 | Aurora (PVC) | 12 | 2048 | off | 1 | 0.4296 | 4,767 | 57,204 | 14.99 | 19.68 |
-| Aurora (PVC) | 12 | 2048 | on | 1 | 0.4051 | 5,055 | 60,660 | 15.90 | 19.68 |
-| Aurora (PVC) | 12 | 2048 | off | 2 | 0.5457 | 3,753 | 45,036 | 11.80 | 19.38 |
-| Aurora (PVC) | 12 | 8192 | on | 1 | 1.2897 | 6,352 | 76,224 | 23.83 | 39.22 |
-| Aurora (PVC) | 12 | 8192 | off | 4 | 1.5562 | 5,264 | 63,168 | 19.75 | 38.69 |
-| Aurora (PVC) | 12 | 8192 | on | 4 | 1.4511 | 5,646 | 67,752 | 21.18 | 38.69 |
-| Polaris (A100-40GB) | 4 | 2048 | off | 1 | 0.2218 | 9,234 | 36,936 | 27.75 | 20.98 |
+| Aurora (PVC) | 12 | 2048 | on | 1 | 0.4051 | 5,055 | 60,664 | 15.90 | 19.68 |
+| Aurora (PVC) | 12 | 2048 | off | 2 | 0.5457 | 3,753 | 45,035 | 11.80 | 19.38 |
+| Aurora (PVC) | 12 | 2048 | on | 2 | 0.5155 | 3,973 | 47,678 | 12.49 | 19.38 |
+| Aurora (PVC) | 12 | 8192 | on | 1 | 1.2897 | 6,352 | 76,229 | 23.83 | 39.22 |
+| Aurora (PVC) | 12 | 8192 | off | 4 | 1.5562 | 5,264 | 63,173 | 19.75 | 38.69 |
+| Aurora (PVC) | 12 | 8192 | on | 4 | 1.4511 | 5,646 | 67,747 | 21.18 | 38.69 |
+| Polaris (A100-40GB) | 4 | 2048 | off | 1 | 0.2218 | 9,234 | 36,937 | 27.75 | 20.98 |
 | Polaris (A100-40GB) | 4 | 2048 | on | 1 | 0.1999 | 10,243 | 40,972 | 30.78 | 20.98 |
-| Polaris (A100-40GB) | 4 | 8192 | on | 1 | 0.5665 | 14,461 | 57,844 | 51.85 | 34.12 |
-| Polaris (A100-40GB) | 4 | 2048 | off | 2 | 4.1409 | 496 | 1,984 | 1.49 | 20.03 |
+| Polaris (A100-40GB) | 4 | 2048 | off | 2 | 4.1409 | 496 | 1,982 | 1.49 | 20.03 |
 | Polaris (A100-40GB) | 4 | 2048 | on | 2 | 4.4864 | 459 | 1,836 | 1.38 | 20.03 |
-| Polaris (A100-40GB) | 4 | 8192 | on | 2 | 4.6105 | 1,778 | 7,112 | 6.37 | 28.47 |
+| Polaris (A100-40GB) | 4 | 8192 | on | 1 | 0.5665 | 14,461 | 57,843 | 51.85 | 34.12 |
+| Polaris (A100-40GB) | 4 | 8192 | on | 2 | 4.6105 | 1,778 | 7,111 | 6.37 | 28.47 |
 | Sirius (A100-40GB) | 4 | 2048 | off | 1 | 0.2220 | 9,227 | 36,908 | 27.73 | 20.98 |
 | Sirius (A100-40GB) | 4 | 2048 | on | 1 | 0.1996 | 10,260 | 41,040 | 30.83 | 20.98 |
-| Sirius (A100-40GB) | 4 | 8192 | on | 1 | 0.5691 | 14,395 | 57,580 | 51.62 | 34.12 |
 | Sirius (A100-40GB) | 4 | 2048 | off | 2 | 4.5045 | 458 | 1,832 | 1.38 | 20.03 |
-| Sirius (A100-40GB) | 4 | 2048 | on | 2 | 4.0944 | 500 | 2,000 | 1.50 | 20.03 |
-| Sirius (A100-40GB) | 4 | 8192 | on | 2 | 4.2123 | 1,945 | 7,780 | 6.97 | 28.47 |
-| Sirius (A100-40GB) | 4 | 8192 | off | 4 | 4.8084 | 1,711 | 6,844 | 6.13 | 27.78 |
+| Sirius (A100-40GB) | 4 | 2048 | on | 2 | 4.0944 | 500 | 2,002 | 1.50 | 20.03 |
+| Sirius (A100-40GB) | 4 | 8192 | on | 1 | 0.5691 | 14,395 | 57,580 | 51.62 | 34.12 |
+| Sirius (A100-40GB) | 4 | 8192 | on | 2 | 4.2123 | 1,945 | 7,779 | 6.97 | 28.47 |
+| Sirius (A100-40GB) | 4 | 8192 | off | 4 | 4.8084 | 1,711 | 6,843 | 6.13 | 27.78 |
 | Sirius (A100-40GB) | 4 | 8192 | on | 4 | 4.4767 | 1,830 | 7,320 | 6.56 | 27.78 |
-
 Full per-config tables, std-dev, and IB A/B results:
 [`ezpz/pre/results/throughput-sweep-2026-12-14.md`](ezpz/pre/results/throughput-sweep-2026-12-14.md).
 
@@ -146,9 +146,11 @@ Per-machine reports: [Sunspot](ezpz/pre/results/sunspot-matrix-2026-12-12.md),
 
 ## Known gaps
 
-- 2n compiled and 4n rows for Aurora/Polaris were still queued behind
-  per-user serial debug/debug-scaling slots when this rollup was written;
-  the collector fills them in when they run.
+- Aurora 8192/on at 2 nodes and the Polaris 4n row were not collected: the
+  former's queue entry expired/was reclaimed (PBS id reused), the latter
+  was cancelled because the socket transport makes it uninformative. The
+  Polaris HSN-transport probe also never started, so no transport
+  workaround is claimed.
 - `Sirius` multi-node needs an NCCL transport fix before multi-node
   throughput numbers are meaningful; single-node is valid.
 - No torchtitan runs are recorded yet, so there is no cross-framework
