@@ -14,3 +14,27 @@ Arm numbering: 1–20 as in `matrix-spec.md`. Common settings: `--dataset random
 ## Throughput/MFU sweep (2026-12-14)
 
 `throughput-sweep-2026-12-14.md` — agpt-2b steady-state throughput with `--train-iters 16` (warmup 1–2 discarded), `--activation-checkpoint block`, `--loss-impl compiled`, varying `--seq-len {2048,8192}`, `--compile {off,on}`, and node count on Sunspot, Aurora, Polaris, Sirius. Key result: single-node A100 ≈ 2–2.3× a PVC tile per GPU (PVC ahead per node); XPU scales across nodes while both A100 systems collapse ~19× at 2 nodes because NCCL falls back to sockets (no usable IB device). Collector: `scripts/collect_fsdp_tp.py`.
+
+## Parallelism regimes (2026-12-14)
+
+`parallelism-matrix-spec.md` — three-regime matrix (replicated DP; TP +
+replicated DP; TP + PP + DP). The default `fsdp_tp` config is FSDP2
+sharding, not replicated DDP, and has no pipeline parallelism, so these are
+separate configs/tracks.
+
+`parallelism-smoke-2026-12-14.md` — Sunspot bring-up results:
+
+- Replicated DP (`xl`, 1 node, job 12487940): 4,044 tok/s/GPU, MFU 10.98%.
+- TP=4 + replicated DP (`agpt-2b`, 1 node, job 12487942): 1,105 tok/s/GPU,
+  MFU 3.47% — ~4.3× slower per GPU than flat FSDP sharding on the same
+  model (4,738 tok/s/GPU). `[INFERENCE]` replicated 256K-vocab embedding
+  and full-model gradient reduction dominate at this scale.
+- TP+PP+DP (`agpt-20b`, torchtitan): blocked by a torch/fork mismatch —
+  the fork passes `loss_kwarg_mbs` per microbatch, which the installed
+  torch 2.16 dev does not support. The `release/0.4` compatibility shim
+  targets exact torch 2.15.0 and refuses the dev build. See the report for
+  unblock options.
+
+Also records an `ezpz submit --remote` race: concurrent generated-command
+submissions overwrite the fixed `~/.ezpz-remote-job.sh`; use per-job PBS
+scripts or serialize.

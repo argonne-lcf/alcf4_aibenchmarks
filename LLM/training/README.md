@@ -79,6 +79,21 @@ Sunspot have 12 tiles/node.** Per-node = per-GPU × GPUs/node.
 Full per-config tables, std-dev, and IB A/B results:
 [`ezpz/pre/results/throughput-sweep-2026-12-14.md`](ezpz/pre/results/throughput-sweep-2026-12-14.md).
 
+## Parallelism regimes (separate from the table above)
+
+The table above holds parallelism fixed at flat FSDP2 sharding. The
+three-regime matrix — replicated DP, TP + replicated DP, and TP + PP + DP —
+is specified and smoke-tested separately:
+
+- Spec: [`ezpz/pre/results/parallelism-matrix-spec.md`](ezpz/pre/results/parallelism-matrix-spec.md)
+- Sunspot results: [`ezpz/pre/results/parallelism-smoke-2026-12-14.md`](ezpz/pre/results/parallelism-smoke-2026-12-14.md)
+
+Regimes 1 (replicated DP) and 2 (TP=4 + replicated DP) pass. Regime 3
+(TP+PP+DP on torchtitan) is blocked by a torch/fork `loss_kwarg_mbs` API
+mismatch, not by the config. One caution for future runs: concurrent
+`ezpz submit --remote` calls overwrite each other's fixed
+`~/.ezpz-remote-job.sh`; submit serially or use per-job PBS scripts.
+
 ## What the cross-system data says
 
 1. **Per GPU, A100 is ~1.9–2.3× a PVC tile; per node, PVC wins.**
