@@ -7,8 +7,11 @@ headline architecture. These are **smoke / feasibility runs**, not production
 throughput or convergence claims.
 
 - Machine: Sunspot, 1 node × 12 Intel Data Center GPU Max 1550 tiles
-- Job IDs: `12488001` (Qwen3-0.6B), `12488002` (Qwen3-8B FSDP), `12488006`
-  (Qwen3-8B TP=2)
+- Job IDs: `12488028` (corrected Qwen3-0.6B) and `12488034` (corrected
+  Qwen3-8B FSDP). The earlier `12488001` (Qwen3-0.6B), `12488002` (Qwen3-8B
+  FSDP), and `12488006` (Qwen3-8B TP=2) runs used the first causal-only XPU
+  fallback and are retained only as bring-up history; see the correction note
+  below.
 - Framework: torchtitan fork `fix/ezpz-rl-passconfig` plus the benchmark
   changes in this PR; torch `2.16.0.dev20261015+xpu`; ezpz `0.41.0`
 - Launcher: `ezpz launch --nproc 12 --ppn 12 -- python3 -m
@@ -18,10 +21,14 @@ throughput or convergence claims.
 - Data: local `tests/assets/c4_test`; tokenizer/config from `assets/hf/<repo>`
   (real Qwen tokenizer, no weights loaded)
 - Precision: bf16 default; activation remat `DefaultActivationRematConfig`
-- XPU attention: `XPUFullAttentionTransform` replaces full-attention
-  `VarlenInnerAttention` with the fork's `XPUScaledDotProductAttention`
-  (OVERRIDEABLE/MATH SDPA). This is required because
+- XPU attention: `XPUFullAttentionTransform` replaces `VarlenInnerAttention`
+  (including sliding-window variants) with the fork's SDPA adapter. The
+  adapter builds a dense mask from `VarlenAttentionMetadata`, preserving
+  packed-document boundaries and sliding windows while using
+  OVERRIDEABLE/MATH SDPA. This is required because
   `aten._flash_attention_forward` is not implemented for XPU in this torch.
+  The first version of this fallback used plain causal SDPA and was
+  semantically wrong for packed documents; it has been replaced.
 - Accelerator graphs: **disabled**. XPU + oneCCL with `CCL_OP_SYNC=1` cannot
   capture collectives (`wait method cannot be used for an event associated
   with a command graph`).
@@ -35,24 +42,33 @@ from torchtitan's metrics processor; aggregate = 12 × tps.
 
 | Model | Parallelism | Steps 2–20 tps/GPU | Steps 2–20 TFLOP/s/GPU | Steps 2–20 MFU | Steps 15–20 tps/GPU | Steps 15–20 MFU | Peak memory | Final loss |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Qwen3-0.6B (596.0M) | FSDP, dp_shard=12 | 4,919.8 | 19.08 | 6.40% | 4,906.7 | 6.45% | 4.46 GiB (6.97%) | 8.14136 |
-| Qwen3-8B (8.191B) | FSDP, dp_shard=12 | 1,110.8 | 51.31 | 17.21% | 1,113.2 | 17.28% | 26.42 GiB (41.29%) | 9.00497 |
-| Qwen3-8B (8.191B) | TP=2 + FSDP, dp_shard=6 | 666.1 | 30.81 | 10.33% | 668.8 | 10.41% | 19.26 GiB (30.10%) | 8.46770 |
+| Qwen3-0.6B (596.0M) | FSDP, dp_shard=12 | 2,802.5 | 10.87 | 3.65% | 2,804.5 | 3.68% | 13.46 GiB (21.03%) | 8.12308 |
+| Qwen3-8B (8.191B) | FSDP, dp_shard=12 | 756.9 | 34.95 | 11.72% | 758.2 | 11.77% | 48.53 GiB (75.88%) | 8.22464 |
 
-Raw final-step values (20): 0.6B 4,928 tps / 19.19 TFLOP/s / 6.44% MFU;
-8B FSDP 1,113 tps / 51.46 / 17.26%; 8B TP=2 668 tps / 31.10 / 10.43%.
+Raw final-step values (20): 0.6B 2,805 tps / 10.93 TFLOP/s / 3.66% MFU;
+8B FSDP 757 tps / 34.98 TFLOP/s / 11.73% MFU.
+
+### Correction to the earlier rows
+
+The initial 0.6B (4,919.8 tps/GPU, 6.40% MFU), 8B FSDP (1,110.8 tps/GPU,
+17.21% MFU), and 8B TP=2 (666.1 tps/GPU, 10.33% MFU) rows were measured with
+a first-pass XPU fallback that used plain causal SDPA. That path did not
+preserve packed-document boundaries, so it is **not** a valid model-semantics
+baseline. It has been replaced by the metadata-masked SDPA described above,
+with numerical tests against explicit per-document attention. The corrected
+8B FSDP row is now included above. The 8B TP=2 run still needs to be repeated
+on the corrected path.
 
 ## Interpretation
 
-- Qwen3-8B FSDP is the first useful modern-model baseline on Sunspot: about
-  13.3k tokens/s/node and 17.2% MFU at 2K sequence length, batch one sequence
+- Qwen3-8B FSDP is a valid modern-model baseline on the corrected path:
+  about 9.1k tokens/s/node and 11.7% MFU at 2K sequence length, one sequence
   per rank. It is a starting point, not an optimized result.
-- TP=2 reduces peak memory (26.42 → 19.26 GiB) but costs about 40% throughput
-  at this small batch. That is the expected TP trade-off at one sequence per
-  rank; larger microbatches, sequence lengths, and multi-node runs are needed
-  before choosing a production parallelism regime.
-- The 0.6B row is a launcher/regression anchor only. It is not a useful
-  efficiency target on 12 tiles.
+- The corrected 0.6B row is a launcher/regression anchor only. The
+  metadata-masked fallback is intentionally correctness-first and much slower
+  than FlashAttention; it is not a competitive attention implementation yet.
+- The earlier TP=2 comparison is invalid and must be rerun on the corrected
+  path before making a TP trade-off claim.
 
 ## Caveats
 
@@ -71,8 +87,9 @@ Raw final-step values (20): 0.6B 4,928 tps / 19.19 TFLOP/s / 6.44% MFU;
 On Sunspot under
 `/lus/tegu/projects/datascience/foremans/scratch/alcf4-bench/logs/`:
 
-- `12488001.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov.OU`
-- `12488002.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov.OU`
-- `12488006.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov.OU`
+- Corrected: `12488028.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov.OU`
+  (0.6B) and `12488034.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov.OU` (8B).
+- Invalidated first-pass fallback: `12488001...`, `12488002...`,
+  `12488006...` (full names use the same suffix).
 
 Rank-0 JSONL logs are under `logs/torchtitan.experiments.ezpz.train/`.
