@@ -3,9 +3,10 @@
 Status: **modernized model matrix defined; Qwen3 smoke and tuning runs
 recorded on Sunspot** (see
 [`results/sunspot-qwen3-modern-2026-12-14.md`](results/sunspot-qwen3-modern-2026-12-14.md)).
-The current Qwen3-8B tuning leader is `qwen3_8b_2k_flex_mb2` at 23.10% MFU
-and 1,493.8 tokens/s/GPU. The historical `agpt-2b` throughput table in the
-parent rollup remains a launcher/regression baseline, not the representative
+The current Qwen3-8B throughput leader is `qwen3_8b_2k_flex_mb4` at 1,792.4
+tokens/s/GPU; `qwen3_8b_2k_flex_mb2` is the lower-memory alternative at
+1,493.8 tokens/s/GPU. The historical `agpt-2b` throughput table in the parent
+rollup remains a launcher/regression baseline, not the representative
 modern-model result.
 
 ## Goal
@@ -40,6 +41,7 @@ test corpus, and random initialization (no checkpoint).
 | Qwen3 | `qwen3_8b_2k_flex` | 8B dense | packed-document FlexAttention tuning candidate | FSDP |
 | Qwen3 | `qwen3_8b_2k_flex_mb2` | 8B dense | FlexAttention, two sequences per DP rank | FSDP |
 | Qwen3 | `qwen3_8b_2k_flex_mb4` | 8B dense | FlexAttention, four sequences per DP rank | FSDP |
+| Qwen3 | `qwen3_8b_2k_flex_mb6` | 8B dense | FlexAttention, six sequences per DP rank; config-validated, not run | FSDP |
 | Qwen3 | `qwen3_8b_2k_flex_fullremat` | 8B dense | FlexAttention + full activation recomputation | FSDP |
 | Qwen3 | `qwen3_8b_2k_flex_fullremat_mb2` | 8B dense | full remat, two sequences per DP rank | FSDP |
 | Qwen3 | `qwen3_8b_2k_tp2` | 8B dense | TP + sequence-parallel regime | TP=2, FSDP |
@@ -154,7 +156,8 @@ following the existing `docs/benchmarks/` convention in the torchtitan fork
 - [x] Run Qwen3-0.6B and Qwen3-8B smoke recipes on Sunspot with the
       metadata-preserving XPU attention path (FSDP12 and TP=2).
 - [x] Tune Qwen3-8B on Sunspot: packed-Flex, activation remat, and
-      microbatch sweep. Current leader `qwen3_8b_2k_flex_mb2` at 23.10% MFU.
+      microbatch sweep. Throughput leader `qwen3_8b_2k_flex_mb4` at
+      1,792.4 tokens/s/GPU.
 - [ ] Re-test Qwen3-8B TP=2 on the packed-Flex path; the existing TP=2 row
       is the slower metadata-masked SDPA control.
 - [x] Run Muse Spark debug architecture smoke on Sunspot (random-init, no

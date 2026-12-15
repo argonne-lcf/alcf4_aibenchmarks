@@ -13,7 +13,7 @@ throughput or convergence claims.
   (Qwen3-8B TP=2) runs used the first causal-only XPU fallback and are
   retained only as bring-up history; see the correction note below.
 - Framework: torchtitan fork `fix/ezpz-rl-passconfig`; benchmark recipes
-  through `13cafdf8c`; attention/probe changes through `a5fb09519`;
+  through `732068897`; attention/probe changes through `a5fb09519`;
   torch `2.16.0.dev20261015+xpu`; ezpz `0.41.0`
 - Launcher: `ezpz launch --nproc 12 --ppn 12 -- python3 -m
   torchtitan.experiments.ezpz.train`
@@ -55,6 +55,7 @@ handles the occasional windowed-timer artifact without hiding raw data.
 | Qwen3-8B, `qwen3_8b_2k_flex_fullremat` | FSDP12; 2048; full | 978.1 | 978.0 | 45.17 | 15.15% | 972.8 | 20.06 GiB (31.35%) | 8.29883 |
 | **Qwen3-8B, `qwen3_8b_2k_flex_mb2`** | **FSDP12; 4096; default** | **1,493.8** | **1,494.0** | **68.89** | **23.10%** | **1,504.3** | **32.07 GiB (50.13%)** | **8.03436** |
 | Qwen3-8B, `qwen3_8b_2k_flex_fullremat_mb2` | FSDP12; 4096; full | 1,293.6 | 1,292.0 | 59.64 | 20.00% | 1,301.0 | 20.74 GiB (32.41%) | 8.13159 |
+| **Qwen3-8B, `qwen3_8b_2k_flex_mb4`** | **FSDP12; 8192; default** | **1,792.4** | **1,787.0** | **68.71** | **23.04%** | **1,794.5** | **44.71 GiB (69.87%)** | **8.26630** |
 
 Exclusions: `qwen3_8b_2k_flex_fullremat` step 18 had nonpositive tps (-6).
 `qwen3_8b_2k_flex_fullremat_mb2` steps 11 and 12 were low outliers (422 and
@@ -79,11 +80,12 @@ with numerical tests against explicit per-document attention. Both corrected
 
 ## Interpretation
 
-- **Recommended current production candidate: `qwen3_8b_2k_flex_mb2`.**
-  Packed-document FlexAttention plus two 2K sequences per DP rank reaches
-  about 17.9k tokens/s/node and 23.1% MFU at 32.07 GiB. That is 97% higher
-  throughput and 34% lower memory than the original SDPA control
-  (1,493.8 vs 756.9 tps/GPU; 48.53 → 32.07 GiB).
+- **Recommended throughput config: `qwen3_8b_2k_flex_mb4`.**
+  Packed-document FlexAttention with four 2K sequences per DP rank reaches
+  about 21.5k tokens/s/node at 44.71 GiB. That is 20% higher throughput than
+  microbatch 2 and 2.37x the original SDPA control (1,792.4 vs 756.9
+  tps/GPU). Use `qwen3_8b_2k_flex_mb2` when memory headroom matters more:
+  1,493.8 tps/GPU at 32.07 GiB.
 - Packed Flex alone (microbatch 1) already improves throughput by 44% and
   cuts memory by 46% versus the SDPA control. Microbatch 2 recovers
   additional efficiency: 23.1% vs 16.95% MFU.
@@ -91,6 +93,17 @@ with numerical tests against explicit per-document attention. Both corrected
   20.74 GiB (35% less than default remat) but costs about 13% throughput
   (1,293.6 vs 1,493.8 tps/GPU). At microbatch 1 it costs about 11% versus
   default remat (978.1 vs 1,093.9).
+- Microbatch 4 is the throughput leader: 1,792.4 tps/GPU at 44.71 GiB,
+  another 20% over microbatch 2. It leaves about 19 GiB of headroom on a
+  64 GiB tile; microbatch 2 is the safer lower-memory default for larger
+  sequence lengths or less predictable production data. A microbatch-6
+  recipe is config-validated only; its first run was intentionally stopped
+  to keep the sweep focused, so no mb6 result is claimed.
+- MFU is not a reliable cross-row comparison here. Torchtitan computes
+  per-step FLOPs from packed-document positions, so the same microbatch can
+  report 20.9–25.1% MFU across steps while throughput stays near 1.8k
+  tokens/s. Compare tokens/s at fixed global batch first; use MFU only as a
+  rough efficiency indicator.
 - On the corrected SDPA path, TP=2 reduces memory (48.53 → 31.21 GiB) but
   costs about 31% throughput at this small batch. Re-test TP on Flex before
   choosing a production regime; the earlier TP comparison is not the final
@@ -123,7 +136,9 @@ initialization. It uses the test tokenizer/corpus and no checkpoint.
 - `tests/assets/c4_test` is a local 2,000-row corpus. It keeps the smoke
   offline and deterministic; it does not measure a production data pipeline.
   Microbatch changes also change the global token batch per optimizer step,
-  so final losses across rows are not convergence comparisons.
+  so final losses across rows are not convergence comparisons. The FLOP
+  accounting varies with packed-document composition; do not over-interpret
+  small MFU differences between rows.
 - Qwen3.5 configs use the real `assets/hf/Qwen3.5-*` tokenizer paths in the
   recipes but have not been run on hardware yet. Qwen3-32B and Qwen3-30B-A3B
   are likewise config-validated only.
@@ -141,8 +156,8 @@ On Sunspot under
 - Corrected SDPA control: `12488028...` (0.6B),
   `12488034...` (8B FSDP), and `12488045...` (8B TP=2).
 - Flex tuning: `12488082...` (Flex), `12488084...` (full remat),
-  `12488089...` (microbatch 2), and `12488090...` (full remat +
-  microbatch 2). Full log names use the suffix
+  `12488089...` (microbatch 2), `12488090...` (full remat +
+  microbatch 2), and `12488092...` (microbatch 4). Full log names use the suffix
   `.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov.OU`.
 - Muse Spark debug: `12488046.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov.OU`.
 - Invalidated first-pass fallback: `12488001...`, `12488002...`,
