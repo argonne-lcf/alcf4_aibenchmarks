@@ -33,7 +33,11 @@ test corpus, and random initialization (no checkpoint).
 | Family | Recipe | Flavor | Benchmark role | Parallelism |
 |---|---|---|---|---|
 | Qwen3 | `qwen3_0_6b_2k` | 0.6B dense | single-device / replicated-DP anchor | FSDP |
-| Qwen3 | `qwen3_8b_2k` | 8B dense | headline dense model | FSDP |
+| Qwen3 | `qwen3_8b_2k` | 8B dense | headline dense model, SDPA control | FSDP |
+| Qwen3 | `qwen3_8b_2k_flex` | 8B dense | packed-document FlexAttention tuning candidate | FSDP |
+| Qwen3 | `qwen3_8b_2k_flex_mb2` | 8B dense | FlexAttention, two sequences per DP rank | FSDP |
+| Qwen3 | `qwen3_8b_2k_flex_fullremat` | 8B dense | FlexAttention + full activation recomputation | FSDP |
+| Qwen3 | `qwen3_8b_2k_flex_fullremat_mb2` | 8B dense | full remat, two sequences per DP rank | FSDP |
 | Qwen3 | `qwen3_8b_2k_tp2` | 8B dense | TP + sequence-parallel regime | TP=2, FSDP |
 | Qwen3 | `qwen3_32b_2k` | 32B dense | multi-node dense scaling | FSDP |
 | Qwen3 | `qwen3_30b_a3b_2k` | 30B-A3B MoE | MoE/expert-parallel bring-up | FSDP, EP sweep |

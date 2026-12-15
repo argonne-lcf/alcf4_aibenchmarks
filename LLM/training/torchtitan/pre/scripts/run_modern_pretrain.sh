@@ -3,7 +3,7 @@
 #
 # Required:
 #   FORK       torchtitan checkout containing torchtitan_recipes/benchmarks
-#   CONFIG     recipe function, e.g. qwen3_8b_2k
+#   CONFIG     recipe function, e.g. qwen3_8b_2k_flex
 #
 # Optional:
 #   MODULE     recipe module (default: torchtitan_recipes.benchmarks.modern_pretrain)
@@ -21,7 +21,7 @@
 set -eo pipefail
 
 FORK="${FORK:?set FORK=/path/to/torchtitan-checkout}"
-CONFIG="${CONFIG:?set CONFIG=qwen3_0_6b_2k|qwen3_8b_2k|qwen3_8b_2k_tp2|qwen3_32b_2k|qwen3_30b_a3b_2k|qwen35_4b_2k|qwen35_35b_a3b_2k}"
+CONFIG="${CONFIG:?set CONFIG=qwen3_0_6b_2k|qwen3_8b_2k|qwen3_8b_2k_flex|qwen3_8b_2k_flex_mb2|qwen3_8b_2k_flex_fullremat|qwen3_8b_2k_flex_fullremat_mb2|qwen3_8b_2k_tp2|qwen3_32b_2k|qwen3_30b_a3b_2k|qwen35_4b_2k|qwen35_35b_a3b_2k}"
 MODULE="${MODULE:-torchtitan_recipes.benchmarks.modern_pretrain}"
 EZPZ="${EZPZ:-ezpz}"
 
