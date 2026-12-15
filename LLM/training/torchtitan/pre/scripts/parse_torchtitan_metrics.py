@@ -2,9 +2,10 @@
 """Summarize torchtitan metrics lines from a PBS/stdout log.
 
 Steady-state windows default to steps 2-20 (step 1 is warmup) and 15-20.
-Nonpositive throughputs, which torchtitan can print when its windowed timer
-straddles a synchronization boundary, are parsed but excluded from the
-steady-state windows; the excluded step numbers are reported per window.
+Nonpositive throughputs and >max(3-MAD, 5% of median) low outliers are
+excluded from each mean, with the excluded step numbers reported. The median
+throughput is reported alongside the mean because torchtitan's windowed timer
+occasionally emits a single large low outlier in an otherwise stable run.
 """
 
 import argparse
@@ -51,8 +52,28 @@ def parse(path: Path) -> dict:
         vals = [row for row in vals if row["tps"] > 0]
         if not vals:
             continue
+        # A windowed throughput timer occasionally emits a large low outlier
+        # while the rest of the run is stable (seen at 422 tps amid 1,290 tps).
+        # Report the median alongside the mean and exclude low outliers from
+        # the mean, naming every excluded step. The 5%-of-median floor keeps a
+        # constant run with one large dip from having a zero MAD threshold.
+        median_tps = statistics.median(row["tps"] for row in vals)
+        mad = statistics.median(abs(row["tps"] - median_tps) for row in vals)
+        threshold = max(3 * 1.4826 * mad, 0.05 * median_tps)
+        outlier_steps = []
+        kept = []
+        for row in vals:
+            if median_tps - row["tps"] > threshold:
+                outlier_steps.append(row["step"])
+            else:
+                kept.append(row)
+        vals = kept
+        if not vals:
+            continue
         out[key] = {k: sum(row[k] for row in vals) / len(vals) for k in KEYS}
+        out[key]["median_tps"] = statistics.median(row["tps"] for row in vals)
         out[key]["excluded_nonpositive_tps_steps"] = excluded
+        out[key]["excluded_low_outlier_steps"] = outlier_steps
         out[key]["n"] = len(vals)
         out[key]["tps_std"] = (
             statistics.stdev(row["tps"] for row in vals) if len(vals) > 1 else 0.0
