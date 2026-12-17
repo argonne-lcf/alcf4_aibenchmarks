@@ -54,8 +54,8 @@ and random initialization (no checkpoint).
 | Qwen3 | `qwen3_32b_2k_tp2` | 32B dense | explicit TP=2 multi-node variant; config-validated only | TP=2, FSDP |
 | Qwen3 | `qwen3_30b_a3b_2k` | 30B-A3B MoE | MoE/expert-parallel bring-up | FSDP, EP sweep |
 | Qwen3 | `qwen3_30b_a3b_2k_ep2` | 30B-A3B MoE | explicit TP=2/EP=2 multi-node variant; config-validated only | TP=2, EP=2, FSDP |
-| Qwen3.5 | `qwen35_4b_2k` | 4B text-only | newer dense architecture | FSDP |
-| Qwen3.5 | `qwen35_35b_a3b_2k` | 35B-A3B text-only MoE | newer MoE architecture | FSDP, EP sweep |
+| Qwen3.5 | `qwen35_4b_2k` | 4B text-only | hybrid GDN architecture; blocked on `attn_gym` kernel availability | FSDP |
+| Qwen3.5 | `qwen35_35b_a3b_2k` | 35B-A3B text-only MoE | same hybrid-attention dependency as 4B; blocked until that path is proven | FSDP, EP sweep |
 | Muse Spark | `muse_spark_debugmodel_512` | debug architecture | checkpoint-free architecture smoke; real full/sliding attention semantics | TP=2, FSDP=2, DP-replicate=3, EP=2 |
 
 Every recipe in this table is architecture-only random initialization: the
@@ -96,7 +96,9 @@ for the source-level readiness audit and exact next steps. As of the
 2026-12-16 audit, no DeepSeek V4 or Muse Spark tokenizer/checkpoint assets
 are staged in the local or Sunspot `assets/hf` trees; production recipes
 must not be treated as runnable until their `hf_assets_path` exists and
-checkpoint access is confirmed. The audit's Aurora staging boundary is
+checkpoint access is confirmed. Qwen3.5 tokenizer assets are staged, but its hybrid GDN layers
+currently fail model construction on Sunspot because `attn_gym` is missing;
+see `results/sunspot-qwen35-blocker-2026-12-16.md`. The audit's Aurora staging boundary is
 superseded for Qwen3-8B: tokenizer/config and the modern fork are now staged
 on Aurora for bring-up jobs `9219202`/`9219283`, but no frontier-model assets
 are staged there.
@@ -212,6 +214,10 @@ throughput reports until a run completes.
       `results/aurora-modern-bringup-2026-12-16.md`.
 - [x] Stage matching Qwen3/Qwen3.5 HF tokenizer assets for all runnable
       recipes; see `results/sunspot-asset-staging-2026-12-16.md`.
+- [ ] Qwen3.5-4B / 35B-A3B: install and validate `attn_gym` GDN kernels on
+      XPU. Job `12488392` failed at `config.build()` with
+      `ModuleNotFoundError: Attention Gym kernels require attn_gym`; see
+      `results/sunspot-qwen35-blocker-2026-12-16.md`.
 - [x] Add the production-data counterpart `qwen3_8b_2k_flex_mb4_c4`
       (config-validated; no production throughput run claimed yet).
 - [x] Add Qwen3-32B and Qwen3-30B-A3B multi-node recipes with explicit TP/PP/EP
