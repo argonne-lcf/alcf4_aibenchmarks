@@ -2,12 +2,19 @@
 
 ## Result
 
-`qwen35_4b_2k` is config-validated but **not runnable on Sunspot XPU**. Do not
-count it as a hardware smoke result.
+`qwen35_4b_2k` now completes the full 20-step Sunspot XPU smoke using a
+native XPU GDN fallback (`12488580`, exit 0). Final loss is 8.11766 and
+peak memory is 52.65 GiB (82.29%). Post-warmup throughput has a median of
+228 tokens/s/GPU with substantial step-to-step variance. This is a
+correctness/bring-up result only, not a throughput configuration.
 
 - Recipe: `qwen35_4b_2k` from `torchtitan_recipes.benchmarks.modern_pretrain`
 - First job: `12488392`, exit 1
 - Retry after installing `attn-gym[linear]==0.0.21`: `12488400`, exit 1
+- Native XPU GDN fallback, one step: `12488477`, exit 0 (loss 12.92025,
+  43 tokens/s/GPU, 45.54 GiB)
+- Native XPU GDN fallback, 20 steps: `12488580`, exit 0 (final loss
+  8.11766, 52.65 GiB, 228 tokens/s/GPU median post-warmup)
 - Config construction succeeds: seq 2048, 20 steps, 2048 tokens per microbatch
   per DP rank, accelerator graphs disabled
 - Tokenizer/config assets are staged and load successfully:
@@ -51,17 +58,20 @@ layers:
 The pinned `attn_gym` package is present, but its short-convolution
 implementation explicitly validates inputs as **CUDA** tensors. Installing
 the package is not sufficient; the kernel path itself is not XPU-compatible.
-The Qwen3-8B dense recipes do not hit this path and are unaffected.
+The native XPU GDN fallback bypasses this path and completes the 20-step
+smoke; it is not a throughput configuration. The Qwen3-8B dense recipes do
+not hit this path and are unaffected.
 
 ## Required next step
 
-1. Do not retry the same recipe on XPU. The blocker is kernel support, not
-   dependency installation.
-2. Determine whether `attn_gym` provides an XPU-compatible GDN/short-conv
-   implementation or whether torchtitan has an XPU fallback for these layers.
-   If not, Qwen3.5-4B remains blocked on kernel support.
-3. Only after a successful compute-node `config.build()` and forward/backward
-   pass on XPU, rerun the 20-step smoke and record metrics.
+1. Do not retry the `attn_gym` path on XPU. Its GDN kernels remain CUDA-only;
+   dependency installation does not change that.
+2. Treat the native XPU fallback as a correctness path only. Do not report its
+   throughput as a benchmark result; use an XPU-compatible fused GDN/short-conv
+   backend before performance runs.
+3. Validate Qwen3.5-35B-A3B separately. It has the same hybrid-attention
+   dependency and still needs a suitable MoE configuration plus the native
+   fallback path exercised end to end.
 
-Qwen3.5-35B-A3B has the same hybrid-attention dependency and is blocked for
-the same reason until the 4B path is proven.
+Fork commits for the fallback: `ced15aa4e6` (native XPU GDN path) and
+`4e50d40704` (packed-document history and ring-CP guard).

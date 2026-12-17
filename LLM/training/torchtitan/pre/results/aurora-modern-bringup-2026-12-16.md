@@ -18,22 +18,61 @@ throughput result. No Aurora tokens/s claim is made.
   `assets/hf/Qwen3-8B` (tokenizer/config only, no weights)
 - Accelerator graphs: disabled by the recipe
 
-## Environment correction: Frameworks 2026.1.0 / torch 2.13
+## Runtime selection: torch 2.15 XPU is required for this recipe
 
 The earlier environment used `frameworks/2025.3.1` and torch
 `2.10.0a0+git449b176` because that was the default in a previous builder.
 That was a stale environment choice, not a requirement of this benchmark.
-Aurora also provides `frameworks/2026.1.0`:
+Aurora Frameworks `2026.1.0` provides torch `2.13.0a0+gitcf30153`, and the
+venv/dependency setup below was validated against it. However, this recipe
+uses `dp_mesh_dims`, which needs PyTorch's FSDP SPMD consumer. Torch 2.13 does
+not provide it: `9223024` reached 12 XPU ranks, passed the two compatibility
+fixes, and failed in FSDP with:
 
 ```text
-torch 2.13.0a0+gitcf30153
-triton-xpu 3.7.2
+ValueError: When dp_mesh_dims is provided, all parameters must be DTensors
+on the full SPMD mesh (e.g. via distribute_module). Got plain tensor for
+parameter 'weight'.
 ```
 
-The current builder targets Frameworks 2026.1.0. It creates a pip-less venv
+The current runtime is the validated Aurora XPU venv:
+
+```text
+/lus/flare/projects/AuroraGPT/foremans/venvs/xpu-torch215
+torch 2.15.0.dev20260915+xpu
+Python 3.12.6
+```
+
+Its base `spmd-types 0.2.5` lacks the `spmd_types.rules` API required by this
+fork, so the benchmark uses an isolated overlay with `spmd-types 0.3.1` and
+`renderers 0.2.0`. The overlay also carries `einops`, `torch_remat`, and
+`torch_checkpointing`. The shared venv is not modified.
+
+The runtime setup preloads only the venv's `libur_loader.so.0`. Do **not**
+prepend the whole venv `lib` directory: the bundled `impi-rt 2021.18.1` then
+shadows Aurora's MPICH/PMIx and fails in `MPI_Init_thread` with
+`PMIX_Init returned -25`. The single-library preload avoids that failure.
+
+Reusable scripts:
+
+- `pre/scripts/build_aurora_xpu215_env.sh`
+- `pre/scripts/aurora-xpu215-requirements.txt`
+- `pre/scripts/aurora_xpu215_env.sh`
+- `pre/scripts/aurora_xpu215_verify.pbs`
+- `pre/scripts/aurora_xpu215_verify_rank.sh`
+
+The staged equivalents are `.../aurora_xpu215_env.sh` and
+`.../aurora_xpu215_verify.pbs` in the benchmark root, with the overlay at
+`.../runtime-overlay-xpu215`.
+
+## Earlier Frameworks 2026.1.0 / torch 2.13 setup
+
+The earlier builder targets Frameworks 2026.1.0. It creates a pip-less venv
 with `--system-site-packages`, so torch and Triton remain the
 Frameworks-provided builds. `ensurepip` was observed hanging/corrupting on
 Lustre; `pip --python <venv>/bin/python` installs into the venv reliably.
+This remains useful for dependency bring-up, but torch 2.13 cannot run the
+modern FSDP SPMD recipe.
 
 ### `grain` is a normal dependency, not a blocker
 
@@ -74,9 +113,9 @@ with venv `.../venv-2026c`. `bin/ezpz` invokes the Frameworks 2026 venv
 interpreter explicitly. The launcher requires `ENV_SETUP` and fails fast
 rather than silently falling back to a different stack.
 
-## Login-node validation
+## Earlier Frameworks login-node validation (torch 2.13)
 
-With `PYTHONPATH` set to the staged fork, the venv imports `grain`,
+With `PYTHONPATH` set to the staged fork, the Frameworks venv imports `grain`,
 `spmd_types`, `renderers`, `torch_remat`, and `torch_checkpointing`, and the
 benchmark recipes construct successfully:
 
@@ -94,8 +133,11 @@ A login-node model build also succeeded:
 MODEL_BUILD_OK Qwen3Model 8190735360
 ```
 
-The login node has zero XPU devices, as expected. The compute-node job must
-confirm `torch.xpu.device_count() == 12` and complete a training step.
+That is config/model-construction evidence only. The compute node must confirm
+`torch.xpu.device_count() == 12`, the FSDP SPMD capability, and a training
+step. On the torch 2.15 runtime, the login-node torch import is slow and the
+recipe import can stall after XPU enumeration; the compute-node gate is the
+authoritative runtime check.
 
 ## Earlier failures, for the record
 
@@ -108,7 +150,37 @@ confirm `torch.xpu.device_count() == 12` and complete a training step.
   `PYTHONPATH`; it shadows the Frameworks runtime.
 - `9219283`: an env-shim approach was abandoned in favor of a clean venv.
 - `9219514`: compute-node verification of the Frameworks 2026.1.0 /
-  torch 2.13 venv. Pending at the time of this report; no result claimed.
+  torch 2.13 venv. Superseded by `9219609`; no completed run claimed.
+- `9219609`: reached 12 XPU ranks with the Frameworks 2026.1.0 / torch 2.13
+  venv and grain installed. It failed only at
+  `torch.distributed.set_timeout`, which is absent in torch 2.13.
+- `9222785`: one-step retry with the torch-2.13 process-group timeout fix
+  (`825a083445`). It reports `torch 2.13.0a0+gitcf30153 xpu 12` and passed
+  the old `set_timeout` failure point, then failed during FSDP setup because
+  torch 2.13's `MixedPrecisionPolicy` lacks `param_dtype_override_fn`
+  (`510fcfade3` adds the compatibility path). Exit 143; no completed
+  Aurora training run is claimed.
+- `9223024`: one-step retry with both torch-2.13 compatibility fixes. It
+  passed the old failure points, then failed in FSDP because torch 2.13 lacks
+  the SPMD consumer required by `dp_mesh_dims`. This is a PyTorch capability
+  gap, not a missing Python dependency. The fix is to use the torch 2.15 XPU
+  runtime, not to add more shims.
+- `9223212`: one-node gate on the torch 2.15 runtime and isolated overlay.
+  It verified 12 XPUs, `_resolve_spmd_types_for_storage`,
+  `spmd-types==0.3.1`, and all three Qwen3 recipe constructors. Training
+  reached FSDP setup, then failed in chunked-loss backward because this torch
+  2.15 build lacks `FSDPStateContext.manual_backward_finalization`.
+- `9223351`: retry with `cc550eb08`, which reads the missing
+  manual-finalization attribute as its upstream default (`False`). It passed
+  the previous failure point and then exposed the second missing private
+  field, `FSDPParamGroup._post_backward_pending`.
+- `9223480`: retry with the pending-state compatibility patch staged, but the
+  PBS prologue's torch import hung on the allocated node before `mpiexec`.
+  Canceled; it did not reach training. Runtime checks now run inside the
+  launched ranks (`aurora_xpu215_verify_rank.sh`) instead.
+- `9223539`: current rank-level runtime/one-step gate with both compatibility
+  fixes (`cc550eb08`, `d8d8bc5f7`). Pending at the time of this report; no
+  completed Aurora training run or throughput result is claimed.
 
 The fork's torch-2.10 compatibility fallbacks (`recompile_limit`, missing
 `torch.distributed.config`, missing `torch.cuda._graph_annotations`) remain
@@ -126,14 +198,20 @@ CUDA tensors:
 ValueError: x must be a CUDA FP16, BF16, or FP32 tensor with contiguous channels
 ```
 
-Reinstalling the same package does not help. Qwen3.5 needs an XPU-capable
-`attn_gym` backend or a torchtitan fallback for the GDN short-convolution
-path. See `sunspot-qwen35-blocker-2026-12-16.md`.
+Reinstalling the same package does not help. A native XPU GDN fallback has
+since passed one Qwen3.5-4B Sunspot step (`12488477`), but `attn_gym`'s GDN
+path remains CUDA-only and the fallback is not a throughput configuration.
+See `sunspot-qwen35-blocker-2026-12-16.md`.
 
 ## Next gate
 
-`9219514` must show `torch 2.13.0a0+gitcf30153 xpu 12` and complete a
-training step. After that, run the 20-step `qwen3_8b_2k_flex_mb2` benchmark,
-parse with `pre/scripts/parse_torchtitan_metrics.py`, and compare against the
-same-config Sunspot result (1,493.8 tps/GPU, 32.07 GiB) with the torch
-version difference stated.
+`9223539` must complete the one-step `qwen3_8b_2k_flex_mb2` gate on the torch
+2.15 runtime with both compatibility fixes. The targeted runtime suite passes
+38 tests, with the two `preserve_dtype_params` cases deselected: torch 2.15
+lacks `MixedPrecisionPolicy.param_dtype_override_fn`, which is a separate
+existing limitation, not a regression from these changes.
+
+After the one-step gate exits 0, run the 20-step benchmark, parse it with
+`pre/scripts/parse_torchtitan_metrics.py`, and compare against the same-config
+Sunspot result (1,493.8 tps/GPU, 32.07 GiB) with the torch version and runtime
+overlay stated. No Aurora throughput number is claimed before that run.

@@ -54,8 +54,8 @@ and random initialization (no checkpoint).
 | Qwen3 | `qwen3_32b_2k_tp2` | 32B dense | explicit TP=2 multi-node variant; config-validated only | TP=2, FSDP |
 | Qwen3 | `qwen3_30b_a3b_2k` | 30B-A3B MoE | MoE/expert-parallel bring-up | FSDP, EP sweep |
 | Qwen3 | `qwen3_30b_a3b_2k_ep2` | 30B-A3B MoE | explicit TP=2/EP=2 multi-node variant; config-validated only | TP=2, EP=2, FSDP |
-| Qwen3.5 | `qwen35_4b_2k` | 4B text-only | hybrid GDN architecture; blocked on `attn_gym` kernel availability | FSDP |
-| Qwen3.5 | `qwen35_35b_a3b_2k` | 35B-A3B text-only MoE | same hybrid-attention dependency as 4B; blocked until that path is proven | FSDP, EP sweep |
+| Qwen3.5 | `qwen35_4b_2k` | 4B text-only | hybrid GDN; 20-step Sunspot smoke passes via native XPU fallback (correctness only) | FSDP |
+| Qwen3.5 | `qwen35_35b_a3b_2k` | 35B-A3B text-only MoE | same hybrid-attention dependency as 4B; MoE configuration and native XPU fallback not yet validated | FSDP, EP sweep |
 | Muse Spark | `muse_spark_debugmodel_512` | debug architecture | checkpoint-free architecture smoke; real full/sliding attention semantics | TP=2, FSDP=2, DP-replicate=3, EP=2 |
 
 Every recipe in this table is architecture-only random initialization: the
@@ -96,9 +96,10 @@ for the source-level readiness audit and exact next steps. As of the
 2026-12-16 audit, no DeepSeek V4 or Muse Spark tokenizer/checkpoint assets
 are staged in the local or Sunspot `assets/hf` trees; production recipes
 must not be treated as runnable until their `hf_assets_path` exists and
-checkpoint access is confirmed. Qwen3.5 tokenizer assets are staged, but its hybrid GDN layers
-currently fail model construction on Sunspot because `attn_gym` is missing;
-see `results/sunspot-qwen35-blocker-2026-12-16.md`. The audit's Aurora staging boundary is
+checkpoint access is confirmed. Qwen3.5 tokenizer assets are staged; `attn_gym`
+is installed but its GDN kernels are CUDA-only. A native XPU GDN fallback
+passed the 20-step Sunspot smoke (`12488580`, exit 0), not a throughput
+result; see `results/sunspot-qwen35-blocker-2026-12-16.md`. The audit's Aurora staging boundary is
 superseded for Qwen3-8B: tokenizer/config and the modern fork are now staged
 on Aurora for bring-up jobs `9219202`/`9219283`, but no frontier-model assets
 are staged there.
@@ -130,6 +131,39 @@ setup. The launcher runs `torchtitan.train` through `ezpz launch` with
 `--nproc/--ppn`; it does not use bare `mpiexec`. `NPROC` defaults to
 `unique nodes in PBS_NODEFILE × NGPU_PER_NODE`, or one node's GPUs when there
 is no PBS nodefile.
+
+### Aurora runtime
+
+The modern recipe uses `dp_mesh_dims`, which requires PyTorch's FSDP SPMD
+consumer. Aurora Frameworks `2026.1.0` ships torch
+`2.13.0a0+gitcf30153`, which lacks that support and fails with
+`ValueError: ... all parameters must be DTensors on the full SPMD mesh`.
+Use the validated torch 2.15 XPU runtime instead:
+
+```bash
+# Login node: create the isolated benchmark-only package overlay.
+LLM/training/torchtitan/pre/scripts/build_aurora_xpu215_env.sh
+
+# Compute node: source the runtime and run one recipe.
+source /path/to/staged/aurora_xpu215_env.sh
+FORK=/path/to/torchtitan CONFIG=qwen3_8b_2k_flex_mb2 NPROC=12 \
+  LLM/training/torchtitan/pre/scripts/run_modern_pretrain.sh
+
+# Or submit the one-node runtime + one-step gate from the staged job dir:
+qsub aurora_xpu215_verify.pbs
+```
+
+The base runtime is
+`/lus/flare/projects/AuroraGPT/foremans/venvs/xpu-torch215`
+(`2.15.0.dev20260915+xpu`). The overlay carries `spmd-types==0.3.1`,
+`renderers==0.2.0`, `einops`, `torch_remat`, and `torch_checkpointing`; it does
+not modify the shared venv. `aurora_xpu215_env.sh` preloads only the runtime's
+`libur_loader.so.0`. Do **not** prepend the whole venv `lib` directory:
+its `impi-rt` shadows Aurora's MPICH/PMIx and breaks `MPI_Init_thread`.
+
+`build_aurora_modern_env.sh` remains a Frameworks torch 2.13 dependency
+builder, but that runtime is not suitable for this FSDP SPMD recipe. Do not
+use it as the modern benchmark runtime.
 
 To inspect the resolved config without a GPU:
 
@@ -207,18 +241,31 @@ throughput reports until a run completes.
 - [x] Run Muse Spark debug architecture smoke on Sunspot (random-init, no
       gated weights).
 - [ ] Run the winning Qwen3-8B packed-Flex/microbatch-2 config on Aurora.
-      **Blocked on a validated Aurora dependency set.** `9219202` reached a
-      compute node but failed on missing `grain`; `9219240` exposed the
-      torch-2.16 venv's SYCL/runtime mismatch; clean-venv attempts pulled
-      incompatible `huggingface-hub`/`tokenizers`/`protobuf` versions. See
-      `results/aurora-modern-bringup-2026-12-16.md` and
-      `scripts/build_aurora_modern_env.sh`. No Aurora throughput claim.
+      Frameworks `2026.1.0` / torch 2.13 cannot run this recipe: after the
+      process-group timeout (`825a083445`) and mixed-precision (`510fcfade3`)
+      compatibility fixes, `9223024` reached FSDP and failed because torch
+      2.13 lacks the SPMD consumer. The current path is the validated torch
+      `2.15.0.dev20260915+xpu` runtime plus the isolated
+      `spmd-types==0.3.1` overlay; see the Aurora runtime section above.
+      `9223539` is the current rank-level runtime/one-step verification gate
+      with both torch-2.15 compatibility fixes (`cc550eb08`, `d8d8bc5f7`).
+      The targeted Aurora runtime suite passes 38 tests. No completed Aurora
+      training run or throughput claim is made yet.
+      Earlier, `9219202` failed on missing `grain`, `9219240` exposed the
+      torch-2.16 venv's SYCL/runtime mismatch, and `9222785` stopped at the
+      torch-2.13 mixed-precision gap. See
+      `results/aurora-modern-bringup-2026-12-16.md`.
 - [x] Stage matching Qwen3/Qwen3.5 HF tokenizer assets for all runnable
       recipes; see `results/sunspot-asset-staging-2026-12-16.md`.
-- [ ] Qwen3.5-4B / 35B-A3B: install and validate XPU-compatible `attn_gym`
-      GDN kernels. Jobs `12488392` and `12488400` failed: first on missing
-      `attn_gym`, then on its CUDA-only short-convolution validation; see
+- [x] Qwen3.5-4B: complete the 20-step smoke on the native XPU GDN fallback.
+      `12488580` passed all 20 steps (final loss 8.11766, 52.65 GiB,
+      228 tokens/s/GPU median post-warmup); `attn_gym` GDN remains CUDA-only and
+      the fallback is not a throughput configuration. Jobs `12488392` and
+      `12488400` failed first on missing `attn_gym`, then on its CUDA-only
+      short-convolution validation; see
       `results/sunspot-qwen35-blocker-2026-12-16.md`.
+- [ ] Qwen3.5-35B-A3B: validate the MoE configuration and exercise the
+      native XPU GDN fallback end to end. The 4B smoke does not cover it.
 - [x] Add the production-data counterpart `qwen3_8b_2k_flex_mb4_c4`
       (config-validated; no production throughput run claimed yet).
 - [x] Add Qwen3-32B and Qwen3-30B-A3B multi-node recipes with explicit TP/PP/EP
