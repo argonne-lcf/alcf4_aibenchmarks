@@ -94,17 +94,46 @@ torch 2.10.0a0+git449b176 grain 0.2.18 ezpz 0.41.0
 torchtitan ok
 ```
 
-Aurora will therefore use torch 2.10, not the torch 2.16 stack used for the
+Aurora therefore uses torch 2.10, not the torch 2.16 stack used for the
 Sunspot results. Any Aurora-vs-Sunspot comparison must account for the
-framework version difference. Status at the time of writing: submitted;
-awaiting a compute-node result. Update this section with the final exit
-status and metrics before claiming any Aurora run.
+framework version difference.
 
-## Next step
+### `9219283` — not submitted to completion; superseded by clean-venv work
 
-If `9219283` completes 20/20 steps, parse its log with
-`pre/scripts/parse_torchtitan_metrics.py`, record tokens/s/GPU, MFU, memory,
-and exclusions here, and compare only against the same-config Sunspot
-`qwen3_8b_2k_flex_mb2` row (1,493.8 tps/GPU, 32.07 GiB), noting the torch
-version difference. If it fails, record the exact error and fix the
-environment before resubmitting.
+The env-shim path accumulated too many version-sensitive dependencies to be a
+trustworthy benchmark environment. A clean Frameworks-based venv was built
+with the pinned `grain`, `spmd_types`, `renderers`, and `tensorboard`
+packages, and the fork now has explicit torch 2.10 compatibility shims:
+
+- `torchtitan/distributed/local_compile.py` falls back to Dynamo's
+  `cache_size_limit` when `torch.compile` rejects `recompile_limit`.
+- `torchtitan/distributed/utils.py` handles missing `torch.distributed.config`.
+- `torchtitan/distributed/accelerator_graph.py` handles missing
+  `torch.cuda._graph_annotations`.
+
+The clean venv still needs a final pinned dependency reconciliation: the
+generic `--target` install resolved `huggingface-hub 2.7.0`, `tokenizers
+1.0.0`, and `protobuf 7.37.0`, which conflict with the rest of the Frameworks
+stack. Those versions are not acceptable for a benchmark run. No Aurora
+throughput result is claimed.
+
+## Current status: blocked on a validated Aurora dependency set
+
+Aurora is not yet runnable for this benchmark. The blockers are:
+
+1. Frameworks provides torch 2.10; this fork targets torch 2.16 APIs.
+   Compatibility shims now cover the import-time gaps encountered, but the
+   full dependency set must be validated together.
+2. A clean venv must pin `grain`, `spmd_types`, `renderers`, `tensorboard`,
+   `tokenizers`, `huggingface-hub`, and `protobuf` to mutually compatible
+   versions without replacing Frameworks torch/Triton. The reusable
+   `build_aurora_modern_env.sh` and `aurora-modern-requirements.txt` are the
+   starting point; `torch_remat` must be installed with `--no-deps`.
+3. Qwen3.5 hybrid GDN kernels are CUDA-only in `attn_gym` and remain a
+   separate blocker; Qwen3-8B dense recipes do not hit that path.
+
+Re-run only after the staged venv passes a login-node config import and a
+compute-node `config.build()` with `torch.xpu.device_count() == 12`. Then
+parse the log with `pre/scripts/parse_torchtitan_metrics.py` and compare only
+against the same-config Sunspot `qwen3_8b_2k_flex_mb2` row (1,493.8 tps/GPU,
+32.07 GiB), noting the torch version difference.

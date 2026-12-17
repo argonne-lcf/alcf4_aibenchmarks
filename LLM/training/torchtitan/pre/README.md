@@ -207,16 +207,17 @@ throughput reports until a run completes.
 - [x] Run Muse Spark debug architecture smoke on Sunspot (random-init, no
       gated weights).
 - [ ] Run the winning Qwen3-8B packed-Flex/microbatch-2 config on Aurora.
-      `9219202` reached a compute node but failed on the missing `grain`
-      dependency in the Frameworks venv, and `9219240` exposed the
-      torch-2.16 venv's SYCL/runtime mismatch. `9219283` keeps Frameworks
-      torch 2.10 and adds only a minimal grain shim. See
-      `results/aurora-modern-bringup-2026-12-16.md`.
+      **Blocked on a validated Aurora dependency set.** `9219202` reached a
+      compute node but failed on missing `grain`; `9219240` exposed the
+      torch-2.16 venv's SYCL/runtime mismatch; clean-venv attempts pulled
+      incompatible `huggingface-hub`/`tokenizers`/`protobuf` versions. See
+      `results/aurora-modern-bringup-2026-12-16.md` and
+      `scripts/build_aurora_modern_env.sh`. No Aurora throughput claim.
 - [x] Stage matching Qwen3/Qwen3.5 HF tokenizer assets for all runnable
       recipes; see `results/sunspot-asset-staging-2026-12-16.md`.
-- [ ] Qwen3.5-4B / 35B-A3B: install and validate `attn_gym` GDN kernels on
-      XPU. Job `12488392` failed at `config.build()` with
-      `ModuleNotFoundError: Attention Gym kernels require attn_gym`; see
+- [ ] Qwen3.5-4B / 35B-A3B: install and validate XPU-compatible `attn_gym`
+      GDN kernels. Jobs `12488392` and `12488400` failed: first on missing
+      `attn_gym`, then on its CUDA-only short-convolution validation; see
       `results/sunspot-qwen35-blocker-2026-12-16.md`.
 - [x] Add the production-data counterpart `qwen3_8b_2k_flex_mb4_c4`
       (config-validated; no production throughput run claimed yet).

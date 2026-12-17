@@ -1,0 +1,12 @@
+# Runtime dependencies for torchtitan_recipes.benchmarks.modern_pretrain on
+# Aurora Frameworks Python 3.12. Install into a venv based on Frameworks so
+# torch stays the Aurora-provided build; do not install torch from PyPI.
+grain==0.2.18
+spmd_types==0.3.1
+renderers==0.2.0
+httpx==0.28.1
+tokenizers>=0.15.0
+tensorboard
+# Install torch_remat separately with --no-deps. Its PyPI metadata requires
+# torch>=2.10.0 from PyPI, which would replace Aurora's Frameworks torch.
+#   torch_remat @ git+https://github.com/meta-pytorch/remat.git@6c05e8d8d6895a60dcc02674af0774b28155b5af
