@@ -27,13 +27,19 @@ python -m pip --python "${VENV}/bin/python" install --no-cache-dir --no-compile 
   'torch_remat @ git+https://github.com/meta-pytorch/remat.git@6c05e8d8d6895a60dcc02674af0774b28155b5af' \
   'torch_checkpointing @ git+https://github.com/meta-pytorch/torch_checkpointing.git@5c45dc320441d62feb319ed752cdab982bef843c'
 
-export PYTHONPATH="${FORK}"
-python - <<'PY'
+EZPZ_ROOT="${EZPZ_ROOT:-/lus/flare/projects/AuroraGPT/foremans/ezpz-src-v0.41.0}"
+export PYTHONPATH="${EZPZ_ROOT}/src:${FORK}"
+"${VENV}/bin/python" - <<'PY'
+from pathlib import Path
+
 import torch
 import grain
 import spmd_types
 import renderers
 import torch_remat
+
+frameworks_root = Path("/opt/aurora/26.181.0/frameworks")
+assert frameworks_root in Path(torch.__file__).parents, torch.__file__
 print("torch", torch.__version__)
 print("grain", grain.__version__)
 print("spmd_types", spmd_types.__file__)
