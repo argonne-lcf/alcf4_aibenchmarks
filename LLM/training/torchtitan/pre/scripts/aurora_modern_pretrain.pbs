@@ -1,0 +1,93 @@
+#!/bin/bash --login
+#PBS -N qwen3-modern-smoke
+#PBS -l select=1
+#PBS -l walltime=00:30:00
+#PBS -l filesystems=home:flare
+#PBS -l place=scatter
+#PBS -A AuroraGPT
+#PBS -q debug
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# Modern-model torchtitan pre-training smoke on Aurora (XPU).
+#
+# Submit from a job directory on Flare:
+#
+#   qsub LLM/training/torchtitan/pre/scripts/aurora_modern_pretrain.pbs
+#
+# Defaults run qwen3_0_6b_2k on one node / 12 ranks. Stage
+# $PBS_O_WORKDIR/modern_job.env with `export CONFIG=...`, etc., or pass
+# overrides through qsub -v. All knobs:
+#
+#   NODES           node count used for NPROC (default: 1). This does NOT
+#                   change the PBS allocation; also submit with
+#                   `qsub -l select=N` (or edit #PBS -l select above).
+#   NGPU_PER_NODE   ranks per node (default: 12 for Aurora XPU tiles)
+#   NPROC           total ranks (default: NODES * NGPU_PER_NODE)
+#   FORK            torchtitan checkout with torchtitan_recipes/benchmarks
+#                   (default: $PBS_O_WORKDIR/torchtitan). No modern fork is
+#                   known to be staged on Aurora; set this to your checkout.
+#   MODULE          recipe module (default:
+#                   torchtitan_recipes.benchmarks.modern_pretrain)
+#   CONFIG          recipe function (default: qwen3_0_6b_2k)
+#   OUTDIR          output directory (default: $PBS_O_WORKDIR/outputs/CONFIG)
+#   ENV_SETUP       shell script to source for XPU modules/venv/oneCCL setup.
+#                   If unset, runs ezpz_setup_env instead. Override this with
+#                   a site-validated setup script; no such path is assumed.
+#   EXTRA           extra train CLI args, word-split (e.g. --training.steps=20)
+#
+# The default ezpz_setup_env path needs network access to fetch utils.sh.
+# For offline compute nodes, stage ENV_SETUP or preinstall ezpz on PATH.
+#
+# NOT YET RUN on Aurora. Treat the first submission as bring-up: check the log
+# for XPU visibility (torch.xpu.device_count()==12), "step" lines, and a final
+# loss. Qwen recipe asset paths also need to be valid on the shared filesystem.
+
+set -eo pipefail
+
+JOB_DIR="${PBS_O_WORKDIR:-$PWD}"
+cd "${JOB_DIR}"
+mkdir -p logs
+if [[ -f "${JOB_DIR}/modern_job.env" ]]; then
+    # shellcheck disable=SC1091
+    source "${JOB_DIR}/modern_job.env"
+fi
+
+NODES="${NODES:-1}"
+NGPU_PER_NODE="${NGPU_PER_NODE:-12}"
+NPROC="${NPROC:-$((NODES * NGPU_PER_NODE))}"
+FORK="${FORK:-${JOB_DIR}/torchtitan}"
+MODULE="${MODULE:-torchtitan_recipes.benchmarks.modern_pretrain}"
+CONFIG="${CONFIG:-qwen3_0_6b_2k}"
+OUTDIR="${OUTDIR:-${JOB_DIR}/outputs/${CONFIG}}"
+
+if [[ -n "${ENV_SETUP:-}" ]]; then
+    # shellcheck disable=SC1090
+    source "${ENV_SETUP}"
+else
+    if ! command -v ezpz >/dev/null 2>&1; then
+        # shellcheck disable=SC1094
+        source <(curl -fsSL https://ezpz.cool/utils.sh)
+    fi
+    ezpz_setup_env || { echo "FATAL: ezpz_setup_env failed"; exit 1; }
+fi
+
+cd "${FORK}" || { echo "FATAL: cannot cd FORK=${FORK}"; exit 11; }
+mkdir -p "${OUTDIR}"
+export PBS_O_WORKDIR="${JOB_DIR}"
+export PYTHONUNBUFFERED=1
+export HF_HUB_OFFLINE=1
+export WANDB_MODE=offline
+
+CMD=(python3 -m torchtitan.experiments.ezpz.train
+    --module "${MODULE}"
+    --config "${CONFIG}"
+    --dump-folder "${OUTDIR}")
+# EXTRA is word-split intentionally so it can carry multiple flags.
+# shellcheck disable=SC2206
+[[ -n "${EXTRA:-}" ]] && CMD+=(${EXTRA})
+
+echo "=== host=$(hostname) fork=${FORK} module=${MODULE} config=${CONFIG} nodes=${NODES} nproc=${NPROC} ppn=${NGPU_PER_NODE} outdir=${OUTDIR} ==="
+python3 -c 'import torch; print("torch", torch.__version__, "xpu", torch.xpu.device_count())'
+exec ezpz launch --nproc "${NPROC}" --ppn "${NGPU_PER_NODE}" -- "${CMD[@]}"

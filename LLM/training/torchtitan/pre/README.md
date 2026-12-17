@@ -30,9 +30,12 @@ sequence per microbatch, the local `tests/assets/c4_test` corpus, and the
 model's real tokenizer from `assets/hf/<repo>` (tokenizer/config files only;
 no weights are loaded). The corpus and tokenizer choices are for deterministic,
 offline smoke runs only: do not report them as production data-pipeline
-throughput or convergence. `muse_spark_debugmodel_512` is the exception to the
-2K/tokenizer convention: it uses the 512-token debug model, test tokenizer and
-test corpus, and random initialization (no checkpoint).
+throughput or convergence. `qwen3_8b_2k_flex_mb4_c4` is the explicit
+production-data counterpart; it keeps the same model and four-sequence
+microbatch but streams `allenai/c4` from `DATASETS["c4"]`.
+`muse_spark_debugmodel_512` is the exception to the 2K/tokenizer
+convention: it uses the 512-token debug model, test tokenizer and test corpus,
+and random initialization (no checkpoint).
 
 | Family | Recipe | Flavor | Benchmark role | Parallelism |
 |---|---|---|---|---|
@@ -41,15 +44,24 @@ test corpus, and random initialization (no checkpoint).
 | Qwen3 | `qwen3_8b_2k_flex` | 8B dense | packed-document FlexAttention tuning candidate | FSDP |
 | Qwen3 | `qwen3_8b_2k_flex_mb2` | 8B dense | FlexAttention, two sequences per DP rank | FSDP |
 | Qwen3 | `qwen3_8b_2k_flex_mb4` | 8B dense | FlexAttention, four sequences per DP rank | FSDP |
+| Qwen3 | `qwen3_8b_2k_flex_mb4_c4` | 8B dense | production-data counterpart: streaming C4, four sequences per DP rank | FSDP |
 | Qwen3 | `qwen3_8b_2k_flex_mb6` | 8B dense | FlexAttention, six sequences per DP rank; config-validated, not run | FSDP |
 | Qwen3 | `qwen3_8b_2k_flex_fullremat` | 8B dense | FlexAttention + full activation recomputation | FSDP |
 | Qwen3 | `qwen3_8b_2k_flex_fullremat_mb2` | 8B dense | full remat, two sequences per DP rank | FSDP |
-| Qwen3 | `qwen3_8b_2k_tp2` | 8B dense | TP + sequence-parallel regime | TP=2, FSDP |
+| Qwen3 | `qwen3_8b_2k_tp2` | 8B dense | TP + sequence-parallel SDPA control | TP=2, FSDP |
+| Qwen3 | `qwen3_8b_2k_flex_tp2` | 8B dense | packed-document Flex TP=2 counterpart | TP=2, FSDP |
 | Qwen3 | `qwen3_32b_2k` | 32B dense | multi-node dense scaling | FSDP |
+| Qwen3 | `qwen3_32b_2k_tp2` | 32B dense | explicit TP=2 multi-node variant; config-validated only | TP=2, FSDP |
 | Qwen3 | `qwen3_30b_a3b_2k` | 30B-A3B MoE | MoE/expert-parallel bring-up | FSDP, EP sweep |
+| Qwen3 | `qwen3_30b_a3b_2k_ep2` | 30B-A3B MoE | explicit TP=2/EP=2 multi-node variant; config-validated only | TP=2, EP=2, FSDP |
 | Qwen3.5 | `qwen35_4b_2k` | 4B text-only | newer dense architecture | FSDP |
 | Qwen3.5 | `qwen35_35b_a3b_2k` | 35B-A3B text-only MoE | newer MoE architecture | FSDP, EP sweep |
 | Muse Spark | `muse_spark_debugmodel_512` | debug architecture | checkpoint-free architecture smoke; real full/sliding attention semantics | TP=2, FSDP=2, DP-replicate=3, EP=2 |
+
+Every recipe in this table is architecture-only random initialization: the
+smoke configs load tokenizer/config assets but no pretrained model weights.
+In particular, `muse_spark_debugmodel_512` is a debug-geometry smoke and is not
+evidence for an 816B-A42B real-weight run.
 
 Qwen3/Qwen3.5 checkpoints are public (`Qwen/Qwen3-0.6B`, `Qwen/Qwen3-8B`,
 `Qwen/Qwen3-32B`, `Qwen/Qwen3-30B-A3B`, `Qwen/Qwen3.5-4B`,
@@ -61,10 +73,10 @@ for bring-up.
 
 | Family | Checkpoint / flavor | Source in fork | Gate |
 |---|---|---|---|
-| DeepSeek V4 | `deepseek-ai/DeepSeek-V4-Flash` (~291B total) | `torchtitan/models/deepseek_v4/`; debug recipes only | add production recipe and bring-up on target allocation |
-| DeepSeek V4 Pro | `deepseek-ai/DeepSeek-V4-Pro` (~1.6T total) | same | same; frontier scale |
+| DeepSeek V4 | `deepseek-ai/DeepSeek-V4-Flash` (parameter total not checkpoint-verified) | `torchtitan/models/deepseek_v4/`; debug/CI path and full-scale test configs | debug/CI path exists; no validated production recipe, staged assets, or real-checkpoint adapter validation. `deepseek_v4_flash` in `torchtitan_recipes/tests/models/deepseek_v4.py` is a full-scale random-init test config (EP=1), not an ALCF benchmark recipe |
+| DeepSeek V4 Pro | `deepseek-ai/DeepSeek-V4-Pro` (parameter total not checkpoint-verified) | same | same as Flash; Pro remains behind Flash bring-up, with unvalidated memory and parallelism requirements |
 | DeepSeek V3 | `deepseek_v3_671b*` | `torchtitan_recipes/models/deepseek_v3.py` | verified recipe exists; ALCF run and current-path check |
-| Muse Spark | `meta-models/Muse-Spark-Open-816B-A42B` (~822B total) | `torchtitan_recipes/models/muse_spark.py`, `dist_moe_*_64/256/512` | architecture implemented; run random-init/fake-backend geometry validation. Real-weight runs need gated checkpoint access |
+| Muse Spark | `meta-models/Muse-Spark-Open-816B-A42B` (parameter total not checkpoint-verified) | `torchtitan_recipes/models/muse_spark.py`, `dist_moe_*_64/256/512` | native text/multimodal implementation, HF adapter, debug recipes, and 64/256/512-GPU configs with `_fake` geometry variants exist. `modern_pretrain.py` has only the random-init `muse_spark_debugmodel_512`. Real weights need staged gated assets and checkpoint parity; Dist-MoE recipes require Blackwell + `dist_moe`, so PVC/A100 needs a validated all-to-all or HybridEP plan |
 | Muse Glimmer | 30B | `torchtitan_recipes/models/muse_glimmer.py` | recipe exists; ALCF run |
 | Llama 3 | 8B / 70B | `torchtitan_recipes/models/llama3.py` | reference baseline |
 | gpt-oss | 20B / 120B | `torchtitan/models/gpt_oss/` | pretrain recipe entry needed |
@@ -73,11 +85,20 @@ for bring-up.
 
 | Model | Hugging Face architecture | Why it is not in the runnable matrix |
 |---|---|---|
-| Inkling-2 Mini / Small | `Inkling2LoopForConditionalGeneration`, `Inkling2ForConditionalGeneration` (~26B / ~594B) | no torchtitan model implementation or validated adapter |
-| Amazon Ergo | `ErgoForCausalLM` (~1.1T) | no torchtitan model implementation or validated adapter |
+| Inkling-2 Mini / Small | `Inkling2LoopForConditionalGeneration`, `Inkling2ForConditionalGeneration` (~26B / ~594B) | no torchtitan model implementation or validated adapter; new port + tokenizer + adapter + quantization path + HF numerical-parity tests required before any random-init recipe |
+| Amazon Ergo | `ErgoForCausalLM` (~1.1T) | no torchtitan model implementation or validated adapter; new port + tokenizer + adapter + mxfp4 path + HF numerical-parity tests required before any random-init recipe |
 
 Do not substitute a same-sized Llama/Qwen shape and call it Inkling or Ergo.
 The model code, state-dict mapping, and numerical check are prerequisites.
+
+See [`results/frontier-model-readiness-2026-12-16.md`](results/frontier-model-readiness-2026-12-16.md)
+for the source-level readiness audit and exact next steps. As of the
+2026-12-16 audit, no DeepSeek V4 or Muse Spark tokenizer/checkpoint assets
+are staged in the local or Sunspot `assets/hf` trees; production recipes
+must not be treated as runnable until their `hf_assets_path` exists and
+checkpoint access is confirmed. The audit's Aurora staging boundary is
+superseded for Qwen3-8B: tokenizer/config and the modern fork are now staged
+on Aurora for job `9219202`, but no frontier-model assets are staged there.
 
 ### Legacy regression only
 
@@ -145,6 +166,22 @@ steps, steady-state over ≥20 steps:
 - loss curve (sanity only for smoke; convergence requires the real data path)
 - commit SHA, env (framework version, driver), node list
 
+## Pass/fail criteria
+
+- Correctness gate: recipe invariant tests and attention parity tests must
+  pass; packed-document runs must not fall back to plain causal SDPA.
+- Smoke gate: 20/20 steps, exit 0, finite loss and grad norm, no OOM, and a
+  completed final metrics line. Smoke success says nothing about convergence.
+- Performance gate: compare the same model, sequence length, and global token
+  batch. Report steps 2–20 mean and median tokens/s/GPU with every excluded
+  sample named. A >5% drop in median tokens/s/GPU or >10% increase in peak
+  memory versus the same-config reference is a regression; smaller changes
+  are within the current run-to-run/noise budget and need a repeat before
+  acting.
+- Production gate: a fixed real token stream, staged tokenizer, and data
+  pipeline measurement are required before a smoke config becomes a
+  production throughput result.
+
 ## Reporting
 
 One markdown report per machine under `results/<machine>/<date>-<model>.md`,
@@ -162,17 +199,24 @@ following the existing `docs/benchmarks/` convention in the torchtitan fork
       is the slower metadata-masked SDPA control.
 - [x] Run Muse Spark debug architecture smoke on Sunspot (random-init, no
       gated weights).
-- [ ] Run the winning Qwen3-8B packed-Flex/microbatch-2 config on Aurora.
-- [ ] Stage matching Qwen3/Qwen3.5 HF tokenizer assets for all runnable
-      recipes and add production-data throughput recipes.
-- [ ] Add Qwen3-32B and Qwen3-30B-A3B multi-node recipes with explicit TP/PP/EP.
+- [ ] Run the winning Qwen3-8B packed-Flex/microbatch-2 config on Aurora;
+      job `9219202` is submitted and pending at the time of writing.
+- [x] Stage matching Qwen3/Qwen3.5 HF tokenizer assets for all runnable
+      recipes; see `results/sunspot-asset-staging-2026-12-16.md`.
+- [x] Add the production-data counterpart `qwen3_8b_2k_flex_mb4_c4`
+      (config-validated; no production throughput run claimed yet).
+- [x] Add Qwen3-32B and Qwen3-30B-A3B multi-node recipes with explicit TP/PP/EP
+      (`qwen3_32b_2k_tp2`, `qwen3_30b_a3b_2k_ep2`; config-validated only).
 - [ ] Decide canonical dataset(s) for pre-training runs (OLMo-mix-1124 streaming
       vs. a small fixed packed set for pure throughput).
 - [ ] Confirm dataset staging path on Polaris/Sirius.
-- [ ] Define pass/fail thresholds (e.g. MFU within X% of reference).
-- [ ] DeepSeek V4 Flash/Pro: add production recipes and smoke on target scale.
+- [x] Define pass/fail thresholds for correctness, smoke, performance
+      regression, and production readiness (see above).
+- [ ] DeepSeek V4 Flash/Pro: add validated production recipes after debug
+      smoke, staged assets, and real-checkpoint adapter parity.
 - [x] Muse Spark: checkpoint-free debug architecture smoke on Sunspot.
 - [ ] Muse Spark: validate the 816B-A42B architecture on a multi-node
-      allocation; real-weight runs additionally need the gated checkpoint.
+      allocation; real-weight runs additionally need the gated checkpoint,
+      checkpoint parity, and a non-Blackwell EP plan for PVC/A100.
 - [ ] Inkling-2 / Ergo: implement and numerically validate model support before
       adding them to the runnable matrix.

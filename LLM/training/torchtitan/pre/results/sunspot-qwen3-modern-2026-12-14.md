@@ -51,6 +51,7 @@ handles the occasional windowed-timer artifact without hiding raw data.
 | Qwen3-0.6B, `qwen3_0_6b_2k` | FSDP12; 2048; default | 2,802.5 | n/a | 10.87 | 3.65% | 2,804.5 | 13.46 GiB (21.03%) | 8.12308 |
 | Qwen3-8B, `qwen3_8b_2k` (SDPA control) | FSDP12; 2048; default | 756.9 | n/a | 34.95 | 11.72% | 758.2 | 48.53 GiB (75.85%) | 8.22464 |
 | Qwen3-8B, `qwen3_8b_2k_tp2` (SDPA control) | TP=2 + FSDP6; 2048; default | 523.6 | n/a | 24.21 | 8.12% | 525.2 | 31.21 GiB (48.77%) | 9.12137 |
+| Qwen3-8B, `qwen3_8b_2k_flex_tp2` | TP=2 + FSDP6; 2048; default | 649.5 | 647.0 | 30.04 | 10.07% | 647.3 | 19.24 GiB (30.08%) | 8.42004 |
 | Qwen3-8B, `qwen3_8b_2k_flex` | FSDP12; 2048; default | 1,093.9 | 1,091.0 | 50.53 | 16.95% | 1,085.8 | 26.31 GiB (41.12%) | 8.89550 |
 | Qwen3-8B, `qwen3_8b_2k_flex_fullremat` | FSDP12; 2048; full | 978.1 | 978.0 | 45.17 | 15.15% | 972.8 | 20.06 GiB (31.35%) | 8.29883 |
 | **Qwen3-8B, `qwen3_8b_2k_flex_mb2`** | **FSDP12; 4096; default** | **1,493.8** | **1,494.0** | **68.89** | **23.10%** | **1,504.3** | **32.07 GiB (50.13%)** | **8.03436** |
@@ -93,6 +94,12 @@ with numerical tests against explicit per-document attention. Both corrected
   20.74 GiB (35% less than default remat) but costs about 13% throughput
   (1,293.6 vs 1,493.8 tps/GPU). At microbatch 1 it costs about 11% versus
   default remat (978.1 vs 1,093.9).
+- Flex TP=2 is now measured (job `12488384`): 649.5 tps/GPU at 19.24 GiB.
+  That is 24% faster than the metadata-masked SDPA TP=2 control (523.6) and
+  uses 38% less memory, but it is 41% slower than Flex FSDP at the same
+  microbatch (1,093.9) while saving 27% memory. TP=2 is a memory fallback
+  for this small per-rank batch, not the throughput configuration. The
+  comparison uses one sequence per DP rank in both cases.
 - Microbatch 4 is the throughput leader: 1,792.4 tps/GPU at 44.71 GiB,
   another 20% over microbatch 2. It leaves about 19 GiB of headroom on a
   64 GiB tile; microbatch 2 is the safer lower-memory default for larger
@@ -105,9 +112,9 @@ with numerical tests against explicit per-document attention. Both corrected
   tokens/s. Compare tokens/s at fixed global batch first; use MFU only as a
   rough efficiency indicator.
 - On the corrected SDPA path, TP=2 reduces memory (48.53 → 31.21 GiB) but
-  costs about 31% throughput at this small batch. Re-test TP on Flex before
-  choosing a production regime; the earlier TP comparison is not the final
-  word.
+  costs about 31% throughput at this small batch. The Flex TP=2 run confirms
+  the same direction: lower memory, lower throughput than FSDP at this small
+  per-rank batch.
 - The 0.6B row is a launcher/regression anchor only. The metadata-masked
   SDPA fallback remains useful as a portable correctness control, not as the
   performance path.
@@ -157,7 +164,8 @@ On Sunspot under
   `12488034...` (8B FSDP), and `12488045...` (8B TP=2).
 - Flex tuning: `12488082...` (Flex), `12488084...` (full remat),
   `12488089...` (microbatch 2), `12488090...` (full remat +
-  microbatch 2), and `12488092...` (microbatch 4). Full log names use the suffix
+  microbatch 2), `12488092...` (microbatch 4), and `12488384...` (Flex
+  TP=2). Full log names use the suffix
   `.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov.OU`.
 - Muse Spark debug: `12488046.sunspot-pbs-0001.head.cm.sunspot.alcf.anl.gov.OU`.
 - Invalidated first-pass fallback: `12488001...`, `12488002...`,
