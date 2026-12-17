@@ -208,13 +208,13 @@ since passed one Qwen3.5-4B Sunspot step (`12488477`), but `attn_gym`'s GDN
 path remains CUDA-only and the fallback is not a throughput configuration.
 See `sunspot-qwen35-blocker-2026-12-16.md`.
 
-## Next gate
+## Completed benchmark
 
-`9223539` completed the one-step gate with exit 0. `9223629` is the 20-step
-`qwen3_8b_2k_flex_mb2` benchmark. Parse it with
-`pre/scripts/parse_torchtitan_metrics.py` and compare against the same-config
-Sunspot result (1,493.8 tps/GPU, 32.07 GiB) with the torch version and runtime
-overlay stated. No Aurora throughput number is claimed before that run.
+`9223629` completed the 20-step `qwen3_8b_2k_flex_mb2` benchmark with exit 0:
+1,423.8 tps/GPU mean over steps 2–20 (1,426.0 median), 22.02% MFU,
+33.16 GiB (51.83%), final loss 8.64666. See
+`aurora-qwen3-modern-2026-12-17.md` for the full report and Sunspot
+comparison.
 
 The targeted runtime suite passes 38 tests, with the two
 `preserve_dtype_params` cases deselected: torch 2.15 lacks
