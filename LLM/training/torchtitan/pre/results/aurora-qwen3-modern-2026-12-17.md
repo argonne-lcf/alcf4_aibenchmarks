@@ -105,26 +105,71 @@ The runtime and compatibility gates are documented in
 - `226437d` — Aurora torch 2.15 runtime/overlay and gate scripts
 - `35afafb` — 20-step benchmark job and configurable rank wrapper
 
-## Tuning in progress
+## Tuning results
 
 The 20-step baseline is not a demonstrated hardware ceiling. The following
-experiments use the same 12-tile FSDP allocation and must pass the same
-finite-loss and exit-0 gates:
+A/B jobs use the same 12-tile FSDP allocation and the same finite-loss and
+exit-0 gates:
 
-- `qwen3_8b_2k_flex_mb4` (job `9224241`, complete): current throughput leader.
-- `qwen3_8b_2k_flex_mb2` with `precision.reduce_dtype=bfloat16` (queued): the
-  baseline currently reduces gradients in FP32.
-- `qwen3_8b_2k_flex_mb2` with `parallelism.fsdp_reshard_after_forward=never`
-  (queued): the baseline's `default` resolves to reshard-after-forward when
-  pipeline parallelism is off.
-- `qwen3_8b_2k_flex_mb2_profile` (queued): a separate 5-step recipe that
-  captures one rank-0 Kineto XPU trace at step 4. It is diagnostic only and
-  never substitutes for the timed 20-step runs.
+| Config | Job | Mean tps/GPU | TFLOP/s/GPU | MFU | Peak memory | Result |
+|---|---|---:|---:|---:|---:|---|
+| `mb2` (baseline) | `9223629` | 1,423.8 | 65.67 | 22.02% | 33.16 GiB | baseline |
+| `mb2`, BF16 reduce | `9224384` | **1,512.3** | **69.74** | **23.39%** | **30.11 GiB** | **+6.2% tps, −9.2% memory** |
+| `mb2`, reshard-never | `9224493` | **1,547.6** | **71.37** | **23.94%** | **47.71 GiB** | +8.7% tps, +43.7% memory |
+| `mb4` | `9224241` | **1,780.4** | **68.04** | **22.82%** | **46.04 GiB** | **throughput leader, +25.0%** |
+
+BF16 gradient reduction is the best memory/throughput tradeoff so far:
+it improves both metrics over the mb2 baseline. `reshard_after_forward=never`
+is faster still but costs 14.55 GiB more than the baseline; use it when
+throughput matters more than capacity. Microbatch 4 remains the throughput
+leader at the cost of 46.04 GiB.
+
+### Profiler diagnostic
+
+`qwen3_8b_2k_flex_mb2_profile` (job `9224289`) completed and wrote
+`outputs/profile-mb2/profiling/traces/iteration_5/rank0_trace.json.gz`.
+One rank-0 step (not a timing result) showed:
+
+```text
+span:       7.58 s
+busy:       2.17 s (28.7%)
+idle:       5.41 s (71.3%)
+GEMM:       0.91 s
+comm:       0.47 s
+attention:  ~0.19 s (fwd+bwd)
+recompute triggers: 36
+large gaps: 35 gaps of 100–200 ms, 4.81 s total
+```
+
+The 36 recompute triggers match the 36 transformer blocks, and the large
+gaps align with them. This identifies a hypothesis—per-block activation-remat
+replay/launch overhead—not a proven recoverable 71% of wall time. The trace
+is profiler-inflated and must not be compared directly with the unprofiled
+20-step timings.
+
+The first no-remat experiment does not confirm that hypothesis:
+
+| Config | Job | Mean tps/GPU | TFLOP/s/GPU | MFU | Peak memory |
+|---|---|---:|---:|---:|---:|
+| mb1, no remat | `9224680` | 1,091.2 | 50.39 | 16.90% | 30.73 GiB |
+| mb1, default remat (Sunspot reference) | `12488082` | 1,093.9 | 50.53 | 16.95% | 26.31 GiB |
+
+No-remat is **not a speedup** at mb1 and does not reproduce the profiler's
+implied opportunity; it uses more memory for the same throughput. A
+same-machine default-remat mb1 control (`9224877`) is queued to separate the
+cross-machine comparison from the remat effect. Treat the trace's idle-time
+attribution as diagnostic only until an unprofiled A/B confirms it.
 
 Use `aurora_xpu215_tune.pbs` with `TAG`, `CONFIG`, and whitespace-separated
 `TRAIN_EXTRA_ARGS` for these A/B jobs. The timed recipes keep accelerator
 graphs disabled because oneCCL collectives cannot currently be captured with
 the required `CCL_OP_SYNC=1` setting.
+
+The first no-remat recipes exposed a config-construction bug: passing
+`activation_remat=None` was normalized to `DefaultActivationRematConfig`.
+The recipe now has an explicit `use_default_remat=False` path and tests
+assert that no-remat stays disabled while the default recipes remain
+unchanged. Do not cite no-remat jobs submitted before that fix.
 
 ## Remaining limits
 
