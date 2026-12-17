@@ -98,7 +98,8 @@ are staged in the local or Sunspot `assets/hf` trees; production recipes
 must not be treated as runnable until their `hf_assets_path` exists and
 checkpoint access is confirmed. The audit's Aurora staging boundary is
 superseded for Qwen3-8B: tokenizer/config and the modern fork are now staged
-on Aurora for job `9219202`, but no frontier-model assets are staged there.
+on Aurora for bring-up jobs `9219202`/`9219224`, but no frontier-model assets
+are staged there.
 
 ### Legacy regression only
 
@@ -199,8 +200,11 @@ following the existing `docs/benchmarks/` convention in the torchtitan fork
       is the slower metadata-masked SDPA control.
 - [x] Run Muse Spark debug architecture smoke on Sunspot (random-init, no
       gated weights).
-- [ ] Run the winning Qwen3-8B packed-Flex/microbatch-2 config on Aurora;
-      job `9219202` is submitted and pending at the time of writing.
+- [ ] Run the winning Qwen3-8B packed-Flex/microbatch-2 config on Aurora.
+      `9219202` reached a compute node but failed on the missing `grain`
+      dependency in the Frameworks venv; `9219224` resubmits with the
+      torch-2.16 venv that has `grain 0.2.18`. See
+      `results/aurora-modern-bringup-2026-12-16.md`.
 - [x] Stage matching Qwen3/Qwen3.5 HF tokenizer assets for all runnable
       recipes; see `results/sunspot-asset-staging-2026-12-16.md`.
 - [x] Add the production-data counterpart `qwen3_8b_2k_flex_mb4_c4`
