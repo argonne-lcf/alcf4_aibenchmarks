@@ -1,27 +1,21 @@
 # Runtime dependencies for torchtitan_recipes.benchmarks.modern_pretrain on
-# Aurora Frameworks Python 3.12. Versions mirror the fork's uv.lock for the
-# packages needed by the modern benchmark, with Aurora-safe constraints.
+# Aurora Frameworks 2026.1.0 (Python 3.12, torch 2.13). Install into a venv
+# based on Frameworks so torch/Triton stay the Aurora-provided builds.
 #
-# Install into a venv based on Frameworks so torch stays the Aurora-provided
-# XPU build. NEVER install torch/triton from PyPI over the Frameworks stack.
+# The builder uses pip --no-deps because this file is the complete runtime
+# closure. Do NOT add packages that Frameworks already provides (numpy,
+# tokenizers, huggingface-hub, protobuf, transformers, jinja2, fsspec, etc.):
+# replacing those can silently change the benchmark software stack.
 grain==0.2.18
 array-record==0.8.3
 etils==1.14.0
 portpicker==1.6.0
 spmd_types==0.3.1
-renderers==0.1.12
-httpx==0.28.1
-tokenizers==0.23.1
-huggingface-hub==1.33.0
-tensorboard==2.21.0
-protobuf==7.36.0
-numpy==2.5.2
-fsspec==2026.2.0
-jinja2==3.1.6
-openai==3.14.1
-openai-harmony==0.0.8
+renderers==0.2.0
 prime-pydantic-config==0.4.3
+tensorboard==2.21.0
 tiktoken==0.14.0
-# Install torch_remat separately with --no-deps. Its metadata otherwise makes
-# pip replace Aurora's Frameworks torch/Triton with CUDA-oriented wheels.
+# Install separately with --no-deps from pinned commits; their metadata
+# otherwise pulls a PyPI torch and replaces Frameworks torch/Triton:
 #   torch_remat @ git+https://github.com/meta-pytorch/remat.git@6c05e8d8d6895a60dcc02674af0774b28155b5af
+#   torch_checkpointing @ git+https://github.com/meta-pytorch/torch_checkpointing.git@5c45dc320441d62feb319ed752cdab982bef843c

@@ -2,14 +2,14 @@
 
 ## Scope
 
-First attempt to run the modern Qwen3 benchmark recipe on Aurora. This is a
-bring-up report, not a throughput result. No Aurora tokens/s claim is made.
+Bring-up of the modern Qwen3 benchmark recipe on Aurora. This is not a
+throughput result. No Aurora tokens/s claim is made.
 
 - Machine: Aurora, 1 node × 12 Intel Data Center GPU Max 1550 tiles requested
 - Account/queue: `AuroraGPT` / `debug`
 - Fork staged at
   `/lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16`
-  from `fix/ezpz-rl-passconfig` (recipes through `94ecf2623`)
+  from `fix/ezpz-rl-passconfig`
 - Launcher: `aurora_modern_pretrain.pbs` via
   `ezpz launch --nproc 12 --ppn 12`
 - Recipe: `qwen3_8b_2k_flex_mb2` (packed-document Flex, two sequences per DP
@@ -18,122 +18,122 @@ bring-up report, not a throughput result. No Aurora tokens/s claim is made.
   `assets/hf/Qwen3-8B` (tokenizer/config only, no weights)
 - Accelerator graphs: disabled by the recipe
 
-## Staging
+## Environment correction: Frameworks 2026.1.0 / torch 2.13
 
-- `torchtitan_recipes/benchmarks/modern_pretrain.py` and
-  `tests/assets/c4_test/data.json` are present in the staged fork.
-- `assets/hf/Qwen3-8B` contains `config.json`, `generation_config.json`,
-  `merges.txt`, `tokenizer.json`, `tokenizer_config.json`, and `vocab.json`.
-  No `*.safetensors`, `*.bin`, `*.pt`, `*.pth`, or `*.ckpt` files are present.
-- Frameworks setup:
+The earlier environment used `frameworks/2025.3.1` and torch
+`2.10.0a0+git449b176` because that was the default in a previous builder.
+That was a stale environment choice, not a requirement of this benchmark.
+Aurora also provides `frameworks/2026.1.0`:
 
-  ```bash
-  module load oneapi/release/2025.3.1 hdf5 pti-gpu frameworks/2025.3.1
-  source /lus/flare/projects/datascience/foremans/projects/saforem2/torchtitan/venvs/aurora/torchtitan-aurora_frameworks-2025.3.1/bin/activate
-  ```
-
-  With the Frameworks module loaded, login-node torch imports as
-  `2.10.0a0+git449b176`; `torch.xpu.device_count()` is 0 on the login node as
-  expected. The compute-node job must confirm 12 XPU devices.
-- ezpz: `/lus/flare/projects/AuroraGPT/foremans/ezpz-src-v0.41.0` with
-  `PYTHONPATH=/lus/flare/projects/AuroraGPT/foremans/ezpz-src-v0.41.0/src`.
-  The long-lived `projects/saforem2/ezpz` checkout is v0.34.1 and is
-  intentionally not used. The staged `bin/ezpz` shim provides the launcher.
-
-## Job history
-
-### `9219202` — failed at import, exit 1
-
-The first job reached the compute node and launched 12 ranks, but failed
-immediately:
-
-```
-ModuleNotFoundError: No module named 'grain'
+```text
+torch 2.13.0a0+gitcf30153
+triton-xpu 3.7.2
 ```
 
-The Frameworks venv
-`.../torchtitan-aurora_frameworks-2025.3.1` does not include `grain`, which
-`torchtitan/components/data/balancing.py` imports. This was a missing Python
-dependency, not a model, attention, or XPU failure. The job's log is
-`logs/9219202.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov.OU` in the
-staged directory.
+The current builder targets Frameworks 2026.1.0. It creates a pip-less venv
+with `--system-site-packages`, so torch and Triton remain the
+Frameworks-provided builds. `ensurepip` was observed hanging/corrupting on
+Lustre; `pip --python <venv>/bin/python` installs into the venv reliably.
 
-### `9219224` — canceled before starting; launcher shim fix
+### `grain` is a normal dependency, not a blocker
 
-The torch-2.16 venv has no `python3` on the default PATH after activation in
-the wrapper's `#!/bin/bash --login` context, so the env now installs a
-`bin/python3` shim next to the existing `bin/ezpz` shim, both pointing at the
-venv interpreter. `9219224` was canceled before it ran; the resubmission is
-`9219240`.
+`grain==0.2.18` is installed in the Aurora venv and imports successfully.
+The earlier `ModuleNotFoundError: No module named 'grain'` was a missing
+Python dependency in an unconfigured Frameworks venv, not a model/XPU
+failure.
 
-### `9219240` — SYCL runtime mismatch, exit 1
+The runtime closure installed into the venv is deliberately small:
 
-The torch-2.16 venv reached a compute node but failed before model import:
-
-```
-ImportError: .../libsycl.so.9: undefined symbol: urDeviceWaitExp,
-version LIBUR_LOADER_0.12
-```
-
-That venv's bundled SYCL stack does not match Aurora's loaded unified runtime.
-It is not a usable torch on Aurora compute nodes in this environment. The
-Frameworks venv does have a working Aurora torch (`2.10.0a0+git449b176`), but
-it lacks `grain`.
-
-### `9219283` — Frameworks torch + minimal grain shim
-
-`aurora_modern_env.sh` now keeps the Frameworks venv's torch 2.10 and exposes
-only `grain`, `array_record`, `etils`, and a small `portpicker` shim through
-`${MODERN_BENCH_ROOT}/pydeps`. It does **not** put the torch-2.16 venv's whole
-site-packages on `PYTHONPATH`; doing that shadows Frameworks torch and
-reproduces the SYCL failure. The `bin/python3` and `bin/ezpz` shims use the
-Frameworks interpreter. Login-node validation succeeds:
-
-```
-torch 2.10.0a0+git449b176 grain 0.2.18 ezpz 0.41.0
-torchtitan ok
+```text
+grain 0.2.18
+array-record 0.8.3
+etils 1.14.0
+portpicker 1.6.0
+spmd_types 0.3.1
+renderers 0.2.0
+prime-pydantic-config 0.4.3
+tensorboard 2.21.0
+tiktoken 0.14.0
+torch_remat 0.2.0 (pinned git commit, --no-deps)
+torch_checkpointing 0.1.0 (pinned git commit, --no-deps)
 ```
 
-Aurora therefore uses torch 2.10, not the torch 2.16 stack used for the
-Sunspot results. Any Aurora-vs-Sunspot comparison must account for the
-framework version difference.
+`--no-deps` is used because `aurora-modern-requirements.txt` is the complete
+runtime closure. This prevents pip from replacing Frameworks torch/Triton or
+upgrading Frameworks-provided packages such as numpy, tokenizers,
+huggingface-hub, protobuf, transformers, jinja2, and fsspec.
 
-### `9219283` — not submitted to completion; superseded by clean-venv work
+Reusable scripts:
 
-The env-shim path accumulated too many version-sensitive dependencies to be a
-trustworthy benchmark environment. A clean Frameworks-based venv was built
-with the pinned `grain`, `spmd_types`, `renderers`, and `tensorboard`
-packages, and the fork now has explicit torch 2.10 compatibility shims:
+- `pre/scripts/build_aurora_modern_env.sh`
+- `pre/scripts/aurora-modern-requirements.txt`
 
-- `torchtitan/distributed/local_compile.py` falls back to Dynamo's
-  `cache_size_limit` when `torch.compile` rejects `recompile_limit`.
-- `torchtitan/distributed/utils.py` handles missing `torch.distributed.config`.
-- `torchtitan/distributed/accelerator_graph.py` handles missing
-  `torch.cuda._graph_annotations`.
+The staged environment is
+`/lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16/aurora_modern_env.sh`
+with venv `.../venv-2026c`. `bin/ezpz` invokes the Frameworks 2026 venv
+interpreter explicitly. The launcher requires `ENV_SETUP` and fails fast
+rather than silently falling back to a different stack.
 
-The clean venv still needs a final pinned dependency reconciliation: the
-generic `--target` install resolved `huggingface-hub 2.7.0`, `tokenizers
-1.0.0`, and `protobuf 7.37.0`, which conflict with the rest of the Frameworks
-stack. Those versions are not acceptable for a benchmark run. No Aurora
-throughput result is claimed.
+## Login-node validation
 
-## Current status: blocked on a validated Aurora dependency set
+With `PYTHONPATH` set to the staged fork, the venv imports `grain`,
+`spmd_types`, `renderers`, `torch_remat`, and `torch_checkpointing`, and the
+benchmark recipes construct successfully:
 
-Aurora is not yet runnable for this benchmark. The blockers are:
+```text
+torch 2.13.0a0+gitcf30153
+deps ok
+CONFIG_OK qwen3_0_6b_2k 2048
+CONFIG_OK qwen3_8b_2k_flex_mb2 4096
+CONFIG_OK qwen3_8b_2k_flex_mb4 8192
+```
 
-1. Frameworks provides torch 2.10; this fork targets torch 2.16 APIs.
-   Compatibility shims now cover the import-time gaps encountered, but the
-   full dependency set must be validated together.
-2. A clean venv must pin `grain`, `spmd_types`, `renderers`, `tensorboard`,
-   `tokenizers`, `huggingface-hub`, and `protobuf` to mutually compatible
-   versions without replacing Frameworks torch/Triton. The reusable
-   `build_aurora_modern_env.sh` and `aurora-modern-requirements.txt` are the
-   starting point; `torch_remat` must be installed with `--no-deps`.
-3. Qwen3.5 hybrid GDN kernels are CUDA-only in `attn_gym` and remain a
-   separate blocker; Qwen3-8B dense recipes do not hit that path.
+A login-node model build also succeeded:
 
-Re-run only after the staged venv passes a login-node config import and a
-compute-node `config.build()` with `torch.xpu.device_count() == 12`. Then
-parse the log with `pre/scripts/parse_torchtitan_metrics.py` and compare only
-against the same-config Sunspot `qwen3_8b_2k_flex_mb2` row (1,493.8 tps/GPU,
-32.07 GiB), noting the torch version difference.
+```text
+MODEL_BUILD_OK Qwen3Model 8190735360
+```
+
+The login node has zero XPU devices, as expected. The compute-node job must
+confirm `torch.xpu.device_count() == 12` and complete a training step.
+
+## Earlier failures, for the record
+
+- `9219202`: 12 ranks launched, failed immediately with
+  `ModuleNotFoundError: No module named 'grain'`. This is now fixed by
+  installing grain in the venv.
+- `9219240`: the separate torch-2.16 venv failed with
+  `ImportError: .../libsycl.so.9: undefined symbol: urDeviceWaitExp,
+  version LIBUR_LOADER_0.12`. Do not put that venv's site-packages on
+  `PYTHONPATH`; it shadows the Frameworks runtime.
+- `9219283`: an env-shim approach was abandoned in favor of a clean venv.
+- `9219514`: compute-node verification of the Frameworks 2026.1.0 /
+  torch 2.13 venv. Pending at the time of this report; no result claimed.
+
+The fork's torch-2.10 compatibility fallbacks (`recompile_limit`, missing
+`torch.distributed.config`, missing `torch.cuda._graph_annotations`) remain
+narrow and are not needed to justify using the old Frameworks stack.
+
+## `attn_gym` is installed; the issue is kernel portability
+
+On Sunspot, `attn_gym==0.0.21` is already installed in
+`/lus/tegu/projects/datascience/foremans/venvs/xpu-torch216-sync-5a7a622f16`.
+The Qwen3.5 blocker is not a missing package. `attn_gym`'s short-convolution
+backend (`attn_gym.linear.short_conv.cute.causal_conv1d`) explicitly requires
+CUDA tensors:
+
+```text
+ValueError: x must be a CUDA FP16, BF16, or FP32 tensor with contiguous channels
+```
+
+Reinstalling the same package does not help. Qwen3.5 needs an XPU-capable
+`attn_gym` backend or a torchtitan fallback for the GDN short-convolution
+path. See `sunspot-qwen35-blocker-2026-12-16.md`.
+
+## Next gate
+
+`9219514` must show `torch 2.13.0a0+gitcf30153 xpu 12` and complete a
+training step. After that, run the 20-step `qwen3_8b_2k_flex_mb2` benchmark,
+parse with `pre/scripts/parse_torchtitan_metrics.py`, and compare against the
+same-config Sunspot result (1,493.8 tps/GPU, 32.07 GiB) with the torch
+version difference stated.

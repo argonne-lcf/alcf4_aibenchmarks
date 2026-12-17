@@ -10,19 +10,22 @@ set -eo pipefail
 
 VENV="${1:?usage: build_aurora_modern_env.sh VENV FORK}"
 FORK="${2:?usage: build_aurora_modern_env.sh VENV FORK}"
-FRAMEWORKS_ROOT=/opt/aurora/26.26.0/frameworks/aurora_frameworks-2025.3.1
+FRAMEWORKS_VERSION="${FRAMEWORKS_VERSION:-2026.1.0}"
+FRAMEWORKS_ROOT="/opt/aurora/26.181.0/frameworks/aurora_frameworks-${FRAMEWORKS_VERSION}"
 
-module load oneapi/release/2025.3.1 hdf5 pti-gpu frameworks/2025.3.1
-"${FRAMEWORKS_ROOT}/bin/python" -m venv --system-site-packages "${VENV}"
-# shellcheck disable=SC1091
-source "${VENV}/bin/activate"
-python -m pip install --upgrade pip
-python -m pip install -r "$(dirname "$0")/aurora-modern-requirements.txt"
-# --no-deps is required: torch_remat's metadata otherwise makes pip replace
-# Aurora's Frameworks torch and Triton. The compatibility shims in the fork
-# handle missing torch 2.10 modules.
-python -m pip install --no-deps \
-  'torch_remat @ git+https://github.com/meta-pytorch/remat.git@6c05e8d8d6895a60dcc02674af0774b28155b5af'
+module load "frameworks/${FRAMEWORKS_VERSION}" hdf5 pti-gpu
+# ensurepip is unreliable on Lustre (observed hanging/corrupt partial installs).
+# Create a pip-less venv and use the Frameworks pip with --python instead.
+"${FRAMEWORKS_ROOT}/bin/python" -m venv --without-pip --system-site-packages "${VENV}"
+# --no-deps is required: the runtime requirement metadata otherwise makes pip
+# replace Aurora's Frameworks torch/Triton. All runtime deps are installed
+# explicitly from the pinned list, so --no-deps does not drop anything.
+python -m pip --python "${VENV}/bin/python" install --no-cache-dir --no-compile \
+  --no-deps -r "$(dirname "$0")/aurora-modern-requirements.txt"
+python -m pip --python "${VENV}/bin/python" install --no-cache-dir --no-compile \
+  --no-deps \
+  'torch_remat @ git+https://github.com/meta-pytorch/remat.git@6c05e8d8d6895a60dcc02674af0774b28155b5af' \
+  'torch_checkpointing @ git+https://github.com/meta-pytorch/torch_checkpointing.git@5c45dc320441d62feb319ed752cdab982bef843c'
 
 export PYTHONPATH="${FORK}"
 python - <<'PY'
