@@ -62,16 +62,15 @@ MODULE="${MODULE:-torchtitan_recipes.benchmarks.modern_pretrain}"
 CONFIG="${CONFIG:-qwen3_0_6b_2k}"
 OUTDIR="${OUTDIR:-${JOB_DIR}/outputs/${CONFIG}}"
 
-if [[ -n "${ENV_SETUP:-}" ]]; then
-    # shellcheck disable=SC1090
-    source "${ENV_SETUP}"
-else
-    if ! command -v ezpz >/dev/null 2>&1; then
-        # shellcheck disable=SC1090,SC1094
-        source <(curl -fsSL https://ezpz.cool/utils.sh)
-    fi
-    ezpz_setup_env || { echo "FATAL: ezpz_setup_env failed"; exit 1; }
+# Fail fast: the benchmark must use the explicitly validated environment.
+# Do not fall back to ezpz_setup_env or the network; that can silently swap
+# the torch/dependency stack and invalidate the measurement.
+if [[ -z "${ENV_SETUP:-}" ]]; then
+    echo "FATAL: set ENV_SETUP to the validated Aurora modern environment" >&2
+    exit 1
 fi
+# shellcheck disable=SC1090
+source "${ENV_SETUP}"
 
 cd "${FORK}" || { echo "FATAL: cannot cd FORK=${FORK}"; exit 11; }
 mkdir -p "${OUTDIR}"
