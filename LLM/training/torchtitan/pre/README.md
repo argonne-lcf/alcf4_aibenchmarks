@@ -98,7 +98,7 @@ are staged in the local or Sunspot `assets/hf` trees; production recipes
 must not be treated as runnable until their `hf_assets_path` exists and
 checkpoint access is confirmed. The audit's Aurora staging boundary is
 superseded for Qwen3-8B: tokenizer/config and the modern fork are now staged
-on Aurora for bring-up jobs `9219202`/`9219224`, but no frontier-model assets
+on Aurora for bring-up jobs `9219202`/`9219240`, but no frontier-model assets
 are staged there.
 
 ### Legacy regression only
@@ -185,9 +185,13 @@ steps, steady-state over ≥20 steps:
 
 ## Reporting
 
-One markdown report per machine under `results/<machine>/<date>-<model>.md`,
-following the existing `docs/benchmarks/` convention in the torchtitan fork
-(entity, hardware, config, resolved config via `--print-config`, results table).
+Use one markdown report per machine/date/model under `results/`, for example
+`results/sunspot-qwen3-modern-2026-12-14.md` and
+`results/aurora-modern-bringup-2026-12-16.md`. Follow the existing
+`docs/benchmarks/` convention in the torchtitan fork: entity, hardware,
+config, resolved config via `--print-config`, and a results table. Include
+job IDs, exclusions, and caveats. Keep bring-up reports separate from
+throughput reports until a run completes.
 
 ## Open items
 
@@ -202,8 +206,8 @@ following the existing `docs/benchmarks/` convention in the torchtitan fork
       gated weights).
 - [ ] Run the winning Qwen3-8B packed-Flex/microbatch-2 config on Aurora.
       `9219202` reached a compute node but failed on the missing `grain`
-      dependency in the Frameworks venv; `9219224` resubmits with the
-      torch-2.16 venv that has `grain 0.2.18`. See
+      dependency in the Frameworks venv; `9219240` resubmits with the
+      torch-2.16 venv that has `grain 0.2.18` plus launcher shims. See
       `results/aurora-modern-bringup-2026-12-16.md`.
 - [x] Stage matching Qwen3/Qwen3.5 HF tokenizer assets for all runnable
       recipes; see `results/sunspot-asset-staging-2026-12-16.md`.

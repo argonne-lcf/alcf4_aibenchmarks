@@ -58,7 +58,15 @@ dependency, not a model, attention, or XPU failure. The job's log is
 `logs/9219202.aurora-pbs-0001.hostmgmt.cm.aurora.alcf.anl.gov.OU` in the
 staged directory.
 
-### `9219224` — resubmitted with the dependency fix
+### `9219224` — canceled before starting; launcher shim fix
+
+The torch-2.16 venv has no `python3` on the default PATH after activation in
+the wrapper's `#!/bin/bash --login` context, so the env now installs a
+`bin/python3` shim next to the existing `bin/ezpz` shim, both pointing at the
+venv interpreter. `9219224` was canceled before it ran; the resubmission is
+`9219240`.
+
+### `9219240` — resubmitted with dependency and launcher fixes
 
 `aurora_modern_env.sh` now selects
 `/lus/flare/projects/AuroraGPT/foremans/venvs/xpu-torch216-sync-5a7a622f16`,
@@ -70,7 +78,7 @@ status and metrics before claiming any Aurora run.
 
 ## Next step
 
-If `9219224` completes 20/20 steps, parse its log with
+If `9219240` completes 20/20 steps, parse its log with
 `pre/scripts/parse_torchtitan_metrics.py`, record tokens/s/GPU, MFU, memory,
 and exclusions here, and compare only against the same-config Sunspot
 `qwen3_8b_2k_flex_mb2` row (1,493.8 tps/GPU, 32.07 GiB). If it fails, record
