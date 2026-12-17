@@ -178,9 +178,14 @@ authoritative runtime check.
   PBS prologue's torch import hung on the allocated node before `mpiexec`.
   Canceled; it did not reach training. Runtime checks now run inside the
   launched ranks (`aurora_xpu215_verify_rank.sh`) instead.
-- `9223539`: current rank-level runtime/one-step gate with both compatibility
-  fixes (`cc550eb08`, `d8d8bc5f7`). Pending at the time of this report; no
-  completed Aurora training run or throughput result is claimed.
+- `9223539`: rank-level runtime/one-step gate with both compatibility fixes
+  (`cc550eb08`, `d8d8bc5f7`). All 12 ranks reported `RUNTIME_OK` with torch
+  `2.15.0.dev20260915+xpu`, 12 XPUs, `spmd-types 0.3.1`, and all three
+  recipes. The training step completed: loss 12.77030, grad norm 5.5843,
+  peak memory 28.52 GiB (44.58%), exit 0. The reported `tps: -23` is a
+  one-step cold-start artifact, not a throughput measurement.
+- `9223629`: 20-step `qwen3_8b_2k_flex_mb2` benchmark queued after the
+  one-step gate passed. No throughput result is claimed yet.
 
 The fork's torch-2.10 compatibility fallbacks (`recompile_limit`, missing
 `torch.distributed.config`, missing `torch.cuda._graph_annotations`) remain
@@ -205,13 +210,13 @@ See `sunspot-qwen35-blocker-2026-12-16.md`.
 
 ## Next gate
 
-`9223539` must complete the one-step `qwen3_8b_2k_flex_mb2` gate on the torch
-2.15 runtime with both compatibility fixes. The targeted runtime suite passes
-38 tests, with the two `preserve_dtype_params` cases deselected: torch 2.15
-lacks `MixedPrecisionPolicy.param_dtype_override_fn`, which is a separate
-existing limitation, not a regression from these changes.
-
-After the one-step gate exits 0, run the 20-step benchmark, parse it with
-`pre/scripts/parse_torchtitan_metrics.py`, and compare against the same-config
+`9223539` completed the one-step gate with exit 0. `9223629` is the 20-step
+`qwen3_8b_2k_flex_mb2` benchmark. Parse it with
+`pre/scripts/parse_torchtitan_metrics.py` and compare against the same-config
 Sunspot result (1,493.8 tps/GPU, 32.07 GiB) with the torch version and runtime
 overlay stated. No Aurora throughput number is claimed before that run.
+
+The targeted runtime suite passes 38 tests, with the two
+`preserve_dtype_params` cases deselected: torch 2.15 lacks
+`MixedPrecisionPolicy.param_dtype_override_fn`, which is a separate existing
+limitation, not a regression from these changes.

@@ -4,6 +4,7 @@
 set -eo pipefail
 
 : "${DUMP_FOLDER:?set DUMP_FOLDER}"
+STEPS="${STEPS:-1}"
 
 python3 - <<'PY'
 import importlib.metadata as md
@@ -41,5 +42,5 @@ PY
 exec python3 -m torchtitan.experiments.ezpz.train \
     --module torchtitan_recipes.benchmarks.modern_pretrain \
     --config qwen3_8b_2k_flex_mb2 \
-    --training.steps=1 \
+    --training.steps="${STEPS}" \
     --dump-folder "${DUMP_FOLDER}"

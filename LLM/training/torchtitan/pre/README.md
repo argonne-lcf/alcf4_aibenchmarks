@@ -247,10 +247,11 @@ throughput reports until a run completes.
       2.13 lacks the SPMD consumer. The current path is the validated torch
       `2.15.0.dev20260915+xpu` runtime plus the isolated
       `spmd-types==0.3.1` overlay; see the Aurora runtime section above.
-      `9223539` is the current rank-level runtime/one-step verification gate
-      with both torch-2.15 compatibility fixes (`cc550eb08`, `d8d8bc5f7`).
-      The targeted Aurora runtime suite passes 38 tests. No completed Aurora
-      training run or throughput claim is made yet.
+      `9223539` passed the rank-level runtime/one-step gate (exit 0, loss
+      12.77030, 28.52 GiB) with both torch-2.15 compatibility fixes
+      (`cc550eb08`, `d8d8bc5f7`). The targeted Aurora runtime suite passes
+      38 tests. `9223629` is the 20-step `qwen3_8b_2k_flex_mb2` benchmark;
+      no Aurora throughput claim is made yet.
       Earlier, `9219202` failed on missing `grain`, `9219240` exposed the
       torch-2.16 venv's SYCL/runtime mismatch, and `9222785` stopped at the
       torch-2.13 mixed-precision gap. See
