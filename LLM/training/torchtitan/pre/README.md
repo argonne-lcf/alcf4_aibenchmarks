@@ -1,12 +1,15 @@
 # Pre-training Benchmarks (TorchTitan)
 
 Status: **modernized model matrix defined; Qwen3 smoke and tuning runs
-recorded on Sunspot** (see
-[`results/sunspot-qwen3-modern-2026-12-14.md`](results/sunspot-qwen3-modern-2026-12-14.md)).
+recorded on Sunspot and Aurora** (see
+[`results/sunspot-qwen3-modern-2026-12-14.md`](results/sunspot-qwen3-modern-2026-12-14.md)
+and
+[`results/aurora-qwen3-modern-2026-12-17.md`](results/aurora-qwen3-modern-2026-12-17.md)).
 The current Qwen3-8B throughput leader is `qwen3_8b_2k_flex_mb4` at 1,792.4
-tokens/s/GPU; `qwen3_8b_2k_flex_mb2` is the lower-memory alternative at
-1,493.8 tokens/s/GPU. The historical `agpt-2b` throughput table in the parent
-rollup remains a launcher/regression baseline, not the representative
+tokens/s/GPU on Sunspot and 1,780.4 tokens/s/GPU on Aurora;
+`qwen3_8b_2k_flex_mb2` is the lower-memory alternative at 1,423.8
+tokens/s/GPU on Aurora. The historical `agpt-2b` throughput table in the
+parent rollup remains a launcher/regression baseline, not the representative
 modern-model result.
 
 ## Goal

@@ -7,6 +7,23 @@ This is the first completed Aurora training run for the modern recipe. It is
 a smoke/benchmark result on the local C4 test corpus, not a convergence or
 production-data result.
 
+The throughput-leading Aurora config is now `qwen3_8b_2k_flex_mb4`:
+
+| Config | Job | Mean tps/GPU (steps 2–20) | Median tps/GPU | TFLOP/s/GPU | MFU | Valid steps | Peak memory |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `qwen3_8b_2k_flex_mb2` | `9223629` | 1,423.8 | 1,426.0 | 65.67 | 22.02% | 19/19 | 33.16 GiB (51.83%) |
+| **`qwen3_8b_2k_flex_mb4`** | **`9224241`** | **1,780.4** | **1,794.0** | **68.04** | **22.82%** | **18/19** | **46.04 GiB (71.96%)** |
+
+Microbatch 4 is **25.0% faster than microbatch 2** and essentially matches
+the same-config Sunspot result (1,792.4 tps/GPU, 68.71 TFLOP/s, 23.04% MFU,
+44.71 GiB) at a 3.0% memory cost. The throughput gain is real, but MFU rises
+only 0.8 points because the FLOP estimator counts non-padding positions while
+the token counter counts configured token slots; changing microbatch changes
+the packing and therefore the reported MFU denominator independently of
+wall-clock efficiency. Use tokens/s/GPU and step time for same-machine tuning.
+
+### Microbatch-2 same-config comparison
+
 | Metric | Aurora | Sunspot reference |
 |---|---:|---:|
 | Job | `9223629` | `12488089` |
@@ -27,6 +44,18 @@ memory** than the same-config Sunspot run. That is below the >5% regression
 threshold and within the current run-to-run/noise budget, so it needs a repeat
 before acting on it as a hardware/runtime regression. The torch versions and
 runtime overlays differ; the comparison is not a controlled hardware study.
+
+### Microbatch-4 result
+
+`qwen3_8b_2k_flex_mb4` completed all 20 steps with exit 0. The robust parser
+excluded step 10 (`tps: -1`, the windowed-timer artifact); the remaining 18
+samples average 1,780.4 tps/GPU (median 1,794.0), 68.04 TFLOP/s, 22.82% MFU.
+Steps 15–20 average 1,779.2 tps/GPU (median 1,797.0), 68.91 TFLOP/s, 23.11%
+MFU; final-step loss is 8.01942.
+
+The first step spent about 3 minutes in FlexAttention autotuning (31 choices)
+and is excluded from steady-state metrics. Cache warm-up is part of every
+fresh-shape run and should be reported separately from steady-state throughput.
 
 ## Configuration
 
@@ -76,9 +105,31 @@ The runtime and compatibility gates are documented in
 - `226437d` — Aurora torch 2.15 runtime/overlay and gate scripts
 - `35afafb` — 20-step benchmark job and configurable rank wrapper
 
+## Tuning in progress
+
+The 20-step baseline is not a demonstrated hardware ceiling. The following
+experiments use the same 12-tile FSDP allocation and must pass the same
+finite-loss and exit-0 gates:
+
+- `qwen3_8b_2k_flex_mb4` (job `9224241`, complete): current throughput leader.
+- `qwen3_8b_2k_flex_mb2` with `precision.reduce_dtype=bfloat16` (queued): the
+  baseline currently reduces gradients in FP32.
+- `qwen3_8b_2k_flex_mb2` with `parallelism.fsdp_reshard_after_forward=never`
+  (queued): the baseline's `default` resolves to reshard-after-forward when
+  pipeline parallelism is off.
+- `qwen3_8b_2k_flex_mb2_profile` (queued): a separate 5-step recipe that
+  captures one rank-0 Kineto XPU trace at step 4. It is diagnostic only and
+  never substitutes for the timed 20-step runs.
+
+Use `aurora_xpu215_tune.pbs` with `TAG`, `CONFIG`, and whitespace-separated
+`TRAIN_EXTRA_ARGS` for these A/B jobs. The timed recipes keep accelerator
+graphs disabled because oneCCL collectives cannot currently be captured with
+the required `CCL_OP_SYNC=1` setting.
+
 ## Remaining limits
 
-- One Aurora run; repeat before treating the 4.7% Sunspot gap as actionable.
+- Microbatch 4 has one completed Aurora run; repeat before treating small
+  differences as actionable.
 - C4 test corpus and tokenizer-only assets; production throughput needs a
   fixed real token stream and the `qwen3_8b_2k_flex_mb4_c4` recipe.
 - Torch 2.15 lacks `MixedPrecisionPolicy.param_dtype_override_fn`; the two

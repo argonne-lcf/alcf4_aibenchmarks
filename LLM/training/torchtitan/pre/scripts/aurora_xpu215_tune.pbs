@@ -1,0 +1,40 @@
+#!/bin/bash --login
+#PBS -N modern-xpu215-tune
+#PBS -l select=1
+#PBS -l walltime=00:30:00
+#PBS -l filesystems=home:flare
+#PBS -l place=scatter
+#PBS -A AuroraGPT
+#PBS -q debug
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# Parameterized 20-step benchmark on the validated Aurora torch 2.15 runtime.
+# Submit from the staged benchmark root with logs/ already created:
+#   qsub -v TAG=mb4,CONFIG=qwen3_8b_2k_flex_mb4 aurora_xpu215_tune.pbs
+#   qsub -v TAG=bf16reduce,CONFIG=qwen3_8b_2k_flex_mb2,TRAIN_EXTRA_ARGS='--precision.reduce-dtype bfloat16' aurora_xpu215_tune.pbs
+#   qsub -v TAG=reshard-never,CONFIG=qwen3_8b_2k_flex_mb2,TRAIN_EXTRA_ARGS='--parallelism.fsdp-reshard-after-forward never' aurora_xpu215_tune.pbs
+#
+# TRAIN_EXTRA_ARGS is split on whitespace into CLI arguments; values must not
+# contain spaces.
+
+set -eo pipefail
+
+JOB_DIR="${PBS_O_WORKDIR:-$PWD}"
+cd "${JOB_DIR}"
+mkdir -p logs
+
+: "${TAG:?set TAG}"
+: "${CONFIG:?set CONFIG}"
+STEPS="${STEPS:-20}"
+
+# shellcheck disable=SC1091
+source "${MODERN_BENCH_ROOT:-${JOB_DIR}}/aurora_xpu215_env.sh"
+cd "${JOB_DIR}"
+
+export TAG CONFIG STEPS
+export TRAIN_EXTRA_ARGS="${TRAIN_EXTRA_ARGS:-}"
+export DUMP_FOLDER="${JOB_DIR}/outputs/${TAG}"
+exec ezpz launch --nproc 12 --ppn 12 -- \
+    bash "${JOB_DIR}/aurora_xpu215_train_rank.sh"
