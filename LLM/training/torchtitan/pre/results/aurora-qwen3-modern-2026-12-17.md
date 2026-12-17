@@ -7,12 +7,24 @@ This is the first completed Aurora training run for the modern recipe. It is
 a smoke/benchmark result on the local C4 test corpus, not a convergence or
 production-data result.
 
-The throughput-leading Aurora config is now `qwen3_8b_2k_flex_mb4`:
+The throughput-leading Aurora config is `qwen3_8b_2k_flex_mb4` with BF16
+gradient reduction (`--precision.reduce-dtype bfloat16`):
 
 | Config | Job | Mean tps/GPU (steps 2–20) | Median tps/GPU | TFLOP/s/GPU | MFU | Valid steps | Peak memory |
 |---|---|---:|---:|---:|---:|---:|---:|
 | `qwen3_8b_2k_flex_mb2` | `9223629` | 1,423.8 | 1,426.0 | 65.67 | 22.02% | 19/19 | 33.16 GiB (51.83%) |
-| **`qwen3_8b_2k_flex_mb4`** | **`9224241`** | **1,780.4** | **1,794.0** | **68.04** | **22.82%** | **18/19** | **46.04 GiB (71.96%)** |
+| `qwen3_8b_2k_flex_mb4` | `9224241` | 1,780.4 | 1,794.0 | 68.04 | 22.82% | 18/19 | 46.04 GiB (71.96%) |
+| **`qwen3_8b_2k_flex_mb4`, BF16 reduce** | **`9224945`** | **1,866.5** | **1,878.0** | **71.56** | **24.00%** | **19/19** | **42.26 GiB (66.05%)** |
+
+The combined config is **30.9% faster than the original mb2 baseline**, 4.8%
+faster than plain mb4, and uses 3.78 GiB less memory than plain mb4. All 19
+measured steps were valid; final loss is 8.1184 and PBS exit status 0.
+Use this exact override for the current best-known config:
+
+```bash
+qsub -v 'TAG=bf16-mb4,CONFIG=qwen3_8b_2k_flex_mb4,TRAIN_EXTRA_ARGS=--precision.reduce-dtype bfloat16' \
+  aurora_xpu215_tune.pbs
+```
 
 Microbatch 4 is **25.0% faster than microbatch 2** and essentially matches
 the same-config Sunspot result (1,792.4 tps/GPU, 68.71 TFLOP/s, 23.04% MFU,
@@ -116,13 +128,20 @@ exit-0 gates:
 | `mb2` (baseline) | `9223629` | 1,423.8 | 65.67 | 22.02% | 33.16 GiB | baseline |
 | `mb2`, BF16 reduce | `9224384` | **1,512.3** | **69.74** | **23.39%** | **30.11 GiB** | **+6.2% tps, −9.2% memory** |
 | `mb2`, reshard-never | `9224493` | **1,547.6** | **71.37** | **23.94%** | **47.71 GiB** | +8.7% tps, +43.7% memory |
-| `mb4` | `9224241` | **1,780.4** | **68.04** | **22.82%** | **46.04 GiB** | **throughput leader, +25.0%** |
+| `mb4` | `9224241` | 1,780.4 | 68.04 | 22.82% | 46.04 GiB | +25.0% |
+| **`mb4`, BF16 reduce** | **`9224945`** | **1,866.5** | **71.56** | **24.00%** | **42.26 GiB** | **throughput leader, +30.9%** |
 
 BF16 gradient reduction is the best memory/throughput tradeoff so far:
-it improves both metrics over the mb2 baseline. `reshard_after_forward=never`
-is faster still but costs 14.55 GiB more than the baseline; use it when
-throughput matters more than capacity. Microbatch 4 remains the throughput
-leader at the cost of 46.04 GiB.
+it improves both metrics over the mb2 baseline and, combined with mb4,
+gives the highest throughput at lower memory than plain mb4.
+`reshard_after_forward=never` improves the mb2 baseline by 8.7% but costs
+14.55 GiB more; use it when throughput matters more than capacity.
+
+The next A/B set is a repeat of mb4 + BF16 reduce, mb6 + BF16 reduce, and
+mb4 + `reshard_after_forward=never`. The mb6 variant is already defined in
+the recipe; both are launched through the same parameterized job with the
+appropriate `TRAIN_EXTRA_ARGS`. Do not claim either result until its 20-step
+run completes and passes the parser gate.
 
 ### Profiler diagnostic
 
@@ -152,13 +171,16 @@ The first no-remat experiment does not confirm that hypothesis:
 | Config | Job | Mean tps/GPU | TFLOP/s/GPU | MFU | Peak memory |
 |---|---|---:|---:|---:|---:|
 | mb1, no remat | `9224680` | 1,091.2 | 50.39 | 16.90% | 30.73 GiB |
+| mb1, default remat (Aurora control) | `9224877` | 1,060.1 | 48.96 | 16.42% | 27.47 GiB |
 | mb1, default remat (Sunspot reference) | `12488082` | 1,093.9 | 50.53 | 16.95% | 26.31 GiB |
 
-No-remat is **not a speedup** at mb1 and does not reproduce the profiler's
-implied opportunity; it uses more memory for the same throughput. A
-same-machine default-remat mb1 control (`9224877`) is queued to separate the
-cross-machine comparison from the remat effect. Treat the trace's idle-time
-attribution as diagnostic only until an unprofiled A/B confirms it.
+No-remat is **not a meaningful speedup** at mb1 (2.9% over the Aurora
+control, within the current run-to-run/noise budget) and costs 3.26 GiB
+more memory. It does not reproduce the profiler's implied opportunity.
+The default-remat control completed after the first no-remat run, so the
+comparison is same-machine, same-runtime. Treat the trace's idle-time
+attribution as diagnostic only: the unprofiled A/B does not confirm a
+remat problem.
 
 Use `aurora_xpu215_tune.pbs` with `TAG`, `CONFIG`, and whitespace-separated
 `TRAIN_EXTRA_ARGS` for these A/B jobs. The timed recipes keep accelerator

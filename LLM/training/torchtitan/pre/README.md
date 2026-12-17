@@ -8,9 +8,11 @@ and
 The current Qwen3-8B throughput leader is `qwen3_8b_2k_flex_mb4` at 1,792.4
 tokens/s/GPU on Sunspot and 1,780.4 tokens/s/GPU on Aurora;
 `qwen3_8b_2k_flex_mb2` is the lower-memory alternative at 1,423.8
-tokens/s/GPU on Aurora. The historical `agpt-2b` throughput table in the
-parent rollup remains a launcher/regression baseline, not the representative
-modern-model result.
+tokens/s/GPU on Aurora. On Aurora, `qwen3_8b_2k_flex_mb4` with
+`--precision.reduce-dtype bfloat16` is the new leader at 1,866.5
+tokens/s/GPU (71.56 TFLOP/s, 24.00% MFU, 42.26 GiB). The historical
+`agpt-2b` throughput table in the parent rollup remains a
+launcher/regression baseline, not the representative modern-model result.
 
 ## Goal
 
