@@ -73,18 +73,30 @@ and/or a larger allocation.
 
 ### Gate 0: access + config-only assets
 
-**Current state: blocked.** The checkpoint is manually gated. The local
-account and the Aurora `foremans` account both return HTTP 403 / `not in the
-authorized list` for `config.json`, `generation_config.json`, and
-`model.safetensors.index.json`. No 8-node job should be submitted until an
-authorized account or an existing staged checkpoint is available.
+**Current state: complete.** Access was granted and all 65 safetensors shards
+are staged at
+`/lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16/assets/hf/Muse-Spark-Open-816B-A42B`.
+The staged shard set is 1,644,333,393,864 bytes, exactly matching Hugging
+Face's 65 shard sizes. All 2,000 tensor keys match the safetensors headers
+and index shard assignments. The real tokenizer and chat template load
+successfully. Both `816B-A42B` and `816B-A42B_mm` adapter mappings validate
+for keys, shapes, native targets, and pipeline components. Representative
+full-tensor RoPE and expert pack/unpack checks pass. A full 1.6 TB
+in-memory HF forward parity check has not been run.
 
-- Prove this account's manual-gated access by downloading `config.json`,
-  `generation_config.json`, and the safetensors index only.
-- Stage metadata at
-  `/lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16/assets/hf/Muse-Spark-Open-816B-A42B`.
-- Build the production `816B-A42B` config with the proposed PP/FSDP/EP
-  topology on 1 node; no 8-node job.
+The production `816B-A42B` config builds with PP=8, FSDP=12, EP=4 on the
+validated Aurora torch 2.15 runtime. The benchmark-local recipe is
+`torchtitan_recipes.benchmarks.aurora_muse_spark:muse_spark_816b_a42b_lora_8n_smoke`
+in `/Users/sam/checkouts/modern-bench` (commit `bf10fa983`), staged to
+`/lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16`.
+The launcher is `LLM/training/torchtitan/pre/scripts/aurora_muse_spark_8n_lora_smoke.pbs`
+(commit `0caee53`), staged as
+`/lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16/aurora_muse_spark_8n_lora_smoke.pbs`.
+It uses the standard all-to-all EP path, rank-8 LoRA adapters on attention
+and routed-expert projections, 2K sequence length, and 2 steps on the local
+C4 test corpus. The released 816B base is frozen; only ~2.63B adapter
+parameters are trainable. The checkpointer is `load_only`, so the smoke does
+not write a full checkpoint.
 
 ### Gate 1: real index and bounded tensor adapter check
 
@@ -94,8 +106,10 @@ authorized account or an existing staged checkpoint is available.
 
 ### Gate 2: real checkpoint load + forward/PEFT smoke
 
-- Stage the 65 weight shards only after Gate 0 access and Gate 1 pass.
-- Run an 8-node real-weight forward/LoRA smoke after explicit approval.
+- The 65 weight shards are staged and validated. Next run the 8-node
+  real-weight LoRA smoke after explicit approval.
+- Exact command from the staged benchmark root:
+  `qsub aurora_muse_spark_8n_lora_smoke.pbs`.
 - Success: checkpoint loads, finite loss/outputs, no OOM/hang, peak memory
   recorded per tile. This is not a full-pretraining throughput claim.
 
