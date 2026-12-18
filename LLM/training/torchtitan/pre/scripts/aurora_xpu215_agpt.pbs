@@ -23,6 +23,11 @@ JOB_DIR="${PBS_O_WORKDIR:-$PWD}"
 mkdir -p "${JOB_DIR}/logs"
 cd "${JOB_DIR}"
 
+# Optional A/B knob for the documented large-scale async tradeoff.
+if [[ -n "${CCL_OP_SYNC_OVERRIDE:-}" ]]; then
+    export CCL_OP_SYNC="${CCL_OP_SYNC_OVERRIDE}"
+fi
+
 # shellcheck disable=SC1091
 source "${MODERN_BENCH_ROOT:-${JOB_DIR}}/aurora_xpu215_env.sh"
 cd "${JOB_DIR}"
