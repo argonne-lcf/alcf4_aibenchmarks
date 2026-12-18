@@ -1,0 +1,30 @@
+#!/bin/bash --login
+#PBS -N qwen3-8b-mb2-xpu215
+#PBS -l select=1
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home:flare
+#PBS -l place=scatter
+#PBS -A AuroraGPT
+#PBS -q debug
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# 20-step qwen3_8b_2k_flex_mb2 benchmark on the validated Aurora torch 2.15
+# runtime. Submit from the staged benchmark root with logs/ already created:
+#   qsub aurora_xpu215_benchmark.pbs
+
+set -eo pipefail
+
+JOB_DIR="${PBS_O_WORKDIR:-$PWD}"
+cd "${JOB_DIR}"
+mkdir -p logs
+
+# shellcheck disable=SC1091
+source "${MODERN_BENCH_ROOT:-${JOB_DIR}}/aurora_xpu215_env.sh"
+cd "${JOB_DIR}"
+
+export DUMP_FOLDER="${JOB_DIR}/outputs/qwen3_8b_2k_flex_mb2_xpu215"
+export STEPS=20
+exec ezpz launch --nproc 12 --ppn 12 -- \
+    bash "${JOB_DIR}/aurora_xpu215_verify_rank.sh"

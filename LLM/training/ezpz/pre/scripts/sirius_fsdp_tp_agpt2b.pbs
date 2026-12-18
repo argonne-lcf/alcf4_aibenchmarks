@@ -1,0 +1,120 @@
+#!/bin/bash
+#PBS -l select=2
+#PBS -l walltime=01:00:00
+#PBS -q workq
+#PBS -A datascience
+#PBS -l filesystems=tegu:home
+#PBS -N ezpz-fsdp-tp-agpt2b
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# VERIFIED 2026-12-12 (ezpz v0.41.0): Sirius login node is `sirius-uan-*`;
+# compute nodes are x3200c0s*b*n* (AMD EPYC 7543, 64 cores/node, SLES 15-SP7),
+# 4× NVIDIA A100-SXM4-40GB per node (NOT 8× H100 as earlier assumed).
+# Account is `datascience`; filesystem is `tegu:home`; queue `workq`
+# (no per-user queued-job limit observed; whole machine is 14 nodes / 896 cpus).
+#
+# The module stack must be initialised from /etc/bash.bashrc.local (NOT a bare
+# `module use`): it sets MODULEPATH for the Cray PE and loads PrgEnv-nvidia.
+# Then `module use /soft/modulefiles && module load conda/2026-10-09` and
+# `conda activate base` gives torch 2.14.0+cu130. Do NOT `module load conda`
+# on a plain shell — the conda module depends on PrgEnv-gnu/gcc-native/
+# cray-mpich/cray-hdf5-parallel which are only on the PE module path.
+#
+# This wrapper keeps the generic ezpz_setup_env path as a fallback; the
+# verified recipe used by the 2026-12-12 matrix is `sirius_env.sh` in
+# /lus/tegu/projects/PolarisAT/foremans/scratch-ezpz-pretrain/ which does the
+# above explicitly and is passed as `--env-setup-script` to `ezpz submit`.
+#
+# Sirius 2-node smoke: ezpz fsdp_tp on the agpt-2b preset. 4x A100 per
+# node => --nproc 8 --ppn 4.
+#
+#   mkdir -p logs
+#   qsub -A datascience -q workq -l select=2,filesystems=tegu:home ./sirius_fsdp_tp_agpt2b.pbs
+#
+# Same environment knobs as aurora_fsdp_tp_agpt2b.pbs (EZPZ_REPO, NODES,
+# MODEL, SEQ_LEN, TRAIN_ITERS, BATCH_SIZE, TP, LOSS_IMPL, AC, DATASET,
+# EZPZ_LAUNCH, VENV). Sirius setup goes through ezpz_setup_conda_sirius
+# (CUDA 13 module stack; loads `conda/2026-10-09` unless
+# EZPZ_SIRIUS_CONDA_MODULE is set) when ezpz_setup_env is used.
+
+set -o pipefail
+# `set -u` stays OFF: /etc/profile and Lmod's init/bash are not set -u clean.
+
+# Sirius needs the PE environment from /etc/bash.bashrc.local (bare module load fails).
+if [ -f /etc/bash.bashrc.local ]; then
+    # shellcheck disable=SC1091
+    source /etc/bash.bashrc.local
+fi
+module use /soft/modulefiles 2>/dev/null || true
+if ! command -v module >/dev/null 2>&1; then
+    # shellcheck disable=SC1091
+    source "${MODULESHOME:-/usr/share/lmod/lmod}/init/bash" 2>/dev/null \
+        || { echo "FATAL: cannot initialise Lmod"; exit 1; }
+fi
+command -v module >/dev/null 2>&1 || { echo "FATAL: module still missing"; exit 1; }
+
+cd "${PBS_O_WORKDIR}" || { echo "FATAL: PBS_O_WORKDIR unset"; exit 1; }
+
+if [[ -n "${VENV:-}" ]]; then
+    # shellcheck disable=SC1091
+    source "${VENV}/bin/activate" || { echo "FATAL: cannot activate ${VENV}"; exit 1; }
+    _SP="$(echo "${VENV}"/lib/python3.*/site-packages)"
+    export PYTHONPATH="${EZPZ_REPO:+${EZPZ_REPO}/src:}${_SP}${PYTHONPATH:+:${PYTHONPATH}}"
+else
+    if [[ -n "${EZPZ_REPO:-}" && -f "${EZPZ_REPO}/src/ezpz/bin/utils.sh" ]]; then
+        # shellcheck disable=SC1091
+        source "${EZPZ_REPO}/src/ezpz/bin/utils.sh" || { echo "FATAL: cannot source ${EZPZ_REPO}/src/ezpz/bin/utils.sh"; exit 1; }
+    else
+        # shellcheck disable=SC1090
+        source <(curl -fsSL https://ezpz.cool/utils.sh) || { echo "FATAL: cannot fetch utils.sh"; exit 1; }
+    fi
+    ezpz_setup_env || { echo "FATAL: ezpz_setup_env failed"; exit 1; }
+    if [[ -n "${EZPZ_REPO:-}" ]]; then
+        export PYTHONPATH="${EZPZ_REPO}/src${PYTHONPATH:+:${PYTHONPATH}}"
+    fi
+fi
+
+export PYTHONUNBUFFERED=1
+export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
+
+NODES="${NODES:-2}"
+MODEL="${MODEL:-agpt-2b}"
+SEQ_LEN="${SEQ_LEN:-8192}"
+TRAIN_ITERS="${TRAIN_ITERS:-20}"
+BATCH_SIZE="${BATCH_SIZE:-1}"
+TP="${TP:-1}"
+LOSS_IMPL="${LOSS_IMPL:-compiled}"
+AC="${AC:-block}"
+DATASET="${DATASET:-random}"
+EZPZ_LAUNCH="${EZPZ_LAUNCH:-1}"
+NGPU_PER_NODE="${NGPU_PER_NODE:-4}"
+NPROC=$((NODES * NGPU_PER_NODE))
+OUTDIR="outputs/ezpz-pre-${MODEL//\//_}-${PBS_JOBID%%.*}"
+mkdir -p "${OUTDIR}"
+
+echo "=== host: $(hostname) ==="
+echo "=== PBS_JOBID=${PBS_JOBID} NODES=${NODES} NPROC=${NPROC} ==="
+python3 -c 'import ezpz, torch; print("ezpz", getattr(ezpz, "__version__", "unknown"), "torch", torch.__version__)'
+
+CMD=(python3 -m ezpz.examples.fsdp_tp
+    --model "${MODEL}"
+    --seq-len "${SEQ_LEN}"
+    --dataset "${DATASET}"
+    --train-iters "${TRAIN_ITERS}"
+    --batch-size "${BATCH_SIZE}"
+    --tp "${TP}"
+    --loss-impl "${LOSS_IMPL}"
+    --activation-checkpoint "${AC}"
+    --outdir "${OUTDIR}")
+
+if [[ "${EZPZ_LAUNCH}" == "1" ]]; then
+    CMD=(ezpz launch --nproc "${NPROC}" --ppn "${NGPU_PER_NODE}" -- "${CMD[@]}")
+fi
+
+echo "=== cmd: ${CMD[*]} ==="
+"${CMD[@]}"
+rc=$?
+echo "=== exit=${rc} outdir=${OUTDIR} ==="
+exit ${rc}

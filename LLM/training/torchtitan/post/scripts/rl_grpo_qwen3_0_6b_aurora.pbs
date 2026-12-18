@@ -1,0 +1,64 @@
+#!/bin/bash --login
+#PBS -N tt-rl-qwen3-06b
+#PBS -l select=1
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home:flare
+#PBS -A AuroraGPT
+#PBS -q debug
+#PBS -j oe
+#
+# TorchTitan RL smoke: GRPO on Qwen3-0.6B (alphabet_sort task), upstream
+# recipe `rl_grpo_qwen3_0_6b_varlen` (4x TP-gen + 2x TP-train = 6 GPUs; one
+# Aurora node is 12 tiles).
+#
+# torchtitan.rl.train is SELF-LAUNCHING (Monarch); do NOT wrap in srun/torchrun.
+# The config loader only accepts --module/--config/--override/--comm-backend/
+# --output-dir/--resume-step/--print-config. There is NO --hf-assets-path flag:
+# the recipe hardcodes `hf_assets_path="./assets/hf/Qwen3-0.6B"` (relative to
+# CWD). This script cd's to $FORK and (optionally) symlinks your HF snapshot to
+# $FORK/assets/hf/Qwen3-0.6B.
+#
+# Usage:
+#   qsub -v FORK=/path/to/torchtitan-fork,VENV=/path/to/venv,HF_ASSETS=/path/to/Qwen3-0.6B \
+#        /abs/path/to/LLM/training/torchtitan/post/scripts/rl_grpo_qwen3_0_6b_aurora.pbs
+#
+# Knobs (all optional except FORK):
+#   FORK       torchtitan fork checkout (required)
+#   VENV       venv with torchtitan importable (else tries $FORK/.venv)
+#   HF_ASSETS  HF snapshot dir; symlinked to $FORK/assets/hf/Qwen3-0.6B if different
+#   MODULE     default torchtitan_recipes.rl.alphabet_sort
+#   CONFIG     default rl_grpo_qwen3_0_6b_varlen
+#   EXTRA      extra CLI args, e.g. EXTRA="--print-config" (prints resolved config and exits)
+#
+# STATUS: UNTESTED on hardware. First run = smoke; success = "Train | Step" lines
+# and reward > 0 in the log. Reward flat at 0 means the run is not learning.
+
+set -eo pipefail
+
+FORK="${FORK:?set FORK=/path/to/torchtitan-fork}"
+MODULE="${MODULE:-torchtitan_recipes.rl.alphabet_sort}"
+CONFIG="${CONFIG:-rl_grpo_qwen3_0_6b_varlen}"
+HF_ASSETS="${HF_ASSETS:-}"
+
+source /etc/profile 2>/dev/null || true
+if ! command -v module >/dev/null 2>&1; then
+  source "${MODULESHOME:-/usr/share/lmod/lmod}/init/bash" || true
+fi
+cd "$FORK" || exit 11
+
+ASSET_DIR="$FORK/assets/hf/Qwen3-0.6B"
+if [[ -n "$HF_ASSETS" && "$HF_ASSETS" != "$ASSET_DIR" ]]; then
+  mkdir -p "$FORK/assets/hf"
+  if [[ ! -e "$ASSET_DIR" ]]; then ln -sfn "$HF_ASSETS" "$ASSET_DIR"; echo "symlinked $ASSET_DIR -> $HF_ASSETS"; fi
+fi
+[ -d "$ASSET_DIR" ] || { echo "FATAL: no HF assets at $ASSET_DIR (set HF_ASSETS=)"; exit 12; }
+
+if [[ -n "${VENV:-}" ]]; then source "$VENV/bin/activate"
+elif [[ -f "$FORK/.venv/bin/activate" ]]; then source "$FORK/.venv/bin/activate"; fi
+
+python3 -c 'import torch; print("torch", torch.__version__, "xpu_count", getattr(torch, "xpu", None) and torch.xpu.device_count())' || true
+
+# shellcheck disable=SC2206
+EXTRA_ARGS=(${EXTRA:-})
+echo "=== module=$MODULE config=$CONFIG cwd=$FORK extra='${EXTRA:-}' ==="
+exec python3 -m torchtitan.rl.train --module "$MODULE" --config "$CONFIG" "${EXTRA_ARGS[@]}"

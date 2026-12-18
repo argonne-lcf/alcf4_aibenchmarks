@@ -1,0 +1,11 @@
+# Benchmark-specific overrides for the validated Aurora torch 2.15 XPU venv.
+#
+# Install into an isolated --target overlay with --no-deps. The base venv
+# supplies torch 2.15, grain, datasets, tokenizers, numpy, MPI, and the rest of
+# the validated runtime; these packages must not replace those components.
+spmd_types==0.3.1
+renderers==0.2.0
+einops==0.8.2
+# Their metadata otherwise pulls a PyPI torch, so keep --no-deps.
+torch_remat @ git+https://github.com/meta-pytorch/remat.git@6c05e8d8d6895a60dcc02674af0774b28155b5af
+torch_checkpointing @ git+https://github.com/meta-pytorch/torch_checkpointing.git@5c45dc320441d62feb319ed752cdab982bef843c

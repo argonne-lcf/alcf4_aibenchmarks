@@ -1,0 +1,141 @@
+#!/bin/bash
+#PBS -l select=2
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=tegu:home
+#PBS -q workq
+#PBS -A datascience
+#PBS -N ezpz-fsdp-tp-agpt2b
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# Two submission paths:
+#
+#   1. Direct PBS (resources come from the directives above; overrides via
+#      `qsub -v VAR=value`):
+#        mkdir -p logs && qsub -A datascience -q workq -l filesystems=tegu:home \
+#            LLM/training/ezpz/pre/scripts/sunspot_fsdp_tp_agpt2b.pbs
+#      From a login node on this machine; no remote needed.
+#
+#   2. `ezpz submit` (recommended; also works from another machine, e.g. a
+#      laptop, over SSH): the wrapper is submitted as-is and its #PBS
+#      directives are authoritative, so no -N/-q/-A/--filesystems flags:
+#        ezpz submit sunspot LLM/training/ezpz/pre/scripts/sunspot_fsdp_tp_agpt2b.pbs
+#      Generated-command mode (flags instead of a script) is also possible via
+#      pre/run_ezpz_submit.sh; see README.md. Its environment comes from
+#      scripts/xpu_venv_setup.sh via --env-setup-script + --env $VENV.
+#
+# Same environment knobs as aurora_fsdp_tp_agpt2b.pbs (VENV, EZPZ_REPO, NODES,
+# MODEL, SEQ_LEN, TRAIN_ITERS, BATCH_SIZE, TP, LOSS_IMPL, AC, DATASET,
+# EZPZ_LAUNCH). Example:
+#   qsub -v EZPZ_REPO=/lus/tegu/projects/datascience/foremans/projects/saforem2/ezpz,\
+#VENV=/lus/tegu/projects/datascience/foremans/venvs/xpu-torch216-sync-5a7a622f16 \
+#    LLM/training/ezpz/pre/scripts/sunspot_fsdp_tp_agpt2b.pbs
+#
+# NOTE: in script mode the wrapper is streamed over SSH (`~/.ezpz-remote-job.sh`),
+# so it need not exist on the target; `--workdir DIR` picks the remote
+# PBS_O_WORKDIR (shared FS, e.g. the alcf4-bench scratch dir). Default is the
+# remote $HOME.
+set -o pipefail
+# `set -u` stays OFF: /etc/profile and Lmod's init/bash are not set -u clean.
+
+source /etc/profile 2>/dev/null || true
+if ! command -v module >/dev/null 2>&1; then
+    # shellcheck disable=SC1091
+    source "${MODULESHOME:-/usr/share/lmod/lmod}/init/bash" 2>/dev/null \
+        || { echo "FATAL: cannot initialise Lmod"; exit 1; }
+fi
+command -v module >/dev/null 2>&1 || { echo "FATAL: module still missing"; exit 1; }
+[ -n "${MODULEPATH:-}" ] || { echo "FATAL: MODULEPATH is empty; module loads would silently no-op"; exit 1; }
+
+# cd FIRST: `ezpz_setup` (via xpu_env.sh below) overwrites PBS_O_WORKDIR with
+# the current directory when they differ, so anything resolved from
+# PBS_O_WORKDIR must come after the cd.
+cd "${PBS_O_WORKDIR}" || { echo "FATAL: PBS_O_WORKDIR unset"; exit 1; }
+
+# `ezpz submit host script.pbs` streams this file to ~/.ezpz-remote-job.sh; the
+# staged ${PBS_O_WORKDIR}/xpu_env.sh (written by run_ezpz_submit.sh) pins
+# VENV and EZPZ_REPO for that case.
+if [[ -z "${VENV:-}" && -f "${PBS_O_WORKDIR}/xpu_env.sh" ]]; then
+    # shellcheck disable=SC1091
+    source "${PBS_O_WORKDIR}/xpu_env.sh"
+fi
+# Optional knobs from `run_ezpz_submit.sh` (MODEL/SEQ_LEN/TRAIN_ITERS/...).
+if [[ -f "${PBS_O_WORKDIR}/xpu_job.env" ]]; then
+    # shellcheck disable=SC1091
+    source "${PBS_O_WORKDIR}/xpu_job.env"
+fi
+
+if [[ -n "${VENV:-}" ]]; then
+    # Reuse a prebuilt venv; the shared setup script loads the XPU module
+    # stack, activates the venv, and installs the UR/SYCL shim (see
+    # xpu_venv_setup.sh). Do NOT export LD_LIBRARY_PATH=$VENV/lib: the bundled
+    # Intel MPI/libfabric shadow the system ones (PMIX_Init -25 / SIGSEGV).
+    # Locate the shared setup script: alongside this script (repo checkout) or
+    # staged in the job workdir (`ezpz submit <host> script.pbs` streams only
+    # this file to ~/.ezpz-remote-job.sh).
+    _setup="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/xpu_venv_setup.sh"
+    if [[ ! -f "${_setup}" && -n "${PBS_O_WORKDIR:-}" && -f "${PBS_O_WORKDIR}/xpu_venv_setup.sh" ]]; then
+        _setup="${PBS_O_WORKDIR}/xpu_venv_setup.sh"
+    fi
+    # shellcheck disable=SC1090
+    [[ -f "${_setup}" ]] || { echo "FATAL: xpu_venv_setup.sh not found (looked in script dir and PBS_O_WORKDIR)" >&2; exit 1; }
+    # shellcheck disable=SC1090
+    source "${_setup}" "$VENV" || exit 1
+else
+    if [[ -n "${EZPZ_REPO:-}" && -f "${EZPZ_REPO}/src/ezpz/bin/utils.sh" ]]; then
+        # shellcheck disable=SC1091
+        source "${EZPZ_REPO}/src/ezpz/bin/utils.sh" || { echo "FATAL: cannot source ${EZPZ_REPO}/src/ezpz/bin/utils.sh"; exit 1; }
+    else
+        # shellcheck disable=SC1090
+        source <(curl -fsSL https://ezpz.cool/utils.sh) || { echo "FATAL: cannot fetch utils.sh"; exit 1; }
+    fi
+    ezpz_setup_env || { echo "FATAL: ezpz_setup_env failed"; exit 1; }
+fi
+
+if [[ -n "${EZPZ_REPO:-}" ]]; then
+    export PYTHONPATH="${EZPZ_REPO}/src${PYTHONPATH:+:${PYTHONPATH}}"
+fi
+
+export PYTHONUNBUFFERED=1
+export HF_HUB_OFFLINE="${HF_HUB_OFFLINE:-1}"
+
+NODES="${NODES:-2}"
+MODEL="${MODEL:-agpt-2b}"
+SEQ_LEN="${SEQ_LEN:-8192}"
+TRAIN_ITERS="${TRAIN_ITERS:-20}"
+BATCH_SIZE="${BATCH_SIZE:-1}"
+TP="${TP:-1}"
+LOSS_IMPL="${LOSS_IMPL:-compiled}"
+AC="${AC:-block}"
+DATASET="${DATASET:-random}"
+EZPZ_LAUNCH="${EZPZ_LAUNCH:-1}"
+NGPU_PER_NODE=12
+NPROC=$((NODES * NGPU_PER_NODE))
+OUTDIR="outputs/ezpz-pre-${MODEL//\//_}-${PBS_JOBID%%.*}"
+mkdir -p "${OUTDIR}"
+
+echo "=== host: $(hostname) ==="
+echo "=== PBS_JOBID=${PBS_JOBID} NODES=${NODES} NPROC=${NPROC} ==="
+python3 -c 'import ezpz, torch; print("ezpz", getattr(ezpz, "__version__", "unknown"), "torch", torch.__version__)'
+
+CMD=(python3 -m ezpz.examples.fsdp_tp
+    --model "${MODEL}"
+    --seq-len "${SEQ_LEN}"
+    --dataset "${DATASET}"
+    --train-iters "${TRAIN_ITERS}"
+    --batch-size "${BATCH_SIZE}"
+    --tp "${TP}"
+    --loss-impl "${LOSS_IMPL}"
+    --activation-checkpoint "${AC}"
+    --outdir "${OUTDIR}")
+
+if [[ "${EZPZ_LAUNCH}" == "1" ]]; then
+    CMD=(ezpz launch --nproc "${NPROC}" --ppn "${NGPU_PER_NODE}" -- "${CMD[@]}")
+fi
+
+echo "=== cmd: ${CMD[*]} ==="
+"${CMD[@]}"
+rc=$?
+echo "=== exit=${rc} outdir=${OUTDIR} ==="
+exit ${rc}

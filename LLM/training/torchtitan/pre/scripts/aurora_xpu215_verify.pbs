@@ -1,0 +1,38 @@
+#!/bin/bash --login
+#PBS -N modern-xpu215-verify
+#PBS -l select=1
+#PBS -l walltime=00:20:00
+#PBS -l filesystems=home:flare
+#PBS -l place=scatter
+#PBS -A AuroraGPT
+#PBS -q debug
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# Compute-node gate for the modern Qwen3 benchmark on Aurora.
+#
+# Verifies torch 2.15 / 12 XPUs / FSDP SPMD support, constructs the recipes,
+# then runs one training step of qwen3_8b_2k_flex_mb2. Submit from the staged
+# benchmark root with logs/ already created:
+#   qsub aurora_xpu215_verify.pbs
+#
+# Set MODERN_BENCH_ROOT, BASE_VENV, EZPZ_REPO, or OVERLAY in the environment
+# if the staged paths differ; aurora_xpu215_env.sh supplies the defaults.
+
+set -eo pipefail
+
+JOB_DIR="${PBS_O_WORKDIR:-$PWD}"
+cd "${JOB_DIR}"
+mkdir -p logs
+
+# shellcheck disable=SC1091
+source "${MODERN_BENCH_ROOT:-${JOB_DIR}}/aurora_xpu215_env.sh"
+cd "${JOB_DIR}"
+
+# Do not import torch in the PBS prologue: on some Aurora nodes that import
+# hangs before mpiexec. Validate the runtime inside the launched ranks, then
+# run the training gate in the same rank script.
+export DUMP_FOLDER="${JOB_DIR}/outputs/qwen3_8b_2k_flex_mb2_xpu215_verify"
+exec ezpz launch --nproc 12 --ppn 12 -- \
+    bash "${JOB_DIR}/aurora_xpu215_verify_rank.sh"
