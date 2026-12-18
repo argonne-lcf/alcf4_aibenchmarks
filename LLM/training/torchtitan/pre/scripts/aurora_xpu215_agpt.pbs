@@ -40,6 +40,18 @@ CACHE_DIR="${JOB_DIR}/.cache/${TAG}"
 mkdir -p "${CACHE_DIR}"
 read -r -a extra_args <<< "${TRAIN_EXTRA_ARGS:-}"
 
+# Multi-node global FSDP (dp_shard=world_size) exhausts Level Zero resources
+# during all-gather on Aurora. Default to node-local FSDP with cross-node
+# replication (HSDP); an explicit --parallelism.data-parallel-shard-degree in
+# TRAIN_EXTRA_ARGS remains the escape hatch for controlled topology A/Bs.
+parallelism_args=()
+if (( NNODES > 1 )) && [[ "${TRAIN_EXTRA_ARGS:-}" != *"--parallelism.data-parallel-shard-degree"* ]]; then
+    parallelism_args=(
+        --parallelism.data-parallel-replicate-degree "${NNODES}"
+        --parallelism.data-parallel-shard-degree 12
+    )
+fi
+
 echo "=== AGPT BENCHMARK host=$(hostname) config=${CONFIG} tag=${TAG} steps=${STEPS} nodes=${NNODES} nproc=${NPROC} ==="
 exec ezpz launch --nproc "${NPROC}" --ppn 12 -- \
     python3 -m torchtitan.experiments.ezpz.train \
@@ -52,4 +64,5 @@ exec ezpz launch --nproc "${NPROC}" --ppn 12 -- \
         --checkpoint.no-enable \
         --dataloader.data-cache-path="${CACHE_DIR}" \
         --dump-folder="${JOB_DIR}/outputs/${TAG}" \
+        "${parallelism_args[@]}" \
         "${extra_args[@]}"
