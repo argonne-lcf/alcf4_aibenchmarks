@@ -5,14 +5,25 @@ recorded on Sunspot and Aurora** (see
 [`results/sunspot-qwen3-modern-2026-12-14.md`](results/sunspot-qwen3-modern-2026-12-14.md)
 and
 [`results/aurora-qwen3-modern-2026-12-17.md`](results/aurora-qwen3-modern-2026-12-17.md)).
-The current Qwen3-8B throughput leader is `qwen3_8b_2k_flex_mb4` at 1,792.4
-tokens/s/GPU on Sunspot and 1,780.4 tokens/s/GPU on Aurora;
-`qwen3_8b_2k_flex_mb2` is the lower-memory alternative at 1,423.8
-tokens/s/GPU on Aurora. On Aurora, `qwen3_8b_2k_flex_mb4` with
-`--precision.reduce-dtype bfloat16` is the new leader at 1,866.5
-tokens/s/GPU (71.56 TFLOP/s, 24.00% MFU, 42.26 GiB). The historical
-`agpt-2b` throughput table in the parent rollup remains a
-launcher/regression baseline, not the representative modern-model result.
+Within the **2K Qwen3-8B** recipe family, the throughput leader is
+`qwen3_8b_2k_flex_mb4` at 1,792.4 tokens/s/GPU on Sunspot and 1,780.4
+tokens/s/GPU on Aurora; `qwen3_8b_2k_flex_mb2` is the lower-memory
+alternative at 1,423.8 tokens/s/GPU on Aurora. On Aurora,
+`qwen3_8b_2k_flex_mb4` with `--precision.reduce-dtype bfloat16` leads that
+family at 1,866.5 tokens/s/GPU (71.56 TFLOP/s, 24.00% MFU, 42.26 GiB).
+This is **not** the overall throughput record: the historical AGPT-2B
+recipe reached 93.75 TFLOP/s/GPU at seq 8192 / LBS 2 / no remat / per-block
+compile, and the separate MDS `4096x10` shape reached 102.9-110.36
+TFLOP/s/GPU. On Aurora, the best AGPT-2B A/B result so far is
+block-causal attention plus `reshard_after_forward=never` at **86.94
+TFLOP/s/GPU** (`9227306`), essentially matching the cold Sunspot anchor
+rerun (87.05 raw, 87.70 filtered) but still below the 93.75 record. The
+4-node (26.65) and 8-node (10.14) runs are much slower per GPU, so
+multi-node scaling is a separate unresolved problem. The 8K Qwen3-8B
+experiments are documented in
+`results/aurora-qwen3-modern-2026-12-17.md`; they do not beat either target.
+The historical `agpt-2b` table in the parent rollup is a launcher/regression
+baseline, not the representative modern-model result.
 
 ## Goal
 

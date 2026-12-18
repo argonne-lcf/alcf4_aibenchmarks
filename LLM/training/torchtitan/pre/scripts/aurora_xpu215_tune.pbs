@@ -28,6 +28,8 @@ mkdir -p logs
 : "${TAG:?set TAG}"
 : "${CONFIG:?set CONFIG}"
 STEPS="${STEPS:-20}"
+NNODES="${NNODES:-1}"
+NPROC="${NPROC:-$((NNODES * 12))}"
 
 # shellcheck disable=SC1091
 source "${MODERN_BENCH_ROOT:-${JOB_DIR}}/aurora_xpu215_env.sh"
@@ -36,5 +38,5 @@ cd "${JOB_DIR}"
 export TAG CONFIG STEPS
 export TRAIN_EXTRA_ARGS="${TRAIN_EXTRA_ARGS:-}"
 export DUMP_FOLDER="${JOB_DIR}/outputs/${TAG}"
-exec ezpz launch --nproc 12 --ppn 12 -- \
+exec ezpz launch --nproc "${NPROC}" --ppn 12 -- \
     bash "${JOB_DIR}/aurora_xpu215_train_rank.sh"

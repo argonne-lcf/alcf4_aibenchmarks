@@ -7,8 +7,11 @@ This is the first completed Aurora training run for the modern recipe. It is
 a smoke/benchmark result on the local C4 test corpus, not a convergence or
 production-data result.
 
-The throughput-leading Aurora config is `qwen3_8b_2k_flex_mb4` with BF16
-gradient reduction (`--precision.reduce-dtype bfloat16`):
+Within the 2K Qwen3-8B recipe family, the throughput-leading Aurora config is
+`qwen3_8b_2k_flex_mb4` with BF16 gradient reduction
+(`--precision.reduce-dtype bfloat16`). This is not an overall throughput
+record: the historical AGPT-2B shape reached 93.75 TFLOP/s/GPU and the
+separate MDS `4096x10` shape reached 102.9-110.36 TFLOP/s/GPU:
 
 | Config | Job | Mean tps/GPU (steps 2–20) | Median tps/GPU | TFLOP/s/GPU | MFU | Valid steps | Peak memory |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -129,13 +132,98 @@ exit-0 gates:
 | `mb2`, BF16 reduce | `9224384` | **1,512.3** | **69.74** | **23.39%** | **30.11 GiB** | **+6.2% tps, −9.2% memory** |
 | `mb2`, reshard-never | `9224493` | **1,547.6** | **71.37** | **23.94%** | **47.71 GiB** | +8.7% tps, +43.7% memory |
 | `mb4` | `9224241` | 1,780.4 | 68.04 | 22.82% | 46.04 GiB | +25.0% |
-| **`mb4`, BF16 reduce** | **`9224945`** | **1,866.5** | **71.56** | **24.00%** | **42.26 GiB** | **throughput leader, +30.9%** |
+| **`mb4`, BF16 reduce** | **`9224945`** | **1,866.5** | **71.56** | **24.00%** | **42.26 GiB** | **2K Qwen3-8B leader, +30.9%** |
 
 BF16 gradient reduction is the best memory/throughput tradeoff so far:
 it improves both metrics over the mb2 baseline and, combined with mb4,
 gives the highest throughput at lower memory than plain mb4.
 `reshard_after_forward=never` improves the mb2 baseline by 8.7% but costs
 14.55 GiB more; use it when throughput matters more than capacity.
+
+### Long-sequence and historical-anchor comparison
+
+The 2K result is not an overall throughput record. The historical AGPT-2B
+anchor used a different model and recipe: seq 8192, local batch 2, no
+activation remat, and per-block compilation. Its July 2026 record is
+**93.75 TFLOP/s/tile**. A same-source/runtime rerun on Sunspot
+(`12488678`, commit `4a72fa1bf`, torch `2.13.0a0+gitcf30153`) completed 20
+steps with exit 0 and measured:
+
+| Config | Job | Mean tps/GPU (steps 2-20) | TFLOP/s/GPU | MFU | Peak memory |
+|---|---|---:|---:|---:|---:|
+| Historical AGPT-2B anchor, July record | `6tc71of4` | ~8,380 | **93.75** | **31.44%** | not recorded here |
+| Same anchor, Sunspot rerun | `12488678` | **7,839.0** | **87.70** | **29.41%** | **45.51 GiB (71.13%)** |
+| Qwen3-8B, 2K, mb4, BF16 reduce | `9224945` | **1,866.5** | **71.56** | **24.00%** | **42.26 GiB (66.05%)** |
+| Qwen3-8B, 8K, full remat, mb2 | `9226473` | **1,321.0** | **28.57** | **9.58%** | **27.96 GiB (43.70%)** |
+| Qwen3-8B, 8K, full remat, mb2, block compile | `9226764` | **990.5** | **21.42** | **7.18%** | **27.96 GiB (43.70%)** |
+
+The 8K Qwen3-8B block-compile variant is **25.0% slower** than its
+non-block-compile 8K control (990.5 vs 1,321.0 tps/GPU), so it is not a
+candidate for beating the AGPT-2B anchor. The separate MDS `4096x10`
+shape reached 102.9-110.36 TFLOP/s/GPU; that is a different, wider/shallower
+model and must not be compared as if it were standard AGPT-2B.
+
+The Sunspot anchor rerun was the first launch on its node. The historical
+record documents a cold-launch penalty: 88.00 TFLOP/s on the first launch,
+then 92.6-95.1 on later launches in the same allocation. Treat this rerun as
+consistent with that effect, not as a controlled hardware regression.
+
+### Aurora AGPT-2B A/B
+
+The current `agpt_2b_real` recipe was run on Aurora with the same seq 8192,
+LBS 2, no-remat, per-block-compile contract as the historical anchor. Each
+row is a 20-step job on `next-eval`; raw means all valid steps 2-20, while the
+filtered column applies the parser's low-outlier rule. `bf16red` is
+`--precision.reduce-dtype bfloat16`; `reshard-never` is
+`--parallelism.fsdp-reshard-after-forward never`.
+
+| Aurora config | Job | Raw TFLOP/s/GPU | Filtered TFLOP/s/GPU | Filtered tps/GPU | MFU | Peak memory |
+|---|---|---:|---:|---:|---:|---:|
+| baseline | `9227026` | 73.20 | 76.74 | 7,689.5 | 25.74% | 47.92 GiB |
+| baseline repeat | `9227031` | 77.56 | 77.56 | 7,771.8 | 26.01% | 47.92 GiB |
+| BF16 reduce | `9227027` | 77.37 | 77.37 | 7,752.6 | 25.95% | 48.01 GiB |
+| **reshard-never** | **`9227028`** | **80.99** | **80.99** | **8,114.9** | **27.16%** | **55.20 GiB** |
+| BF16 reduce + reshard-never | `9227030` | 79.78 | 79.78 | 7,993.8 | 26.75% | 55.28 GiB |
+| max-autotune block compile | `9227032` | 78.39 | 78.39 | 7,854.3 | 26.29% | 47.92 GiB |
+| no block compile | `9227029` | 72.26 | 72.97 | 7,311.3 | 24.47% | 52.33 GiB |
+
+`reshard_after_forward=never` is the best current Aurora variant, **9.6%
+above the raw baseline** and **5.5% above the filtered baseline**, at a
+7.28 GiB memory cost. Max-autotune is within run-to-run noise of the
+baseline. Removing block compilation is neutral to slightly negative, not
+the primary gap.
+
+The 4-node run (`9227033`) completed 20 steps with exit 0 and is
+substantially slower per GPU: 26.65 TFLOP/s/GPU at 2,670.7 tps/GPU over
+steps 2-20 (26.60 TFLOP/s/GPU over the 18 valid steps after the timer
+artifact at step 2). That is a scaling problem, not a better throughput
+configuration. The 8-node (`9227034`) and 50-node (`9227070`) runs are
+pending completion.
+
+The next Aurora A/B set targets the documented path from ~80 to ~95
+TFLOP/s/GPU on this model family:
+
+| Config | Job | TFLOP/s/GPU | tps/GPU | MFU | Peak memory |
+|---|---|---:|---:|---:|---:|
+| block-causal attention (4 chunks) | `9227305` | **84.91** | 8,507.5 | 28.47% | 49.28 GiB |
+| **block-causal + reshard-never** | **`9227306`** | **86.94** | **8,711.3** | **29.16%** | **56.55 GiB** |
+| block-causal + BF16 reduce + reshard-never | `9227307` | pending | pending | pending | pending |
+| block-causal + max-autotune block compile | `9227308` | pending | pending | pending | pending |
+| `agpt_2b_flex_attn` smoke | `9227233` | passed (1 step) | n/a | n/a | 25.09 GiB |
+| `agpt_2b_flex_attn` 20-step | `9227325` | pending | pending | pending | pending |
+
+Block-causal attention is the first Aurora result to approach the
+historical anchor: **84.91 TFLOP/s/GPU**, or **86.94** with
+`reshard_after_forward=never`. That is 18.8% above the raw 73.20 baseline
+and within 7.3% of the July 93.75 record. The 50-node run (`9227070`) is
+now running; the 4-node (26.65) and 8-node (10.14) runs show that
+multi-node scaling is a separate, unsolved problem for this config.
+
+The historical Sunspot record reports block-causal attention at 88.17
+TFLOP/s/GPU on AGPT-2B (10.5% over its same-job control), so this is the
+most credible next lever. It is opt-in because the documented gradient A/B
+found different single-batch gradients from the default path, with loss
+within seed spread over 400 updates.
 
 The next A/B set is a repeat of mb4 + BF16 reduce, mb6 + BF16 reduce, and
 mb4 + `reshard_after_forward=never`. The mb6 variant is already defined in
