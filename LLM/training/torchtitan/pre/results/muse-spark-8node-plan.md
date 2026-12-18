@@ -36,14 +36,19 @@ Flex/varlen attention. Production constraints require:
 | Axis | Degree | Placement |
 |---|---:|---|
 | PP | 8 | one stage per node |
-| FSDP (`dp_shard`) | 12 | within one node |
-| EP | 4 | within one node |
+| FSDP (`dp_shard`) | 8 | within one node; 8 ranks/node |
+| EP | 4 | within one node; 32 experts/rank |
 | TP | 1 | n/a |
 | CP | 1 | n/a |
 | DP replicate | 1 | n/a |
 
-This uses 8 x 12 = 96 ranks, keeps FSDP and EP collectives node-local, and
-shards the 62-layer model across eight pipeline stages. The first schedule
+The smoke uses 8 x 8 = 64 ranks, keeping FSDP and EP collectives node-local
+and sharding the 62-layer model across eight pipeline stages. Four tiles per
+node are left idle because the full 12-way expert split is uneven: 256 is not
+divisible by 12. FSDP=12/EP=4 reaches model initialization but fails in
+`kaiming_uniform_` when flattening the unevenly sharded LoRA expert tensor.
+Using 8 ranks per node makes the expert axis even; a proper 96-tile fix is a
+separate upstream/sharding task. The first schedule
 should be the conservative 1F1B path with activation remat, standard
 all-to-all EP, FlexAttention, `CCL_OP_SYNC=1`, and accelerator graphs off.
 
@@ -84,8 +89,14 @@ for keys, shapes, native targets, and pipeline components. Representative
 full-tensor RoPE and expert pack/unpack checks pass. A full 1.6 TB
 in-memory HF forward parity check has not been run.
 
-The production `816B-A42B` config builds with PP=8, FSDP=12, EP=4 on the
-validated Aurora torch 2.15 runtime. The benchmark-local recipe is
+The production `816B-A42B` config builds with PP=8, FSDP=8, EP=4 on the
+validated Aurora torch 2.16 runtime. The first 96-rank attempt exposed an
+uneven expert-sharding failure: with FSDP=12, 256 experts are distributed
+across 12 ranks (21--22 experts per rank), and the resulting uneven DTensor
+cannot be flattened for LoRA initialization. The smoke therefore uses 8
+ranks per node (64 tiles total) with FSDP=8, EP=4, giving 32 experts per
+rank. Four tiles per node are intentionally idle; restoring 12-rank
+expert sharding is a separate follow-up, not a hidden part of this smoke. The benchmark-local recipe is
 `torchtitan_recipes.benchmarks.aurora_muse_spark:muse_spark_816b_a42b_lora_8n_smoke`
 in `/Users/sam/checkouts/modern-bench` (commit `bf10fa983`), staged to
 `/lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16`.
@@ -94,7 +105,7 @@ The launcher is `LLM/training/torchtitan/pre/scripts/aurora_muse_spark_8n_lora_s
 `/lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16/aurora_muse_spark_8n_lora_smoke.pbs`.
 It uses the standard all-to-all EP path, rank-8 LoRA adapters on attention
 and routed-expert projections, 2K sequence length, and 2 steps on the local
-C4 test corpus. The released 816B base is frozen; only ~2.63B adapter
+C4 test corpus. The launcher starts 64 ranks (8 per node), not 96. The released 816B base is frozen; only ~2.63B adapter
 parameters are trainable. The checkpointer is `load_only`, so the smoke does
 not write a full checkpoint.
 

@@ -12,9 +12,10 @@
 #
 # Real-weight Muse Spark 816B-A42B LoRA smoke on 8 Aurora nodes.
 #
-# Topology: PP=8 across nodes, FSDP=12 within each node, standard all-to-all
-# EP=4 within each node, TP=CP=1. Only the ~2.63B LoRA parameters are
-# trainable; the released 816B base is frozen and loaded from HF safetensors.
+# Topology: PP=8 across nodes, FSDP=8 within each node, standard all-to-all
+# EP=4 within each node, TP=CP=1. Eight ranks per node (64 total) keep expert
+# sharding even; 256 experts do not divide evenly across a full 12-rank node.
+# Only the ~2.63B LoRA parameters are trainable; the 816B base is frozen.
 #
 # Submit from the staged benchmark root:
 #   cd /lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16
@@ -42,7 +43,7 @@ mkdir -p "${DUMP_FOLDER}"
 read -r -a extra_args <<< "${TRAIN_EXTRA_ARGS:-}"
 
 echo "=== MUSE SPARK 8N LORA host=$(hostname) steps=${STEPS} tag=${TAG} ==="
-exec ezpz launch --nproc 96 --ppn 12 -- \
+exec ezpz launch --nproc 64 --ppn 8 -- \
     python3 -m torchtitan.experiments.ezpz.train \
         --module torchtitan_recipes.benchmarks.aurora_muse_spark \
         --config muse_spark_816b_a42b_lora_8n_smoke \
