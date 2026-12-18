@@ -296,3 +296,31 @@ unchanged. Do not cite no-remat jobs submitted before that fix.
 - Torch 2.15 lacks `MixedPrecisionPolicy.param_dtype_override_fn`; the two
   `preserve_dtype_params` unit cases remain deselected for that separate
   existing limitation.
+### Multi-node scaling root cause and HSDP fix
+
+The original 4/8-node runs used global FSDP (`dp_shard=48/96`,
+`dp_replicate=1`) and the 50-node run used `dp_shard=600`. Those runs did
+not use the later 91.29 TFLOP/s block-causal/BF16/reshard-never recipe.
+Repeating the 91.29 recipe at 2 nodes with global FSDP (`dp_shard=24`,
+`dp_replicate=1`, job `9227638`) reproduced the 50-node failure:
+`UR_RESULT_ERROR_OUT_OF_RESOURCES` in `_all_gather_copy_in_cuda` /
+`torch._foreach_copy_` on ranks spread across both nodes, followed by
+SIGTERM/exit 143 before a complete step. This is a global-FSDP fan-out
+failure, not evidence that 50-node Aurora jobs cannot run.
+
+The fix is node-local sharding with cross-node replication (HSDP):
+`dp_shard=12`, `dp_replicate=NNODES`, one shard group per node. The same
+2-node recipe then completes 20 steps with exit 0.
+
+| 2-node config | Job | Raw TFLOP/s/GPU | Filtered TFLOP/s/GPU | Filtered tps/GPU | MFU | Peak memory |
+|---|---|---:|---:|---:|---:|---:|
+| global FSDP, sync | `9227638` | failed before step 1 | failed | failed | n/a | n/a |
+| **HSDP 2x12, sync** | **`9227639`** | **81.93** | **82.21** | **8,237.6** | **27.57%** | **57.30 GiB** |
+| HSDP 2x12, `CCL_OP_SYNC=0` | `9227697` | 64.88 | 65.33 | 6,545.6 | 21.91% | 57.30 GiB |
+
+Synchronous oneCCL is materially better at this scale; async is 20.8% slower
+than sync on the same HSDP topology. The sync HSDP result retains about
+**90%** of the 1-node 91.29 TFLOP/s/GPU result per GPU. The prior 4-node
+26.65 and 8-node 10.14 global-FSDP numbers are therefore not valid scaling
+baselines for the tuned recipe. HSDP scaling jobs at 4, 8, and 50 nodes are
+the remaining checks.
