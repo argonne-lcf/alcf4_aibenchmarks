@@ -21,6 +21,10 @@ if ! command -v module >/dev/null 2>&1; then
     # shellcheck disable=SC1091
     source /usr/share/lmod/lmod/init/bash 2>/dev/null || true
 fi
+# PBS batch shells don't inherit the login shell's MODULEPATH.
+if [[ -d /opt/aurora/26.181.0/modulefiles ]]; then
+    export MODULEPATH="/opt/aurora/26.181.0/modulefiles${MODULEPATH:+:${MODULEPATH}}"
+fi
 module load oneapi/release/2026.1.0 hdf5 pti-gpu || {
     echo "FATAL: failed to load Aurora oneAPI modules" >&2
     return 1
