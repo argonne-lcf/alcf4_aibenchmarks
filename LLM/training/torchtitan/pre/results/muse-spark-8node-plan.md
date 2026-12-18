@@ -73,6 +73,12 @@ and/or a larger allocation.
 
 ### Gate 0: access + config-only assets
 
+**Current state: blocked.** The checkpoint is manually gated. The local
+account and the Aurora `foremans` account both return HTTP 403 / `not in the
+authorized list` for `config.json`, `generation_config.json`, and
+`model.safetensors.index.json`. No 8-node job should be submitted until an
+authorized account or an existing staged checkpoint is available.
+
 - Prove this account's manual-gated access by downloading `config.json`,
   `generation_config.json`, and the safetensors index only.
 - Stage metadata at
