@@ -337,3 +337,33 @@ old 8-node global-FSDP result** (76.97 vs 10.14 TFLOP/s/GPU) and retains
 84.3% of the 1-node raw throughput per GPU. Async is not a useful escape
 hatch: at 4 nodes it is 55.9% slower than sync. Keep `CCL_OP_SYNC=1`.
 The 50-node HSDP run (`9227745`) is the remaining scale check.
+
+### Frontier-model coverage on Aurora
+
+**Muse Spark has only a random-init debug smoke; Inkling-2 Small has no
+runnable implementation.** Neither is a real pretrained-model benchmark.
+
+- `muse_spark_debugmodel_512` (job `9227768`, 1 node, 12 XPU tiles) ran 20
+  steps with exit 0 on Aurora torch 2.15. Topology was TP=2, FSDP=2,
+  DP-replicate=3, EP=2, seq 512, matching the earlier Sunspot smoke. Final
+  step loss 4.26153, grad norm 1.282, 820 tokens/s/GPU, 0.45 GiB peak
+  memory. Steps 2-20 raw mean was 817.9 tokens/s/GPU; the parser's
+  low-outlier filtering excludes five windowed-timer artifacts (steps 2, 3,
+  9, 10, 16) and gives the same 817.9 on the remaining 14 samples. This is
+  an architecture-path smoke only: random initialization, test
+  tokenizer/corpus, no gated 816B weights, and FLOP accounting that is
+  effectively zero for the debug MoE path. Do not compare its throughput or
+  MFU to production models.
+- **Muse Spark 816B-A42B:** no real-weight Aurora/Sunspot run. The fork has
+  native model/adapter code and `_fake` 64/256/512-GPU Dist-MoE recipes, but
+  real execution needs the gated `meta-models/Muse-Spark-Open-816B-A42B`
+  assets, checkpoint parity, and a Blackwell/Dist-MoE or validated PVC
+  all-to-all path. The `_fake` recipes validate geometry/memory, not
+  throughput.
+- **Inkling-2 Small:** no TorchTitan model, adapter, tokenizer, recipe, or
+  benchmark entry exists. The HF architecture is 48-layer multimodal MoE
+  with NVFP4-native weights; there is no random-init debug path either.
+  Running it requires an implementation + HF numerical-parity project
+  first. Inkling-2 Mini likewise needs its looped/shared-weight semantics
+  explicitly represented; do not substitute a generic MoE shape and call it
+  Inkling.
