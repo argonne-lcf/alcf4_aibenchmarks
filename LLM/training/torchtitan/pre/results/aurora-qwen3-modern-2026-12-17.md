@@ -322,5 +322,18 @@ Synchronous oneCCL is materially better at this scale; async is 20.8% slower
 than sync on the same HSDP topology. The sync HSDP result retains about
 **90%** of the 1-node 91.29 TFLOP/s/GPU result per GPU. The prior 4-node
 26.65 and 8-node 10.14 global-FSDP numbers are therefore not valid scaling
-baselines for the tuned recipe. HSDP scaling jobs at 4, 8, and 50 nodes are
-the remaining checks.
+baselines for the tuned recipe.
+
+| HSDP nodes | Job | Raw TFLOP/s/GPU | Filtered TFLOP/s/GPU | Filtered tps/GPU | MFU | Scaling vs 1 node |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | `9227307` | 91.29 | 91.29 | 9,146.7 | 30.61% | 100% |
+| 2 | `9227639` | 81.93 | 82.21 | 8,237.6 | 27.57% | 90.0% |
+| 4 | `9227732` | 79.08 | 79.08 | 7,924.1 | 26.52% | 86.6% |
+| 8 | `9227733` | 76.97 | 78.24 | 7,839.5 | 26.24% | 85.8% |
+| 4, `CCL_OP_SYNC=0` | `9227734` | 34.92 | 34.92 | 3,498.5 | 11.71% | 38.3% |
+
+HSDP scales cleanly through 8 nodes: the 8-node raw result is **7.6x the
+old 8-node global-FSDP result** (76.97 vs 10.14 TFLOP/s/GPU) and retains
+84.3% of the 1-node raw throughput per GPU. Async is not a useful escape
+hatch: at 4 nodes it is 55.9% slower than sync. Keep `CCL_OP_SYNC=1`.
+The 50-node HSDP run (`9227745`) is the remaining scale check.
