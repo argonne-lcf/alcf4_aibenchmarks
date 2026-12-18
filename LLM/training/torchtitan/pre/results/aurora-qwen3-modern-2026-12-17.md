@@ -336,7 +336,9 @@ HSDP scales cleanly through 8 nodes: the 8-node raw result is **7.6x the
 old 8-node global-FSDP result** (76.97 vs 10.14 TFLOP/s/GPU) and retains
 84.3% of the 1-node raw throughput per GPU. Async is not a useful escape
 hatch: at 4 nodes it is 55.9% slower than sync. Keep `CCL_OP_SYNC=1`.
-The 50-node HSDP run (`9227745`) is the remaining scale check.
+The 48-node (`9227836`) and 50-node (`9227745`) HSDP submissions were
+withdrawn while still queued; neither started nor consumed an allocation.
+Eight nodes is the largest verified HSDP result in this campaign.
 
 ### Frontier-model coverage on Aurora
 
