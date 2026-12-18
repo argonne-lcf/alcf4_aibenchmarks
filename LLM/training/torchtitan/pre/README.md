@@ -18,9 +18,13 @@ TFLOP/s/GPU. On Aurora, the best AGPT-2B A/B result so far is
 block-causal attention plus BF16 gradient reduction and
 `reshard_after_forward=never` at **91.29 TFLOP/s/GPU** (`9227307`), only
 2.6% below the record and above the cold Sunspot anchor rerun (87.05 raw,
-87.70 filtered). The 4-node (26.65) and 8-node (10.14) runs are much
-slower per GPU, so
-multi-node scaling is a separate unresolved problem. The 8K Qwen3-8B
+87.70 filtered). The earlier multi-node runs used global FSDP and failed
+(2 nodes/50 nodes) or collapsed (4-node 26.65, 8-node 10.14). Node-local
+HSDP (`dp_shard=12`, `dp_replicate=NNODES`) fixes that: the tuned recipe
+now reaches 81.93 (2 nodes), 79.08 (4 nodes), and 76.97 (8 nodes)
+TFLOP/s/GPU, retaining 84.3% of the 1-node result at 8 nodes. The launcher
+defaults multi-node jobs to HSDP and keeps `CCL_OP_SYNC=1`; async oneCCL is
+20.8% slower at 2 nodes and 55.9% slower at 4 nodes. The 8K Qwen3-8B
 experiments are documented in
 `results/aurora-qwen3-modern-2026-12-17.md`; they do not beat either target.
 The historical `agpt-2b` table in the parent rollup is a launcher/regression
