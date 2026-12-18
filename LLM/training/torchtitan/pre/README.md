@@ -15,10 +15,11 @@ This is **not** the overall throughput record: the historical AGPT-2B
 recipe reached 93.75 TFLOP/s/GPU at seq 8192 / LBS 2 / no remat / per-block
 compile, and the separate MDS `4096x10` shape reached 102.9-110.36
 TFLOP/s/GPU. On Aurora, the best AGPT-2B A/B result so far is
-block-causal attention plus `reshard_after_forward=never` at **86.94
-TFLOP/s/GPU** (`9227306`), essentially matching the cold Sunspot anchor
-rerun (87.05 raw, 87.70 filtered) but still below the 93.75 record. The
-4-node (26.65) and 8-node (10.14) runs are much slower per GPU, so
+block-causal attention plus BF16 gradient reduction and
+`reshard_after_forward=never` at **91.29 TFLOP/s/GPU** (`9227307`), only
+2.6% below the record and above the cold Sunspot anchor rerun (87.05 raw,
+87.70 filtered). The 4-node (26.65) and 8-node (10.14) runs are much
+slower per GPU, so
 multi-node scaling is a separate unresolved problem. The 8K Qwen3-8B
 experiments are documented in
 `results/aurora-qwen3-modern-2026-12-17.md`; they do not beat either target.

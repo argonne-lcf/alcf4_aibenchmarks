@@ -198,7 +198,7 @@ substantially slower per GPU: 26.65 TFLOP/s/GPU at 2,670.7 tps/GPU over
 steps 2-20 (26.60 TFLOP/s/GPU over the 18 valid steps after the timer
 artifact at step 2). That is a scaling problem, not a better throughput
 configuration. The 8-node (`9227034`) and 50-node (`9227070`) runs are
-pending completion.
+reported below.
 
 The next Aurora A/B set targets the documented path from ~80 to ~95
 TFLOP/s/GPU on this model family:
@@ -207,17 +207,23 @@ TFLOP/s/GPU on this model family:
 |---|---|---:|---:|---:|---:|
 | block-causal attention (4 chunks) | `9227305` | **84.91** | 8,507.5 | 28.47% | 49.28 GiB |
 | **block-causal + reshard-never** | **`9227306`** | **86.94** | **8,711.3** | **29.16%** | **56.55 GiB** |
-| block-causal + BF16 reduce + reshard-never | `9227307` | pending | pending | pending | pending |
-| block-causal + max-autotune block compile | `9227308` | pending | pending | pending | pending |
+| **block-causal + BF16 reduce + reshard-never** | **`9227307`** | **91.29** | **9,146.7** | **30.61%** | **56.63 GiB** |
+| block-causal + max-autotune block compile | `9227308` | 87.51 | 8,768.2 | 29.35% | 49.28 GiB |
 | `agpt_2b_flex_attn` smoke | `9227233` | passed (1 step) | n/a | n/a | 25.09 GiB |
-| `agpt_2b_flex_attn` 20-step | `9227325` | pending | pending | pending | pending |
+| `agpt_2b_flex_attn` 20-step | `9227325` | 39.33 | 3,940.9 | 13.19% | 32.91 GiB |
 
-Block-causal attention is the first Aurora result to approach the
-historical anchor: **84.91 TFLOP/s/GPU**, or **86.94** with
-`reshard_after_forward=never`. That is 18.8% above the raw 73.20 baseline
-and within 7.3% of the July 93.75 record. The 50-node run (`9227070`) is
-now running; the 4-node (26.65) and 8-node (10.14) runs show that
-multi-node scaling is a separate, unsolved problem for this config.
+The best Aurora config is **block-causal + BF16 reduce + reshard-never at
+91.29 TFLOP/s/GPU**: 24.7% above the raw 73.20 baseline and only **2.6%
+below** the July 93.75 record. Block-causal attention is the main lever
+(84.91 alone); reshard-never adds 2.4%, and BF16 reduction adds another
+5.0% on top. Max-autotune does not help beyond the block-causal baseline.
+`agpt_2b_flex_attn` is much slower (39.33) and is not the answer on this
+stack.
+
+The 50-node run (`9227070`) reached training but was terminated before
+step 1 completed (exit 143; no throughput metrics). The 4-node (26.65) and
+8-node (10.14) runs show that multi-node scaling is a separate, unsolved
+problem for this config.
 
 The historical Sunspot record reports block-causal attention at 88.17
 TFLOP/s/GPU on AGPT-2B (10.5% over its same-job control), so this is the
