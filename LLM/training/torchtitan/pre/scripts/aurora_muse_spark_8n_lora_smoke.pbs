@@ -20,8 +20,8 @@
 #   cd /lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16
 #   qsub aurora_muse_spark_8n_lora_smoke.pbs
 #
-# Override STEPS, TAG, TRAIN_EXTRA_ARGS, or ENV_SETUP. ENV_SETUP must point at
-# the validated torch 2.15 Aurora runtime.
+# Override STEPS, TAG, TRAIN_EXTRA_ARGS, or ENV_SETUP. ENV_SETUP defaults to
+# the torch 2.16 runtime required by the PP metadata-cleanup API.
 
 set -eo pipefail
 
@@ -29,7 +29,7 @@ JOB_DIR="${PBS_O_WORKDIR:-$PWD}"
 cd "${JOB_DIR}"
 mkdir -p logs
 
-: "${ENV_SETUP:=${JOB_DIR}/aurora_xpu215_env.sh}"
+: "${ENV_SETUP:=${JOB_DIR}/aurora_muse_spark_216_env.sh}"
 # shellcheck disable=SC1090
 source "${ENV_SETUP}"
 cd "${JOB_DIR}"
