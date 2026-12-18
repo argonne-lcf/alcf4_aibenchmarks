@@ -1,0 +1,51 @@
+#!/bin/bash --login
+#PBS -N muse-spark-8n-lora-smoke
+#PBS -l select=8
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home:flare
+#PBS -l place=scatter
+#PBS -A AuroraGPT
+#PBS -q debug-scaling
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# Real-weight Muse Spark 816B-A42B LoRA smoke on 8 Aurora nodes.
+#
+# Topology: PP=8 across nodes, FSDP=12 within each node, standard all-to-all
+# EP=4 within each node, TP=CP=1. Only the ~2.63B LoRA parameters are
+# trainable; the released 816B base is frozen and loaded from HF safetensors.
+#
+# Submit from the staged benchmark root:
+#   cd /lus/flare/projects/datascience/foremans/torchtitan-modern-bench-2026-12-16
+#   qsub aurora_muse_spark_8n_lora_smoke.pbs
+#
+# Override STEPS, TAG, TRAIN_EXTRA_ARGS, or ENV_SETUP. ENV_SETUP must point at
+# the validated torch 2.15 Aurora runtime.
+
+set -eo pipefail
+
+JOB_DIR="${PBS_O_WORKDIR:-$PWD}"
+cd "${JOB_DIR}"
+mkdir -p logs
+
+: "${ENV_SETUP:=${JOB_DIR}/aurora_xpu215_env.sh}"
+# shellcheck disable=SC1090
+source "${ENV_SETUP}"
+cd "${JOB_DIR}"
+
+STEPS="${STEPS:-2}"
+TAG="${TAG:-muse-spark-8n-lora-smoke}"
+export DUMP_FOLDER="${JOB_DIR}/outputs/${TAG}"
+mkdir -p "${DUMP_FOLDER}"
+
+read -r -a extra_args <<< "${TRAIN_EXTRA_ARGS:-}"
+
+echo "=== MUSE SPARK 8N LORA host=$(hostname) steps=${STEPS} tag=${TAG} ==="
+exec ezpz launch --nproc 96 --ppn 12 -- \
+    python3 -m torchtitan.experiments.ezpz.train \
+        --module torchtitan_recipes.benchmarks.aurora_muse_spark \
+        --config muse_spark_816b_a42b_lora_8n_smoke \
+        --training.steps="${STEPS}" \
+        --dump-folder "${DUMP_FOLDER}" \
+        "${extra_args[@]}"
