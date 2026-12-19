@@ -1,0 +1,68 @@
+#!/bin/bash --login
+#PBS -N agpt-xpu215-tune
+#PBS -l select=1
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home:flare
+#PBS -l place=scatter
+#PBS -A AuroraGPT
+#PBS -q next-eval
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# Current AGPT-2B throughput benchmark on the validated Aurora torch 2.15 runtime.
+# Override CONFIG, TAG, STEPS, TRAIN_EXTRA_ARGS, and AGPT_ENV for A/B runs.
+set -eo pipefail
+
+: "${TAG:?set TAG}"
+CONFIG="${CONFIG:-agpt_2b_real}"
+STEPS="${STEPS:-20}"
+NNODES="${NNODES:-1}"
+NPROC="${NPROC:-$((NNODES * 12))}"
+JOB_DIR="${PBS_O_WORKDIR:-$PWD}"
+mkdir -p "${JOB_DIR}/logs"
+cd "${JOB_DIR}"
+
+# Optional A/B knob for the documented large-scale async tradeoff.
+if [[ -n "${CCL_OP_SYNC_OVERRIDE:-}" ]]; then
+    export CCL_OP_SYNC="${CCL_OP_SYNC_OVERRIDE}"
+fi
+
+# shellcheck disable=SC1091
+source "${MODERN_BENCH_ROOT:-${JOB_DIR}}/aurora_xpu215_env.sh"
+cd "${JOB_DIR}"
+
+# Match the historical 93.75 TFLOP/s anchor: per-block compilation, LBS 2,
+# seq 8192, no activation remat (agpt_2b_real already disables it).
+export EZPZ_AGPT_COMPILE_BLOCKS="${EZPZ_AGPT_COMPILE_BLOCKS:-default}"
+export WANDB_MODE=offline
+CACHE_DIR="${JOB_DIR}/.cache/${TAG}"
+mkdir -p "${CACHE_DIR}"
+read -r -a extra_args <<< "${TRAIN_EXTRA_ARGS:-}"
+
+# Multi-node global FSDP (dp_shard=world_size) exhausts Level Zero resources
+# during all-gather on Aurora. Default to node-local FSDP with cross-node
+# replication (HSDP); an explicit --parallelism.data-parallel-shard-degree in
+# TRAIN_EXTRA_ARGS remains the escape hatch for controlled topology A/Bs.
+parallelism_args=()
+if (( NNODES > 1 )) && [[ "${TRAIN_EXTRA_ARGS:-}" != *"--parallelism.data-parallel-shard-degree"* ]]; then
+    parallelism_args=(
+        --parallelism.data-parallel-replicate-degree "${NNODES}"
+        --parallelism.data-parallel-shard-degree 12
+    )
+fi
+
+echo "=== AGPT BENCHMARK host=$(hostname) config=${CONFIG} tag=${TAG} steps=${STEPS} nodes=${NNODES} nproc=${NPROC} ==="
+exec ezpz launch --nproc "${NPROC}" --ppn 12 -- \
+    python3 -m torchtitan.experiments.ezpz.train \
+        --module=ezpz.agpt \
+        --config="${CONFIG}" \
+        --hf-assets-path=/lus/flare/projects/AuroraGPT/datasets/olmo-mix-1124/gemma-7b \
+        --training.steps="${STEPS}" \
+        --training.max-context-length=8192 \
+        --training.num-tokens-per-microbatch-per-dp-rank=16384 \
+        --checkpoint.no-enable \
+        --dataloader.data-cache-path="${CACHE_DIR}" \
+        --dump-folder="${JOB_DIR}/outputs/${TAG}" \
+        "${parallelism_args[@]}" \
+        "${extra_args[@]}"

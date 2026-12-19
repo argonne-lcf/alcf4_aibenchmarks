@@ -1,0 +1,102 @@
+#!/bin/bash --login
+# PBS batch job: SFT smoke for Qwen3-8B via ezpz.examples.hf_trainer (Path 1,
+# HF Trainer + FSDP). Runs on Aurora (Intel XPU, 12 tiles/node) or Polaris
+# (4x A100/node). One queue per machine; pass -q/-A/-l filesystems on qsub, or
+# edit the defaults below.
+#
+# Submit from this repo (or point WT at the repo root):
+#   cd /path/to/alcf4_aibenchmarks && \
+#   qsub -A <project> -q debug -l select=2 -v MODEL=Qwen/Qwen3-8B \
+#     LLM/training/ezpz/post/scripts/hf_sft_qwen3_8b.pbs
+#
+# Parameterized knobs (override with qsub -v):
+#   MODEL          HF repo id or local path (default: Qwen/Qwen3-8B)
+#   TOKENIZER      tokenizer id (default: same as MODEL)
+#   DATASET        HF dataset name (default: eliplutchok/fineweb-small-sample, public; streaming)
+#   STEPS          max optimizer steps (default: 20; smoke, not a benchmark)
+#   SEQ_LEN        block_size / packed sequence length (default: 2048; raise toward 8192 for real runs)
+#   BATCH          per_device_train_batch_size (default: 1)
+#   GRAD_ACCUM     gradient_accumulation_steps (default: 1)
+#   LR             learning_rate (default: 1e-5)
+#   FSDP           fsdp mode forwarded to HF Trainer, e.g. shard_grad_op | full_shard (default: shard_grad_op)
+#   OUT            output/checkpoint dir (default: <cwd>/outputs/hf_sft_qwen3_8b-<jobid>)
+#   EXTRA_ARGS     extra args appended verbatim to the hf_trainer invocation
+#
+# Environment: expects an ezpz install importable by python3 (set up via
+# `pip install ezpz-ai[mpi,hf]` or `source utils.sh && ezpz_setup_env` from the
+# ezpz repo). On Aurora, `module load frameworks` (or equivalent) must provide
+# the XPU torch/mpi4py stack matching ezpz; on Polaris, the cray-mpich +
+# CUDA modules. This script does NOT create a venv -- see README "Prerequisites".
+set -eo pipefail
+
+# --- Machine-specific PBS defaults ------------------------------------------
+# These defaults target Aurora (filesystems=flare:home). For Polaris use:
+#   qsub -l filesystems=home -l select=2 ...   (Polaris accepts `home`)
+#PBS -N hf-sft-qwen3-8b
+#PBS -l select=2
+#PBS -l place=scatter
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home
+#PBS -q debug
+#PBS -j oe
+
+WT="${PBS_O_WORKDIR:-$(pwd)}"
+cd "$WT" || exit 11
+
+MODEL="${MODEL:-Qwen/Qwen3-8B}"
+TOKENIZER="${TOKENIZER:-$MODEL}"
+DATASET="${DATASET:-eliplutchok/fineweb-small-sample}"
+STEPS="${STEPS:-20}"
+SEQ_LEN="${SEQ_LEN:-2048}"
+BATCH="${BATCH:-1}"
+GRAD_ACCUM="${GRAD_ACCUM:-1}"
+LR="${LR:-1e-5}"
+FSDP="${FSDP:-shard_grad_op}"
+JOB="${PBS_JOBID%%.*}"
+OUT="${OUT:-$WT/outputs/hf_sft_qwen3_8b-${JOB}}"
+mkdir -p "$OUT"
+
+echo "MODEL=$MODEL TOKENIZER=$TOKENIZER DATASET=$DATASET"
+echo "STEPS=$STEPS SEQ_LEN=$SEQ_LEN BATCH=$BATCH GRAD_ACCUM=$GRAD_ACCUM LR=$LR FSDP=$FSDP"
+echo "OUT=$OUT  WT=$WT  PBS_NODEFILE=$PBS_NODEFILE"
+
+# Qwen3 is a hybrid-reasoning model; fine-tuning it as a plain causal LM is
+# fine for the smoke, but note that the base `Qwen/Qwen3-8B` weights are what
+# `hf_trainer` loads -- do not pass instruct-only flags here.
+# Qwen3-8B is NOT gated on the Hub, but HF_TOKEN lets you raise the rate limit.
+# export HF_TOKEN=...   # or `huggingface-cli login` once per machine
+
+# ezpz launch wraps the command with the right mpiexec/PALS flags for the host.
+# --streaming: stream the dataset; do not stage it.
+# NOTE: flags below are the exact `hf_trainer`/`TrainingArguments` spellings
+# verified against ezpz src/ezpz/examples/hf_trainer.py and configs.py
+# (HfModelArguments / HfDataTrainingArguments) -- do not rename to kebab-case.
+ezpz launch python3 -m ezpz.examples.hf_trainer \
+    --model_name_or_path "$MODEL" \
+    --tokenizer_name "$TOKENIZER" \
+    --dataset_name "$DATASET" \
+    --streaming \
+    --bf16=true \
+    --do_train=true \
+    --do_eval=false \
+    --report-to=none \
+    --logging-steps=1 \
+    --logging-first-step \
+    --include-tokens-per-second=true \
+    --include-num-input-tokens-seen=true \
+    --include-for-metrics='inputs,loss' \
+    --max-steps="$STEPS" \
+    --per_device_train_batch_size="$BATCH" \
+    --gradient_accumulation_steps="$GRAD_ACCUM" \
+    --learning_rate="$LR" \
+    --optim=adamw_torch \
+    --block_size="$SEQ_LEN" \
+    --gradient_checkpointing=true \
+    --fsdp="$FSDP" \
+    --output_dir="$OUT" \
+    --overwrite_output_dir=true \
+    $EXTRA_ARGS
+
+rc=$?
+echo "HF_SFT_QWEN3_8B rc=$rc $(date -Is)"
+exit $rc

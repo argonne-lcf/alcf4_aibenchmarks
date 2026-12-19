@@ -1,0 +1,96 @@
+#!/bin/bash
+#PBS -l select=1
+#PBS -l walltime=00:30:00
+#PBS -l filesystems=tegu:home
+#PBS -q workq
+#PBS -A datascience
+#PBS -N par2-agpt2b-tp4-1n
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# Regime-2 smoke: TP within node + replicated DP across nodes (agpt-2b).
+#
+#   qsub -v MODEL=agpt-2b,TP=4,DP_REPLICATE=3,DP_SHARD=1,NODES=1 \
+#       LLM/training/ezpz/pre/scripts/sunspot_fsdp_tp_parallelism_smoke.pbs
+#
+# Required env on the target (staged by run_ezpz_submit.sh):
+#   xpu_env.sh       VENV + EZPZ_REPO
+#   xpu_venv_setup.sh
+#
+# Knobs:
+#   NODES         node count (default 1)
+#   MODEL         fsdp_tp preset (default agpt-2b)
+#   TP            tensor-parallel degree (default 4)
+#   DP_REPLICATE  replicated DP degree (default 3)
+#   DP_SHARD      FSDP shard degree (default 1 = replicated DP)
+#   SEQ_LEN       default 2048
+#   TRAIN_ITERS   default 16
+#   BATCH_SIZE    default 1
+#   LOSS_IMPL     default compiled
+#   AC            default block
+#   OUTDIR        default outputs/par2-<model>-tp<TP>-<jobid>
+set -o pipefail
+
+source /etc/profile 2>/dev/null || true
+if ! command -v module >/dev/null 2>&1; then
+    source "${MODULESHOME:-/usr/share/lmod/lmod}/init/bash" 2>/dev/null || true
+fi
+command -v module >/dev/null 2>&1 || { echo "FATAL: module missing"; exit 1; }
+[ -n "${MODULEPATH:-}" ] || { echo "FATAL: MODULEPATH empty"; exit 1; }
+
+cd "${PBS_O_WORKDIR}" || { echo "FATAL: PBS_O_WORKDIR unset"; exit 1; }
+
+if [[ -z "${VENV:-}" && -f "${PBS_O_WORKDIR}/xpu_env.sh" ]]; then
+    # shellcheck disable=SC1091
+    source "${PBS_O_WORKDIR}/xpu_env.sh"
+fi
+if [[ -n "${VENV:-}" ]]; then
+    _setup="${PBS_O_WORKDIR}/xpu_venv_setup.sh"
+    [[ -f "${_setup}" ]] || { echo "FATAL: ${_setup} missing"; exit 1; }
+    # shellcheck disable=SC1090
+    source "${_setup}" "${VENV}" || exit 1
+else
+    echo "FATAL: VENV not set (source xpu_env.sh or pass VENV)"; exit 1
+fi
+if [[ -n "${EZPZ_REPO:-}" ]]; then
+    export PYTHONPATH="${EZPZ_REPO}/src${PYTHONPATH:+:${PYTHONPATH}}"
+fi
+
+export PYTHONUNBUFFERED=1
+export HF_HUB_OFFLINE=1
+
+NODES="${NODES:-1}"
+MODEL="${MODEL:-agpt-2b}"
+SEQ_LEN="${SEQ_LEN:-2048}"
+TRAIN_ITERS="${TRAIN_ITERS:-16}"
+BATCH_SIZE="${BATCH_SIZE:-1}"
+TP="${TP:-4}"
+DP_REPLICATE="${DP_REPLICATE:-3}"
+DP_SHARD="${DP_SHARD:-1}"
+LOSS_IMPL="${LOSS_IMPL:-compiled}"
+AC="${AC:-block}"
+DATASET="${DATASET:-random}"
+NGPU_PER_NODE=12
+NPROC=$((NODES * NGPU_PER_NODE))
+OUTDIR="${OUTDIR:-outputs/par2-${MODEL//\//_}-tp${TP}-${PBS_JOBID%%.*}}"
+mkdir -p "${OUTDIR}"
+
+echo "=== host=$(hostname) nodes=${NODES} nproc=${NPROC} model=${MODEL} tp=${TP} dp_rep=${DP_REPLICATE} dp_shard=${DP_SHARD} ==="
+python3 -c 'import ezpz, torch; print("ezpz", getattr(ezpz, "__version__", "?"), "torch", torch.__version__)'
+
+CMD=(python3 -m ezpz.examples.fsdp_tp
+    --model "${MODEL}"
+    --seq-len "${SEQ_LEN}"
+    --dataset "${DATASET}"
+    --train-iters "${TRAIN_ITERS}"
+    --batch-size "${BATCH_SIZE}"
+    --tp "${TP}"
+    --dp-replicate "${DP_REPLICATE}"
+    --dp-shard "${DP_SHARD}"
+    --loss-impl "${LOSS_IMPL}"
+    --activation-checkpoint "${AC}"
+    --outdir "${OUTDIR}")
+
+echo "=== cmd: ${CMD[*]} ==="
+exec ezpz launch --nproc "${NPROC}" --ppn "${NGPU_PER_NODE}" -- "${CMD[@]}"

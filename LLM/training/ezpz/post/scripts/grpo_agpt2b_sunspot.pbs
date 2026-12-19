@@ -1,0 +1,152 @@
+#!/bin/bash --login
+# PBS batch job: Sunspot 2-node GRPO smoke (AuroraGPT-2B, LoRA, GSM8K) via the
+# torchtitan fork's upstream-style RL path (Monarch + TorchStore + vLLM).
+#
+# *** UNVERIFIED / NEEDS-A-HOST ***
+# This script has NOT been run from this repo. It wraps a launcher that HAS
+# been validated on Sunspot as job 12478711 (two physical hosts, trainer on
+# host 0, vLLM generator on host 1, 3 finite GRPO updates, exit 0) per
+#   torchtitan/experiments/ezpz/docs/production/rl/monarch.md
+# It encodes the same recipe as
+#   torchtitan/experiments/ezpz/rl/scripts/grpo/multihost_grpo_e2e.pbs
+# (2026-12-04 Aurora rerun: job 9089138, 3 steps, exit 0). Expect it to work
+# on Sunspot `workq` with the rl-monarch venv; it has not been executed as
+# committed here. Do not treat a clean qsub as success without checking the log
+# for `Train | Step` lines and exit 0 -- teardown often aborts after the last
+# step even on healthy runs (exit 1 is expected at the very end in some stacks;
+# this wrapper trusts the inner script's exit code).
+#
+# Submit from a torchtitan FORK checkout (not this repo):
+#   cd /path/to/torchtitan && \
+#   qsub -A datascience -q workq -l filesystems=tegu:home \
+#     -v V=/lus/tegu/projects/datascience/foremans/venvs/rl-monarch-torch214,\
+#CKPT=/lus/tegu/projects/datascience/foremans/reproductions/agpt2b-mds154391-broad-grain-sft900/stage2/agpt2b-mds154391-step600-gsm8k-r1cot-2n-r2/final,\
+#TORCHTITAN_DIR=/path/to/torchtitan \
+#     /path/to/alcf4_aibenchmarks/LLM/training/ezpz/post/scripts/grpo_agpt2b_sunspot.pbs
+#
+# Required env (pass with -v):
+#   V              -- path to the RL venv (monarch/vllm/torchstore built for XPU).
+#                     See monarch.md "Environment setup" and scripts/grpo/agpt2b_multihost_torchstore_validate.pbs.
+#   CKPT           -- HF checkpoint dir for AuroraGPT-2B (must contain model.safetensors
+#                     and chat_template.jinja). The validated example above uses the
+#                     broad-grain-SFT step-600 export.
+#   TORCHTITAN_DIR -- fork checkout root (default: $PBS_O_WORKDIR). Must contain
+#                     torchtitan/experiments/ezpz/rl/scripts/grpo/multihost_train_upstream.py.
+# Optional:
+#   STEPS          -- training steps (default 3; keep tiny for a smoke)
+#   EXPECTED_COMMIT-- if set, fail unless $TORCHTITAN_DIR HEAD matches
+#   OUT            -- output dir (default $TORCHTITAN_DIR/outputs/grpo-agpt2b-sunspot-<jobid>)
+#
+# NOTE: this is NOT `ezpz.tinker` -- the tinker PPO/GRPO losses are reserved
+# but unimplemented (only cross_entropy is). This path uses the torchtitan RL
+# stack launched from the fork, orchestrated by ezpz launch under the hood.
+
+#PBS -N grpo-agpt2b-sunspot
+#PBS -l select=2
+#PBS -l place=scatter
+#PBS -l walltime=00:50:00
+#PBS -l filesystems=tegu:home
+#PBS -q workq
+#PBS -j oe
+#PBS -A datascience
+
+# no set -u: Lmod's module function references unset variables
+set -eo pipefail
+
+WT="${TORCHTITAN_DIR:-${PBS_O_WORKDIR:-$(pwd)}}"
+: "${V:?submit with -v V=/path/to/rl-venv}"
+: "${CKPT:?submit with -v CKPT=/path/to/agpt2b-hf-checkpoint}"
+JOB="${PBS_JOBID%%.*}"
+OUT="${OUT:-$WT/outputs/grpo-agpt2b-sunspot-$JOB}"
+STEPS="${STEPS:-3}"
+LAUNCH_TIMEOUT="${LAUNCH_TIMEOUT:-2400}"
+
+cd "$WT" || exit 11
+[[ -d torchtitan ]] || { echo "FATAL: $WT is not a torchtitan checkout (set TORCHTITAN_DIR)"; exit 11; }
+
+commit=$(git rev-parse HEAD)
+dirty=$(git status --porcelain --untracked-files=no | wc -l)
+echo "COMMIT $commit dirty=$dirty"
+if [[ -n "${EXPECTED_COMMIT:-}" && "$commit" != "$EXPECTED_COMMIT" ]]; then
+  echo "FATAL: commit mismatch expected=$EXPECTED_COMMIT actual=$commit"
+  exit 15
+fi
+
+[[ -s "$CKPT/model.safetensors" ]] || { echo "FATAL: model.safetensors missing in $CKPT"; exit 16; }
+[[ -s "$CKPT/chat_template.jinja" ]] || { echo "FATAL: chat_template.jinja missing in $CKPT"; exit 16; }
+mkdir -p "$OUT"
+
+# Environment -- mirrors multihost_grpo_e2e.pbs (validated 2026-11-14/2026-12-04).
+unset PYTHONHOME
+export VIRTUAL_ENV="$V" PATH="$V/bin:/opt/pbs/bin:$PATH"
+export PYTHONPATH="$WT${PYTHONPATH:+:$PYTHONPATH}"
+export WANDB_MODE=disabled HF_DATASETS_OFFLINE=1 HF_HUB_OFFLINE=1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+export TORCHINDUCTOR_CACHE_DIR="/tmp/${USER}-rl-grpo-inductor"
+export TRITON_CACHE_DIR="/tmp/${USER}-rl-grpo-triton"
+export HYPERACTOR_MESH_ATTACH_CONFIG_TIMEOUT="${HYPERACTOR_MESH_ATTACH_CONFIG_TIMEOUT:-300s}"
+export HYPERACTOR_MESH_ENABLE_LOG_FORWARDING=1 HYPERACTOR_MESH_TAIL_LOG_LINES=200
+# TorchStore resolves co-location via HOSTNAME; PBS exports the head node's
+# hostname to every host, which forces the shared-memory path cross-node.
+unset HOSTNAME
+
+ldf="$OUT/ld-first"
+mkdir -p "$ldf"
+for lib in "$V"/lib/libur_* "$V"/lib/libsycl.so* "$V"/lib/libumf* "$V"/lib/libtcm*; do
+  [[ -e "$lib" ]] && ln -sf "$lib" "$ldf/"
+done
+export LD_LIBRARY_PATH="$ldf:${LD_LIBRARY_PATH:-}"
+export ZE_FLAT_DEVICE_HIERARCHY=FLAT
+export TORCHINDUCTOR_MAX_AUTOTUNE=0 VLLM_ENABLE_V1_MULTIPROCESSING=1
+unset CCL_OP_SYNC CCL_OFI_PROVIDER
+export CCL_PROCESS_LAUNCHER=none CCL_ATL_TRANSPORT=ofi FI_PROVIDER=tcp
+head_node=$(head -1 "$PBS_NODEFILE")
+export CCL_KVS_IP_PORT="${head_node}_$((29500 + JOB % 1000))"
+# Cross-host TorchStore: let the repaired locality pick (SharedMemory on-host,
+# Gloo across hosts). Do NOT pin TORCHTITAN_TORCHSTORE_TRANSPORT=gloo globally;
+# see monarch.md "Transport locality".
+unset TORCHTITAN_TORCHSTORE_TRANSPORT
+
+# vLLM falls back to UnspecifiedPlatform when its device extension fails to
+# import; check both hosts before launching the real job.
+mpiexec -n 2 -ppn 1 --cpu-bind none "$V/bin/python" -c '
+import socket, torch
+from vllm.platforms import current_platform
+dev = getattr(torch, "xpu", None)
+n = dev.device_count() if dev is not None and dev.is_available() else torch.cuda.device_count()
+print("PROBE", socket.gethostname(), "devices", n, "vllm_platform",
+      type(current_platform).__name__, repr(current_platform.device_type), flush=True)
+' > "$OUT/probe.log" 2>&1
+grep -E "PROBE|Error" "$OUT/probe.log"
+if [[ $(grep "^PROBE" "$OUT/probe.log" | grep -vc "vllm_platform UnspecifiedPlatform") -ne 2 ]]; then
+  echo "FATAL: vLLM found no accelerator on one or both hosts (see $OUT/probe.log)"
+  exit 17
+fi
+
+store="$OUT/multihost.store"
+rm -f "$store"
+port=$((35000 + JOB % 20000))
+echo "GRPO_AGPT2B_SUNSPOT_START $(date -Is) steps=$STEPS ckpt=$CKPT"
+"$V/bin/python" -c "from ezpz.cli import main; main()" launch -n 2 -ppn 1 \
+  --cpu-bind none --timeout "$LAUNCH_TIMEOUT" -- \
+  python -u torchtitan/experiments/ezpz/rl/scripts/grpo/multihost_train_upstream.py \
+  --multihost-store "$store" --multihost-port "$port" --multihost-world-size 2 \
+  --module torchtitan.experiments.ezpz.rl.reason_agpt \
+  --config rl_grpo_lora_agpt_2b_gsm8k_b2smoke \
+  --hf_assets_path="$CKPT" --dump_folder="$OUT/run" \
+  --async-loop.num-training-steps="$STEPS" \
+  --async-loop.num-prompts-per-train-step=4 \
+  --async-loop.num-samples-per-prompt=4 \
+  --async-loop.target-offpolicy-steps=0 \
+  --async-loop.validation.steps=8 \
+  --async-loop.training-batch-builder.training-sample-builder.no-drop-zero-std-reward-groups \
+  --generator.sampling.max-tokens=700 \
+  --generator.parallelism.data-parallel-degree=1 \
+  --generator.parallelism.tensor-parallel-degree=1 \
+  --trainer.parallelism.data-parallel-shard-degree=1 \
+  --trainer.parallelism.tensor-parallel-degree=1 \
+  --trainer.checkpointer.interval=1
+rc=$?
+echo "GRPO_AGPT2B_SUNSPOT_DONE rc=$rc $(date -Is)"
+echo "Look for 'Train | Step' lines in $OUT/run/train.log (or the ezpz launch log)."
+exit "$rc"

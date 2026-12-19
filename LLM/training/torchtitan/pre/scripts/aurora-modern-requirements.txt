@@ -1,0 +1,27 @@
+# Runtime dependencies for torchtitan_recipes.benchmarks.modern_pretrain on
+# Aurora Frameworks 2026.1.0 (Python 3.12, torch 2.13). Install into a venv
+# based on Frameworks so torch/Triton stay the Aurora-provided builds.
+#
+# The builder uses pip --no-deps because this file is the complete runtime
+# closure. Do NOT add packages that Frameworks already provides (numpy,
+# tokenizers, huggingface-hub, protobuf, transformers, jinja2, fsspec, etc.):
+# replacing those can silently change the benchmark software stack.
+grain==0.2.18
+array-record==0.8.3
+etils==1.14.0
+portpicker==1.6.0
+spmd_types==0.3.1
+renderers==0.2.0
+prime-pydantic-config==0.4.3
+tensorboard==2.21.0
+markdown==3.10.3
+tensorboard-data-server==0.7.2
+werkzeug==3.1.8
+# The ezpz ConfigManager imports tyro; Frameworks does not ship it.
+tyro==1.0.16
+typeguard>=4.0.0
+# tiktoken stays at the Frameworks-provided version; do not replace it.
+# Install separately with --no-deps from pinned commits; their metadata
+# otherwise pulls a PyPI torch and replaces Frameworks torch/Triton:
+#   torch_remat @ git+https://github.com/meta-pytorch/remat.git@6c05e8d8d6895a60dcc02674af0774b28155b5af
+#   torch_checkpointing @ git+https://github.com/meta-pytorch/torch_checkpointing.git@5c45dc320441d62feb319ed752cdab982bef843c

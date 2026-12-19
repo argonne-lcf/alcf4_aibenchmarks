@@ -1,0 +1,66 @@
+#!/bin/bash --login
+#PBS -N tt-agpt-pre
+#PBS -l select=2
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=home:flare
+#PBS -l place=scatter
+#PBS -A AuroraGPT
+#PBS -q debug
+#PBS -j oe
+#
+# torchtitan-fork pre-training smoke on Aurora (XPU). Submit from the FORK
+# checkout (it must see torchtitan/, torchtitan_recipes/ and run_train.sh):
+#
+#   cd /path/to/torchtitan && \
+#   qsub -v FORK=$PWD,MODULE=ezpz.agpt,CONFIG=agpt_2b,TRAIN_STEPS=20 \
+#       /path/to/alcf4_aibenchmarks/LLM/training/torchtitan/pre/scripts/aurora_ezpz_train.pbs
+#
+# Knobs (all via qsub -v):
+#   FORK      (required) path to the torchtitan fork checkout
+#   MODULE    torchtitan module to load config from. Use `ezpz.agpt` for the
+#             AuroraGPT registry (ezpz_agpt_2b, agpt_2b, agpt_v2_4b_4k_olmo_mix,
+#             agpt_v2_10b_4k_olmo_mix, agpt_20b, ...) or `torchtitan_recipes.models.llama3`
+#             etc. for stock recipes. Default: ezpz.agpt
+#   CONFIG    config name inside MODULE. Default: ezpz_agpt_2b (10-step smoke).
+#             For real pre-training use agpt_2b / agpt_v2_4b_4k_olmo_mix / agpt_20b.
+#   TRAIN_STEPS  override --training.steps (default: leave config default)
+#   EXTRA     extra CLI args appended verbatim (e.g. --training.seq-len=4096)
+#   VENV      path to a prebuilt venv to activate (default: torchtitan fork's .venv if present)
+#   NGPU_PER_NODE  default 12 (Aurora tiles)
+#
+# NOT YET RUN. Treat the first submission as bring-up: check the log for
+# "step" lines and a final loss, and for XPU visibility (torch.xpu.device_count()==12).
+
+set -eo pipefail
+
+FORK="${FORK:?set FORK=/path/to/torchtitan-fork}"
+MODULE_NAME="${MODULE:-ezpz.agpt}"
+CONFIG="${CONFIG:-ezpz_agpt_2b}"
+NGPU_PER_NODE="${NGPU_PER_NODE:-12}"
+PBS_DIR="${PBS_O_WORKDIR:-$PWD}"
+cd "$FORK" || { echo "FATAL: cannot cd $FORK"; exit 11; }
+
+NODES=$(wc -l < "${PBS_NODEFILE:?}")
+NPROC=$(( NODES * NGPU_PER_NODE ))
+echo "=== $(date -Is) host=$(hostname) nodes=$NODES nproc=$NPROC module=$MODULE_NAME config=$CONFIG ==="
+
+# Environment: reuse the fork's validated entry point. `ezpz_setup_env` sets
+# module loads and CCL/oneCCL env for Aurora; source it before launching.
+if ! command -v ezpz >/dev/null 2>&1; then
+  source <(curl -fsSL https://ezpz.cool/utils.sh) && ezpz_setup_env
+fi
+if [[ -n "${VENV:-}" ]]; then source "$VENV/bin/activate";
+elif [[ -f "$FORK/.venv/bin/activate" ]]; then source "$FORK/.venv/bin/activate"; fi
+
+python3 -c 'import torch; print("torch", torch.__version__, "xpu_count", getattr(torch, "xpu", None) and torch.xpu.device_count())' || true
+
+EXTRA_ARGS=()
+[[ -n "${TRAIN_STEPS:-}" ]] && EXTRA_ARGS+=(--training.steps="${TRAIN_STEPS}")
+# EXTRA is word-split intentionally so it can carry multiple flags.
+# shellcheck disable=SC2206
+[[ -n "${EXTRA:-}" ]] && EXTRA_ARGS+=(${EXTRA})
+
+echo "=== launching: CONFIG=$CONFIG EXTRA=${EXTRA_ARGS[*]} ==="
+exec ezpz launch --nproc "$NPROC" --ppn "$NGPU_PER_NODE" -- \
+  python3 -m torchtitan.experiments.ezpz.train \
+    --module "$MODULE_NAME" --config "$CONFIG" "${EXTRA_ARGS[@]}"

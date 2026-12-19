@@ -1,0 +1,101 @@
+#!/bin/bash --login
+#PBS -N par3-tt-agpt20b-2n
+#PBS -l select=2
+#PBS -l walltime=01:00:00
+#PBS -l filesystems=tegu:home
+#PBS -l place=scatter
+#PBS -A datascience
+#PBS -q workq
+#PBS -k doe
+#PBS -j oe
+#PBS -o logs/
+#
+# Regime-3 smoke: multi-node TP + PP + DP for agpt-20b on Sunspot (XPU).
+#
+#   FORK=/lus/tegu/projects/datascience/foremans/torchtitan-par-2026-12-14 \
+#   NODES=2 TP=4 PP=2 DP_SHARD=3 PP_MB=4 STEPS=8 \
+#       qsub LLM/training/torchtitan/pre/scripts/sunspot_ezpz_pp_smoke.pbs
+#
+# Required:
+#   FORK   clean torchtitan checkout (git archive of the fork)
+# Knobs:
+#   NODES       PBS node count (default 2)
+#   TP          tensor parallel degree (default 4)
+#   PP          pipeline parallel degree (default 2)
+#   DP_SHARD    FSDP shard degree (default 3)
+#   PP_MB       pipeline microbatches (default 4)
+#   STEPS       training steps (default 8)
+#   VENV        XPU venv (default the validated Sunspot one)
+#   EZPZ_REPO   ezpz checkout for PYTHONPATH (default v0.41.0 staged tree)
+#   TOKENIZER   tokenizer assets (default FORK/tests/assets/tokenizer)
+#   DATASET     blendcorpus data list (default FORK/.../sunspot/books.txt)
+#   DATA_CACHE  blendcorpus cache dir (default FORK/.cache/blendcorpus)
+#   OUTDIR      run output dir under the workdir
+#   CONFIG      torchtitan config function (default agpt_20b)
+#
+# NOT a throughput run: bring-up only. Confirms TP/PP/DP composes for AGPT on
+# XPU, exits 0, finite loss. See
+# LLM/training/ezpz/pre/results/parallelism-matrix-spec.md.
+set -eo pipefail
+
+source /etc/profile 2>/dev/null || true
+if ! command -v module >/dev/null 2>&1; then
+    source "${MODULESHOME:-/usr/share/lmod/lmod}/init/bash" 2>/dev/null || true
+fi
+command -v module >/dev/null 2>&1 || { echo "FATAL: module missing"; exit 1; }
+[ -n "${MODULEPATH:-}" ] || { echo "FATAL: MODULEPATH empty"; exit 1; }
+
+FORK="${FORK:?set FORK=/path/to/torchtitan-fork}"
+VENV="${VENV:-/lus/tegu/projects/datascience/foremans/venvs/xpu-torch216-sync-5a7a622f16}"
+EZPZ_REPO="${EZPZ_REPO:-/lus/tegu/projects/datascience/foremans/ezpz-src-v0.41.0}"
+NODES="${NODES:-2}"
+TP="${TP:-4}"
+PP="${PP:-2}"
+DP_SHARD="${DP_SHARD:-3}"
+PP_MB="${PP_MB:-4}"
+STEPS="${STEPS:-8}"
+CONFIG="${CONFIG:-agpt_20b}"
+TOKENIZER="${TOKENIZER:-${FORK}/tests/assets/tokenizer}"
+DATASET="${DATASET:-${FORK}/torchtitan/experiments/ezpz/data-lists/sunspot/books.txt}"
+DATA_CACHE="${DATA_CACHE:-${FORK}/.cache/blendcorpus}"
+OUTDIR="${OUTDIR:-${PBS_O_WORKDIR}/outputs/par3-tt-${CONFIG}-${NODES}n}"
+NGPU_PER_NODE=12
+NPROC=$((NODES * NGPU_PER_NODE))
+
+cd "${PBS_O_WORKDIR}" || { echo "FATAL: PBS_O_WORKDIR unset"; exit 1; }
+mkdir -p "${OUTDIR}" "${DATA_CACHE}" "${PBS_O_WORKDIR}/logs"
+
+# Reuse the validated XPU environment (module stack + venv + UR/SYCL shim).
+export EZPZ_REPO
+export PBS_O_WORKDIR
+# shellcheck disable=SC1091
+source "${PBS_O_WORKDIR}/xpu_venv_setup.sh" "${VENV}" || exit 1
+
+cd "${FORK}" || { echo "FATAL: cannot cd ${FORK}"; exit 1; }
+export PYTHONUNBUFFERED=1
+export HF_HUB_OFFLINE=1
+export WANDB_MODE=offline
+
+echo "=== host=$(hostname) nodes=${NODES} nproc=${NPROC} config=${CONFIG} tp=${TP} pp=${PP} dp_shard=${DP_SHARD} pp_mb=${PP_MB} ==="
+python3 -c 'import ezpz, torch; print("ezpz", getattr(ezpz, "__version__", "?"), "torch", torch.__version__)'
+
+CMD=(python3 -m torchtitan.experiments.ezpz.train
+    --module ezpz.agpt
+    --config "${CONFIG}"
+    --hf-assets-path "${TOKENIZER}"
+    --training.steps "${STEPS}"
+    --training.max-context-length 2048
+    --training.num-tokens-per-microbatch-per-dp-rank 2048
+    --parallelism.tensor-parallel-degree "${TP}"
+    --parallelism.pipeline-parallel-degree "${PP}"
+    --parallelism.data-parallel-shard-degree "${DP_SHARD}"
+    --parallelism.num-pp-microbatches "${PP_MB}"
+    --checkpoint.no-enable
+    --metrics.no-enable-wandb
+    --compile.no-enable
+    --dataloader.dataset_path "${DATASET}"
+    --dataloader.data-cache-path "${DATA_CACHE}"
+    --dump-folder "${OUTDIR}")
+
+echo "=== cmd: ${CMD[*]} ==="
+exec ezpz launch --nproc "${NPROC}" --ppn "${NGPU_PER_NODE}" -- "${CMD[@]}"
