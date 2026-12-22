@@ -66,6 +66,3 @@ docs/                       # split docs (this refactor)
 review/ai-benchmark-review.html
 ```
 
-## Citation / provenance
-
-`gpt-oss-120b` Apache-2.0, vLLM XPU build from `frameworks/2026.1.0`. PBS jobs `9153482` (256), `9188573` (512), `9188574` (1024), `9203477` (2048), `9203478` (4096→2478) are the TP=4 sources; `9069203` for TP=8 256-node.
