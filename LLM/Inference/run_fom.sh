@@ -251,7 +251,13 @@ rows = []
 total_work = total_n = total_failed = total_tokens = total_out_tokens = 0
 max_duration = 0.0
 for path in sorted(glob.glob(os.path.join(run_dir, f"{run_tag}_*.json"))):
-    r = json.load(open(path))
+    # A client killed mid-write (e.g. when mpiexec exits) can leave an empty
+    # or truncated file; skip it rather than losing the whole run.
+    try:
+        r = json.load(open(path))
+    except (json.JSONDecodeError, OSError) as e:
+        print(f"[{run_tag}] WARNING: skipping unreadable {os.path.basename(path)}: {e}")
+        continue
     n = r["completed"]
     if n == 0:
         continue
