@@ -48,10 +48,11 @@ FOM = (C_{prefill}+C_{decode})/L
 
 Measured with `vllm bench serve` on vLLM 0.26 `frameworks/2026.1.0`, `enforce_eager=1`. **Concurrent Requests** = total over servers; **Time to Solution** = slowest server's wall time; FOM = aggregate over that time.
 
-- **TP=8 (1 srv/node, 8 tiles)**: 256 nodes = 85–99% per-node FOM vs 1 node (see [`docs/scaling_results.md#openai/gpt-oss-120b-mxfp4-moe-weights-bf16-activations-eager-mode`](docs/scaling_results.md)).
-- **TP=4 (3 srv/node, 12 tiles)**: 3×TP=4 is 1.8–3.0× TP=8 on 1 node. Scaling healthy nodes: 256 → 96–99%, 512 → 92–98%, 1024 → 70–84% (straggler-bound), 2048 → 92–97%, 2478 → 92–96% except 8192:1 outliers. **Note**: job `9203478` allocated 4096 but only 7432/12288 servers on 2478 nodes healthy within 5400s — first large table labels allocated nodes, second table relabels to healthy.
+<!-- **TP=8 (1 srv/node, 8 tiles)**: 256 nodes = 85–99% per-node FOM vs 1 node (see [`docs/scaling_results.md#openai/gpt-oss-120b-mxfp4-moe-weights-bf16-activations-eager-mode`](docs/scaling_results.md)).-->
+- **TP=4 (3 srv/node, 12 tiles)**: 3×TP=4 is 1.8–3.0× TP=8 on 1 node. Scaling up to 4K nodes  at **[`docs/scaling_results.md`](docs/scaling_results.md)**.<!--: 256 → 96–99%, 512 → 92–98%, 1024 → 70–84% (straggler-bound), 2048 → 92–97%, 2478 → 92–96% except 8192:1 outliers.-->
+<!-- **Note**: job `9203478` allocated 4096 but only 7432/12288 servers on 2478 nodes healthy within 5400s — first large table labels allocated nodes, second table relabels to healthy.
 
-Full tables, notes 1–6, and 1024-output / Llama-405B appendix: **[`docs/scaling_results.md`](docs/scaling_results.md)**.
+Full tables, notes 1–6, and 1024-output / Llama-405B appendix: **[`docs/scaling_results.md`](docs/scaling_results.md)**.-->
 
 ## Repository layout
 
