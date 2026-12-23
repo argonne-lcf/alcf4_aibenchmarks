@@ -1,22 +1,31 @@
 # FOM Results on Aurora
 
-> Model: `openai/gpt-oss-120b` (MXFP4 MoE, BF16 activations, `mxfp4+bf16`). vLLM 0.26 (`frameworks/2026.1.0`), `enforce_eager=1`, `max-model-len 32768` unless noted.  
-> FOM = `(C_prefill+C_decode)/L` — see [`fom_definition.md`](fom_definition.md).  
-> **Concurrent Requests** = total over all servers (`servers × per-server concurrency`). **Time to Solution** = wall duration of the slowest server (`duration_s` in `summary_*.csv`). FOM is aggregate `total_work / max_duration` with `b=completed`.  
-> **Allocated vs healthy**: `Number of Nodes` in the first large table is *allocated* (PBS `select`); healthy counts are in Notes 3/5/6. The second table relabels to *healthy* nodes — use it for scaling efficiency.
+> Model: `openai/gpt-oss-120b` (MXFP4 MoE, BF16 activations, `mxfp4+bf16`). vLLM 0.26 (`frameworks/2026.1.0`), `enforce_eager=1`, `max-model-len 32768` unless noted.
+> 
+> FOM = `(C_prefill+C_decode)/L` — see [`fom_definition.md`](fom_definition.md).
+> 
+> **Concurrent Requests** = total over all servers (`servers × per-server concurrency`).
+>
+> **Time to Solution** = wall duration of the slowest server (`duration_s` in `summary_*.csv`).
+>
+> FOM is aggregate `total_work / max_duration` with `b=completed`.
+> 
+<!-- > **Allocated vs healthy**: `Number of Nodes` in the first large table is *allocated* (PBS `select`); healthy counts are in Notes 3/5/6. The second table relabels to *healthy* nodes — use it for scaling efficiency.
 
 Generate any table locally:
 
 ```bash
 python make_fom_table.py results-fom
-python make_fom_table.py results-fom --include-failed   # keep partial/failed
 ```
+<!-- python make_fom_table.py results-fom --include-failed   # keep partial/failed -->
 
 ---
 
 ## Figure of Merit on Aurora
 
 ### `openai/gpt-oss-120b` (MXFP4 MoE weights, BF16 activations, eager mode)
+
+<!--
 Measured with `vllm bench serve`, one TP=8 server per node (the `run_fom.sh` default), on vLLM 0.26 (`frameworks/2026.1.0`), `enforce_eager=1`. The 1-node rows come from the single-node predecessor `run_fom_bench.sh`. The 256-node rows come from the multi-node predecessor `run_fom_bench_multinode.sh` (PBS job 9069203, `cpu_bind=none`, `max-model-len` 32768): all 256 servers completed every request in all 9 runs, and Concurrent Requests there is the total over all nodes. Each server sends 4 × its per-server concurrency prompts. At 256 nodes, per-node FOM is 85–97% of the single-node value for 8192:8192 (higher at higher concurrency), 95–99% for 512:8192 and 90–91% for 8192:1. Time to Solution is the wall-clock duration of the run in seconds, and FOM uses $b$ = number of completed requests over that duration. Generate this table with `python make_fom_table.py <results directory>`.
 
 | Number of Nodes | Tiles per Node | Concurrent Requests | Input Length | Output Length | Time to Solution | FOM |
@@ -39,9 +48,12 @@ Measured with `vllm bench serve`, one TP=8 server per node (the `run_fom.sh` def
 |256|8|8192|8192|8192|1649.728|3.76 × 10^15|
 |256|8|8192|8192|1|55.461|5.01 × 10^16|
 |256|8|8192|512|8192|1604.951|1.85 × 10^15|
+-->
 
 ### Three TP=4 servers per node (12 tiles), 1 to 4096 nodes
-Measured with `run_fom.sh` (`tp_size=4`, giving 3 independent TP=4 servers per node on all 12 tiles) on vLLM 0.26 (`frameworks/2026.1.0`), `enforce_eager=1`, `max-model-len` 32768, default `cpu_bind`. PBS jobs: 9190315 (1 node), 9153482 (256 nodes), 9188573 (512 nodes), 9188574 (1024 nodes), 9203477 (2048 nodes) and 9203478 (4096 nodes; note 3). The 1- and 256-node jobs completed every request on every server in all 9 runs. Concurrent Requests is the total over all servers (3 × nodes × the per-server concurrency of 1, 8 and 32), and each server sends 4 × its per-server concurrency prompts. Time to Solution is the duration of the slowest server in seconds, and FOM is the aggregate over all servers.
+Measured with `run_fom.sh` (`tp_size=4`, giving 3 independent TP=4 servers per node on all 12 tiles) on vLLM 0.26 (`frameworks/2026.1.0`), `enforce_eager=1`, `max-model-len` 32768, default `cpu_bind`. 
+<!-- PBS jobs: 9190315 (1 node), 9153482 (256 nodes), 9188573 (512 nodes), 9188574 (1024 nodes), 9203477 (2048 nodes) and 9203478 (4096 nodes; note 3). The 1- and 256-node jobs completed every request on every server in all 9 runs. -->
+Concurrent Requests is the total over all servers (3 × nodes × the per-server concurrency of 1, 8 and 32), and each server sends 4 × its per-server concurrency prompts. Time to Solution is the duration of the slowest server in seconds, and FOM is the aggregate over all servers.
 
 | Number of Nodes | Tiles per Node | Concurrent Requests | Input Length | Output Length | Time to Solution | FOM |
 |---|---|---|---|---|---|---|
@@ -100,6 +112,7 @@ Measured with `run_fom.sh` (`tp_size=4`, giving 3 independent TP=4 servers per n
 |4096|12|393216|8192|1|108.054|7.47 × 10^17 (note 3)|
 |4096|12|393216|512|8192|1506.855|2.61 × 10^16 (notes 3, 5)|
 
+<!--
 Note 1: the client launch failed (`mpiexec`: "No reply from shepherd" on one node), so no requests completed in this run.
 
 Note 2: only 1345 of 1536 servers returned results (`mpiexec` lost one node's client step), so this FOM covers about 88% of the servers but is still labelled 512 nodes.
@@ -224,11 +237,17 @@ These were collected with the earlier dense-model FOM ($C_{prefill} = bN(6d^2 T_
 |10|8|8192|1|11.579|1.31 × 10^13|
 |10|8|512|8192|12.688|1.11 × 10^12|
 
+
 ## Reading guide
 
 - **TP=8 (1 server/node, 8 tiles) vs TP=4 (3 servers/node, 12 tiles)**: 3×TP=4 gives 1.8–3.0× the FOM of 1×TP=8 at same per-server concurrency (2.7–3.0× decode-heavy, 1.8–1.9× prefill `8192:1`). Use the matching 1-node baseline for scaling math.
 - **Not comparable**: 1024-output rows (`scenarios="8192:1024 ..."`) use smaller `C_decode`; don't compare FOMs to 8192-output rows.
 - **Dense vs MoE**: `Llama-3.1-405B` appendix uses old dense FOM `bN(6d²T+dT²)` on vLLM 0.6.6 TP=8 PP=nodes; not comparable to gpt-oss MoE FOM.
+
+-->
+
+
+
 
 ## What to report with a new run
 
